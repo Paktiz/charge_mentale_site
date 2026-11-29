@@ -27,6 +27,8 @@
 <link rel="alternate" hreflang="fr" href="https://quiypense.org/">
 <link rel="alternate" hreflang="en" href="https://quiypense.org/en/">
 <link rel="alternate" hreflang="x-default" href="https://quiypense.org/">
+<script>/* App sur l'écran d'accueil (29/11/2026) : l'icône ouvre « ?app=1 » (start_url du manifeste) ; sans réponses dans l'adresse, on rouvre le dernier résultat gardé sur ce téléphone. */
+try { if (location.hash.length < 2 && (/[?&]app=1/.test(location.search) || matchMedia("(display-mode: standalone), (display-mode: minimal-ui)").matches || navigator.standalone)) { const v = JSON.parse(localStorage.getItem("resultat:" + location.pathname) || "null"); if (v && v.h) history.replaceState(null, "", location.pathname + location.search + "#" + v.h); } } catch (e) {}</script>
 <script src="/langue.js"></script>
 <meta name="robots" content="index, follow, max-image-preview:large">
 <meta name="author" content="Qui y pense ?">
@@ -51,6 +53,7 @@
 <link rel="icon" href="/img/icon-96.png" sizes="96x96" type="image/png">
 <link rel="apple-touch-icon" href="/img/icon-180.png">
 <link rel="manifest" href="manifest.webmanifest">
+<meta name="apple-mobile-web-app-title" content="Qui y pense ?">
 <link rel="preload" href="fonts/Instrument_Sans-pxiTypc9vsFDm051Uf6KVwgkfoSxQ0GsQv8ToedPibnr0SZe1Q.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/Fraunces-6NU78FyLNQOQZAnv9bYEvDiIdE9Ea92uemAk_WBq8U_9v0c2Wa0KxC9TeA.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="fonts/fonts.css?v=20261109">
@@ -1708,6 +1711,16 @@
       }
     };
   })();
+  /* ---------- dernier résultat, pour l'app installée (29/11/2026) ----------
+     Le résultat affiché est gardé sur cet appareil (localStorage, cette page seulement) : l'app ouverte depuis l'écran
+     d'accueil le rouvre (script en tête de page). Rien ne part ailleurs ; « Recommencer à zéro » l'efface. */
+  const dernier = (() => {
+    const CLE = "resultat:" + location.pathname;
+    return {
+      garder() { try { localStorage.setItem(CLE, JSON.stringify({ h: encode(), t: Date.now() })); } catch (e) {} },
+      effacer() { try { localStorage.removeItem(CLE); } catch (e) {} }
+    };
+  })();
   let garde = false;   // vrai dès que le compte a été gardé quelque part (lien copié ou envoyé, Excel, intention envoyée) : plus d'avertissement à la sortie
 
   function fresh() {
@@ -1799,7 +1812,7 @@
       const f = fresh(); return { ...f, animaux: 1, ...s, t: { ...f.t, ...(s.t || {}) }, custom: s.custom || [] };   // complète les tâches absentes
     } catch (e) { return null; }
   }
-  function save() { history.replaceState(null, "", "#" + encode()); }
+  function save() { history.replaceState(null, "", "#" + encode()); if (S.ecran === 3) dernier.garder(); }
 
   function visibleCats() { return C.categories.filter(c => (S.enfants > 0 || !FAMILLES_ENFANTS.has(c.id)) && (S.animaux > 0 || !FAMILLES_ANIMAUX.has(c.id))); }
   function visibleTasks(cat) { return [...cat.taches.filter(t => S.enfants > 0 || !TACHES_ENFANTS.has(t.id)), ...S.custom.filter(c => c.cat === cat.id)]; }
@@ -1889,6 +1902,7 @@
     if (n === 2) renderCatalogue();
     if (n === 3) renderAffiner();
     update();
+    if (n === 3) dernier.garder();
     window.scrollTo(0, 0);
     pageEtape();
   }
@@ -2953,7 +2967,7 @@
   document.getElementById("reset").addEventListener("click", (e) => {
     e.preventDefault();
     if (!confirm("Tout effacer et recommencer ?")) return;
-    S = fresh(); iA.value = iB.value = ""; iE.value = "0"; iAn.value = "0"; location.hash = ""; reprise.effacer(); show(1);
+    S = fresh(); iA.value = iB.value = ""; iE.value = "0"; iAn.value = "0"; location.hash = ""; reprise.effacer(); dernier.effacer(); show(1);
   });
 
   // Reprise dans l'onglet (27/11/2026) : une page rouverte sur l'étape 2 repart de la première tâche sans réponse, pas de la première.
@@ -3569,6 +3583,19 @@
     });
   })();
 
+  /* ---------- app sur l'écran d'accueil (29/11/2026) ----------
+     Aucun encart maison : sur Android, Chrome propose lui-même d'installer le site (sa petite barre), puisque le manifeste
+     et le service worker le rendent installable ; on ne bloque pas beforeinstallprompt. L'icône ouvre « ?app=1 », qui
+     rouvre le dernier résultat (script en tête de page). iPhone : l'app de l'écran d'accueil a son propre stockage,
+     séparé de Safari ; sur la page du résultat, on retire le manifeste pour que Safari garde l'adresse de la page, qui
+     porte le résultat. */
+  (function iphone() {
+    const ua = navigator.userAgent;
+    if (!(/iPhone|iPad|iPod/.test(ua) || (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1))) return;
+    const suivre = () => { const l = document.querySelector('link[rel="manifest"]'); if (S.ecran === 3 && l) l.remove(); };
+    suivre(); window.addEventListener("hashchange", suivre); setInterval(suivre, 3000);
+  })();
+
   /* ---------- consentement ---------- */
   (function consentement() {
     const CLE = "consent-ga", SIX_MOIS = 1000 * 60 * 60 * 24 * 182;
@@ -3586,5 +3613,7 @@
   })();
 })();
 </script>
+<script>/* App installable (29/11/2026) : service worker réseau d'abord, copie de secours hors connexion (sw.js). */
+if ("serviceWorker" in navigator) addEventListener("load", () => navigator.serviceWorker.register("/sw.js").catch(() => {}));</script>
 </body>
 </html>

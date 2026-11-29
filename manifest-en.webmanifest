@@ -1,10 +1,11 @@
 {
+  "id": "/en/",
   "name": "Who thinks of it?",
   "short_name": "Who thinks of it",
   "description": "Who does what at home, and who thinks of it. Take stock of your household's mental load together, in ten minutes.",
   "lang": "en-GB",
-  "start_url": "./en/",
-  "display": "standalone",
+  "start_url": "./en/?app=1",
+  "display": "minimal-ui",
   "background_color": "#FAF6EF",
   "theme_color": "#FAF6EF",
   "icons": [

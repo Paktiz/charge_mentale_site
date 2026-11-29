@@ -1891,6 +1891,10 @@
   [
    "`${noms} aviez commencé à faire le point : ${v.n} tâche${v.n > 1 ? \"s\" : \"\"} sur ${v.total} déjà répondue${v.n > 1 ? \"s\" : \"\"}, encore ${min} min environ.`",
    "`${noms} had started taking stock: ${v.n} of ${v.total} tasks already answered, about ${min} min to go.`"
+  ],
+  [
+   "<meta name=\"apple-mobile-web-app-title\" content=\"Qui y pense ?\">",
+   "<meta name=\"apple-mobile-web-app-title\" content=\"Who thinks of it?\">"
   ]
  ]
 }

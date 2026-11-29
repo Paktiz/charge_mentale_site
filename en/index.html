@@ -631,6 +631,17 @@ try { if (location.hash.length < 2 && (/[?&]app=1/.test(location.search) || matc
   .avis-encart .modale-fermer { top: 12px; right: 12px; }
   @media (max-width: 720px) { .avis-encart { right: 8px; left: 8px; width: auto; bottom: calc(76px + env(safe-area-inset-bottom)); } .avis-note .g { font-size: .82rem; } }
   @media print { .avis, .avis-encart { display: none; } }
+  .barre-app { position: fixed; z-index: 35; top: calc(8px + env(safe-area-inset-top)); left: 50%; width: min(460px, calc(100vw - 16px)); transform: translate(-50%, -140%);
+    transition: transform .35s ease; display: flex; align-items: center; gap: .7rem; padding: .6rem .6rem .6rem .7rem; background: var(--paper);
+    border: 1.5px solid var(--line); border-radius: 14px; box-shadow: 0 8px 24px rgba(42, 33, 24, .18); font-size: .9rem; line-height: 1.35; }
+  .barre-app.on { transform: translate(-50%, 0); }
+  .barre-app[hidden] { display: none; }
+  .barre-app img { width: 36px; height: 36px; border-radius: 8px; flex: none; }
+  .barre-app p { margin: 0; flex: 1; }
+  .barre-app .btn { padding: .45rem .8rem; font-size: .88rem; flex: none; }
+  .barre-app .fermer { border: 0; background: none; padding: .3rem .4rem; font: inherit; font-size: 1.1rem; line-height: 1; color: var(--ink); cursor: pointer; flex: none; }
+  @media (prefers-reduced-motion: reduce) { .barre-app { transition: none; } }
+  @media print { .barre-app { display: none; } }
   .envoi { margin-top: 1.4rem; display: flex; flex-wrap: wrap; align-items: center; gap: .5rem 1rem; }
   .envoi p { margin: 0; flex: 1 1 22ch; }
   .envoi-boite { max-width: 560px; }
@@ -1411,6 +1422,12 @@ try { if (location.hash.length < 2 && (/[?&]app=1/.test(location.search) || matc
   <h3 id="avis-encart-titre">Your feedback, in two clicks</h3>
   <div class="avis-place"></div>
 </aside>
+<div class="barre-app" id="barre-app" role="status" hidden>
+  <img src="../img/icon-96.png" alt="">
+  <p><strong>Keep your result</strong> on your phone<span class="barre-app-ios" hidden>: Share, then “Add to Home Screen”</span>.</p>
+  <button class="btn" type="button" id="barre-app-go">Install</button>
+  <button class="fermer" type="button" id="barre-app-fermer" aria-label="Close">✕</button>
+</div>
 <div class="modale" id="intention" role="dialog" aria-modal="true" aria-labelledby="intention-titre" hidden>
   <div class="modale-boite">
     <button class="modale-fermer" type="button" id="intention-fermer" aria-label="Close">Close</button>
@@ -3587,6 +3604,49 @@ try { if (location.hash.length < 2 && (/[?&]app=1/.test(location.search) || matc
     if (!(/iPhone|iPad|iPod/.test(ua) || (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1))) return;
     const suivre = () => { const l = document.querySelector('link[rel="manifest"]'); if (S.ecran === 3 && l) l.remove(); };
     suivre(); window.addEventListener("hashchange", suivre); setInterval(suivre, 3000);
+  })();
+
+  /* ---------- petite barre « Gardez votre résultat » (29/11/2026) ----------
+     La barre native de Chrome ne vient qu'à son heure. Aux deux tiers de la page du résultat, une petite barre en haut,
+     façon notification, propose d'installer l'app ; une seule fois par appareil, téléphone ou tablette seulement,
+     disparaît seule après 15 s. Android : le bouton ouvre la fenêtre d'installation de Chrome (beforeinstallprompt, gardé
+     sans preventDefault pour laisser la barre native libre). iPhone : la consigne Partager, puis « Sur l'écran d'accueil ».
+     Rien si l'app est installée, si le navigateur ne sait pas l'installer, ou si une fenêtre est ouverte. */
+  (function barreApp() {
+    const barre = document.getElementById("barre-app"); if (!barre) return;
+    const CLE = "barre-app";
+    const installee = () => matchMedia("(display-mode: standalone), (display-mode: minimal-ui)").matches || navigator.standalone === true || /[?&]app=1/.test(location.search);
+    const deja = () => { try { return !!localStorage.getItem(CLE); } catch (e) { return true; } };
+    const noter = v => { try { localStorage.setItem(CLE, v); } catch (e) {} };
+    const mesure = (nom, p) => { if (window.__ga) gtag("event", nom, p || {}); };
+    if (installee() || !matchMedia("(pointer: coarse)").matches) return;
+    const ua = navigator.userAgent;
+    const ios = /iPhone|iPad|iPod/.test(ua) || (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
+    const integre = /FBAN|FBAV|Instagram|LinkedInApp|Snapchat|musical_ly|BytedanceWebview|Line\//.test(ua);
+    let invite = null, montre = false, minuterie = null;
+    window.addEventListener("beforeinstallprompt", e => { invite = e; });
+    window.addEventListener("appinstalled", () => { cacher(); noter("installee"); mesure("app_installee"); });
+    const e3 = document.getElementById("e3");
+    function cacher() { barre.classList.remove("on"); clearTimeout(minuterie); setTimeout(() => { barre.hidden = true; }, 400); }
+    function verifier() {
+      if (montre || S.ecran !== 3 || !e3 || deja() || (ios ? integre : !invite)) return;
+      if (document.querySelector(".modale:not([hidden]), .consent:not([hidden])")) return;
+      const r = e3.getBoundingClientRect();
+      if (r.height < 10 || innerHeight - r.top < r.height * 2 / 3) return;
+      montre = true; noter("propose");
+      if (ios) { barre.querySelector(".barre-app-ios").hidden = false; document.getElementById("barre-app-go").hidden = true; }
+      barre.hidden = false; requestAnimationFrame(() => requestAnimationFrame(() => barre.classList.add("on")));
+      minuterie = setTimeout(cacher, 15000);
+      mesure("barre_app_affichee", { appareil: ios ? "ios" : "android" });
+    }
+    addEventListener("scroll", verifier, { passive: true });
+    document.getElementById("barre-app-go").addEventListener("click", async () => {
+      cacher(); mesure("barre_app_clic", { action: "installer" });
+      if (!invite) return;
+      try { await invite.prompt(); const c = await invite.userChoice; mesure("barre_app_choix", { choix: c.outcome }); } catch (e) {}
+      invite = null;
+    });
+    document.getElementById("barre-app-fermer").addEventListener("click", () => { cacher(); noter("refuse"); mesure("barre_app_clic", { action: "fermer" }); });
   })();
 
   /* ---------- consentement ---------- */

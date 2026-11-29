@@ -692,6 +692,16 @@ try { if (location.hash.length < 2 && (/[?&]app=1/.test(location.search) || matc
   /* Logo (29/11/2026) : le signe des deux moitiés et le nom en minuscules, Instrument Sans gras. */
   .marque { display: inline-flex; align-items: center; gap: .45em; font-family: var(--sans); font-weight: 600; font-variation-settings: "wght" 700; letter-spacing: -.02em; text-transform: lowercase; font-size: 1.1rem; color: var(--ink); text-decoration: none; white-space: nowrap; }
   .marque .sigle { height: 1.45em; width: auto; flex: none; }
+  /* Logo animé (29/11/2026) : à la première page de la visite, les deux moitiés se rejoignent, en moins d'une seconde.
+     La classe logo-vu est posée par le petit script qui suit le logo (sessionStorage) : pas de reprise aux pages suivantes.
+     Rien ne bouge si la personne a demandé à réduire les animations. Seuls transform et opacity sont animés. */
+  @media (prefers-reduced-motion: no-preference) {
+    html:not(.logo-vu) .marque .sigle { overflow: visible; }
+    html:not(.logo-vu) .marque .sigle path { animation: logo-a .7s cubic-bezier(.25, 1.15, .5, 1) .15s both; }
+    html:not(.logo-vu) .marque .sigle path + path { animation-name: logo-b; }
+  }
+  @keyframes logo-a { from { transform: translate(-11px, -17px); opacity: 0; } }
+  @keyframes logo-b { from { transform: translate(11px, 17px); opacity: 0; } }
   /* Menu du site (13/11/2026) : le même en-tête partout. Ordinateur : liens en ligne, « À propos » en sous-menu.
      Mobile : bouton burger, menu plein écran. Même feuille que blog/blog.css, à tenir identique ; l'accueil ajoute le mode réduit ci-dessous. */
   .haut { position: relative; }
@@ -1086,7 +1096,7 @@ try { if (location.hash.length < 2 && (/[?&]app=1/.test(location.search) || matc
 </svg>
 <main>
   <header class="haut" id="haut">
-    <a class="marque" href="./"><svg class="sigle" viewBox="8 2 48 60" width="19" height="24" aria-hidden="true"><path d="M44.29 5.69A24 24 0 0 0 21.76 48.07Z" fill="#1F6F6B"/><path d="M42.24 15.93A24 24 0 0 1 19.71 58.31Z" fill="#B5502A"/></svg>Who thinks of it?</a>
+    <a class="marque" href="./"><svg class="sigle" viewBox="8 2 48 60" width="19" height="24" aria-hidden="true"><path d="M44.29 5.69A24 24 0 0 0 21.76 48.07Z" fill="#1F6F6B"/><path d="M42.24 15.93A24 24 0 0 1 19.71 58.31Z" fill="#B5502A"/></svg>Who thinks of it?</a><script>try{sessionStorage.qypLogo?document.documentElement.classList.add("logo-vu"):sessionStorage.qypLogo=1}catch(e){}</script>
     <button type="button" class="burger" aria-expanded="false" aria-controls="menu"><span class="sr">Menu</span><i aria-hidden="true"></i></button>
     <nav class="menu" id="menu" aria-label="Site"><div class="sous" hidden><button type="button" class="sous-btn" aria-expanded="false" aria-controls="menu-sous">About</button><div class="sous-liste" id="menu-sous"></div></div><a href="../methode/" hreflang="fr" lang="fr">Method (in French)</a><a href="professionals/" data-lien="pro-menu">Professionals</a><a href="blog/">Resources</a><a href="https://ko-fi.com/quiypense?utm_source=quiypense&amp;utm_medium=menu-en&amp;utm_campaign=soutenir" target="_blank" rel="noopener" data-soutenir="menu">Support</a><a class="btn petit" href="#nomA" id="menu-go">Take stock</a></nav>
   </header>

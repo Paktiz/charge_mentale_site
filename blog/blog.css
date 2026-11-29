@@ -40,6 +40,9 @@ strong { font-weight: 600; }
 .menu a:not(.btn):hover, .sous-btn:hover, .menu a[aria-current] { text-decoration: underline; text-decoration-thickness: 1.5px; text-underline-offset: 6px; }
 .burger:focus-visible, .menu a:focus-visible, .sous-btn:focus-visible { outline: 2px solid var(--ink); outline-offset: 3px; border-radius: 4px; }
 .sous { position: relative; }
+/* Ordre alphabétique (29/11/2026). Sur ordinateur il suit le HTML ; dans les listes à plat (mobile, mode réduit), le sous-menu se fond dans la liste et l'ordre ci-dessous la trie en entier. */
+.menu a[href$="charte/"] { order: 1; } .menu a[href$="methode/"] { order: 2; } .menu a[href$="partenaires/"] { order: 3; } .menu a[href$="presse/"] { order: 4; }
+.menu a[href$="professionnels/"], .menu a[href$="professionals/"] { order: 5; } .menu a[href$="blog/"] { order: 6; } .menu a[data-soutenir="menu"] { order: 7; } .menu .btn { order: 8; }
 .sous-btn::after { content: ""; display: inline-block; width: 6px; height: 6px; margin: 0 0 3px 7px; border-right: 1.5px solid currentColor; border-bottom: 1.5px solid currentColor; transform: rotate(45deg); }
 .sous-liste { display: none; position: absolute; right: -12px; top: 100%; z-index: 60; min-width: 190px; padding: 6px; flex-direction: column; background: var(--paper); border: 1px solid var(--line); border-radius: var(--r); box-shadow: 0 10px 28px rgba(42, 33, 24, .14); }
 .sous.ouvert .sous-liste { display: flex; }
@@ -54,6 +57,7 @@ strong { font-weight: 600; }
   .menu > a:not(.btn), .menu .sous-liste a { padding: .85rem 0; border-bottom: 1px solid var(--line); border-radius: 0; }
   .sous-btn { display: none; }   /* mobile : liste à plat, sans intertitre */
   .sous-liste { display: flex; position: static; min-width: 0; padding: 0; background: none; border: 0; box-shadow: none; }
+  .sous:not([hidden]), .sous-liste { display: contents; }
   .haut .menu .btn { margin-top: 1.8rem; padding: .95rem; font-family: var(--sans); font-size: 1rem; text-align: center; }
   html.menu-ouvert { overflow: hidden; }
 }

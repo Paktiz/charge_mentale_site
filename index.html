@@ -675,7 +675,7 @@
 
   /* en-tête de site */
   .haut { display: flex; align-items: center; justify-content: space-between; gap: 1rem; padding: 14px 0 0; }
-  .marque { font-family: var(--serif); font-weight: 600; font-size: 1.1rem; color: var(--ink); text-decoration: none; }
+  .marque { font-family: var(--serif); font-weight: 600; font-size: 1.1rem; color: var(--ink); text-decoration: none; white-space: nowrap; }
   /* Menu du site (13/11/2026) : le même en-tête partout. Ordinateur : liens en ligne, « À propos » en sous-menu.
      Mobile : bouton burger, menu plein écran. Même feuille que blog/blog.css, à tenir identique ; l'accueil ajoute le mode réduit ci-dessous. */
   .haut { position: relative; }
@@ -687,8 +687,8 @@
   .haut.ouvert .burger i { background: transparent; }
   .haut.ouvert .burger i::before { transform: translateY(7px) rotate(45deg); }
   .haut.ouvert .burger i::after { transform: translateY(-7px) rotate(-45deg); }
-  .menu { display: flex; align-items: center; gap: 1.5rem; font-size: .95rem; }
-  .menu a:not(.btn), .sous-btn { padding: .4rem 0; border: 0; background: none; font: inherit; color: var(--ink); text-decoration: none; cursor: pointer; }
+  .menu { display: flex; align-items: center; gap: 1.25rem; font-size: .95rem; }
+  .menu a:not(.btn), .sous-btn { white-space: nowrap; padding: .4rem 0; border: 0; background: none; font: inherit; color: var(--ink); text-decoration: none; cursor: pointer; }
   .menu a:not(.btn):hover, .sous-btn:hover, .menu a[aria-current] { text-decoration: underline; text-decoration-thickness: 1.5px; text-underline-offset: 6px; }
   .burger:focus-visible, .menu a:focus-visible, .sous-btn:focus-visible { outline: 2px solid var(--ink); outline-offset: 3px; border-radius: 4px; }
   .sous { position: relative; }
@@ -709,7 +709,7 @@
     .haut .menu .btn { margin-top: 1.8rem; padding: .95rem; font-family: var(--sans); font-size: 1rem; text-align: center; }
     html.menu-ouvert { overflow: hidden; }
   }
-  .menu .btn { padding: .45rem .9rem; font-size: .9rem; }
+  .menu .btn { padding: .45rem .9rem; font-size: .9rem; white-space: nowrap; }
   /* Mode réduit (questionnaire et résultat) : la marque, le fil d'étapes, et le menu derrière le burger à toutes les largeurs. */
   .haut.compact #menu-go { display: none; }
   @media (min-width: 761px) {
@@ -1067,7 +1067,7 @@
   <header class="haut" id="haut">
     <a class="marque" href="./">Qui y pense&nbsp;?</a>
     <button type="button" class="burger" aria-expanded="false" aria-controls="menu"><span class="sr">Menu</span><i aria-hidden="true"></i></button>
-    <nav class="menu" id="menu" aria-label="Site"><a href="blog/">Ressources</a><a href="methode/">Méthode</a><div class="sous"><button type="button" class="sous-btn" aria-expanded="false" aria-controls="menu-sous">À propos</button><div class="sous-liste" id="menu-sous"><a href="presse/">Presse</a><a href="partenaires/">Partenaires</a><a href="charte/">Charte</a><a href="soutenir/" data-lien="soutenir-menu" data-soutenir="menu">Soutenir</a></div></div><a class="btn petit" href="#nomA" id="menu-go">Faire le point</a></nav>
+    <nav class="menu" id="menu" aria-label="Site"><a href="blog/">Ressources</a><a href="methode/">Méthode</a><a href="professionnels/" data-lien="pro-menu">Professionnels</a><div class="sous"><button type="button" class="sous-btn" aria-expanded="false" aria-controls="menu-sous">À propos</button><div class="sous-liste" id="menu-sous"><a href="presse/">Presse</a><a href="partenaires/">Partenaires</a><a href="charte/">Charte</a><a href="soutenir/" data-lien="soutenir-menu" data-soutenir="menu">Soutenir</a></div></div><a class="btn petit" href="#nomA" id="menu-go">Faire le point</a></nav>
   </header>
   <nav class="fil" id="fil" aria-label="Étapes"><span data-n="1">Vous</span><span data-n="2">Qui y pense</span><span data-n="3">Le résultat</span></nav>
 

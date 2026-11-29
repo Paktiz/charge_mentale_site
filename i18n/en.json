@@ -1895,6 +1895,14 @@
   [
    "<meta name=\"apple-mobile-web-app-title\" content=\"Qui y pense ?\">",
    "<meta name=\"apple-mobile-web-app-title\" content=\"Who thinks of it?\">"
+  ],
+  [
+   "<p><strong>Gardez votre résultat</strong> sur votre téléphone<span class=\"barre-app-ios\" hidden> : Partager, puis «&nbsp;Sur l'écran d'accueil&nbsp;»</span>.</p>",
+   "<p><strong>Keep your result</strong> on your phone<span class=\"barre-app-ios\" hidden>: Share, then “Add to Home Screen”</span>.</p>"
+  ],
+  [
+   "id=\"barre-app-go\">Installer<",
+   "id=\"barre-app-go\">Install<"
   ]
  ]
 }

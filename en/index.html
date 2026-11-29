@@ -40,14 +40,14 @@ try { if (location.hash.length < 2 && (/[?&]app=1/.test(location.search) || matc
 <meta property="og:title" content="Who thinks of it? Who does what at home">
 <meta property="og:description" content="Take stock of your household's mental load, together, in ten minutes. Free, no sign-up.">
 <meta property="og:url" content="https://quiypense.org/en/">
-<meta property="og:image" content="https://quiypense.org/img/apercu-en-2026-11.png">
+<meta property="og:image" content="https://quiypense.org/img/apercu-en-2026-12.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="Who thinks of it? Shall we take stock, together? For every household task: who does it, and who thinks of it. Ten minutes, no judgement.">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Who thinks of it? Who does what at home">
 <meta name="twitter:description" content="Take stock of your household's mental load, together, in ten minutes. Free, no sign-up.">
-<meta name="twitter:image" content="https://quiypense.org/img/apercu-en-2026-11.png">
+<meta name="twitter:image" content="https://quiypense.org/img/apercu-en-2026-12.png">
 <link rel="icon" href="/favicon.ico" sizes="48x48">
 <link rel="icon" href="/img/favicon.svg" type="image/svg+xml">
 <link rel="icon" href="/img/icon-96.png" sizes="96x96" type="image/png">
@@ -84,7 +84,7 @@ try { if (location.hash.length < 2 && (/[?&]app=1/.test(location.search) || matc
       "isAccessibleForFree": true,
       "offers": { "@type": "Offer", "price": "0", "priceCurrency": "EUR" },
       "author": { "@id": "https://quiypense.org/#org" },
-      "image": "https://quiypense.org/img/apercu-en-2026-11.png"
+      "image": "https://quiypense.org/img/apercu-en-2026-12.png"
     },
     {
       "@type": "Organization",
@@ -689,7 +689,9 @@ try { if (location.hash.length < 2 && (/[?&]app=1/.test(location.search) || matc
 
   /* en-tête de site */
   .haut { display: flex; align-items: center; justify-content: space-between; gap: 1rem; padding: 14px 0 0; }
-  .marque { font-family: var(--serif); font-weight: 600; font-size: 1.1rem; color: var(--ink); text-decoration: none; white-space: nowrap; }
+  /* Logo (29/11/2026) : le signe des deux moitiés et le nom en minuscules, Instrument Sans gras. */
+  .marque { display: inline-flex; align-items: center; gap: .45em; font-family: var(--sans); font-weight: 600; font-variation-settings: "wght" 700; letter-spacing: -.02em; text-transform: lowercase; font-size: 1.1rem; color: var(--ink); text-decoration: none; white-space: nowrap; }
+  .marque .sigle { height: 1.45em; width: auto; flex: none; }
   /* Menu du site (13/11/2026) : le même en-tête partout. Ordinateur : liens en ligne, « À propos » en sous-menu.
      Mobile : bouton burger, menu plein écran. Même feuille que blog/blog.css, à tenir identique ; l'accueil ajoute le mode réduit ci-dessous. */
   .haut { position: relative; }
@@ -1084,7 +1086,7 @@ try { if (location.hash.length < 2 && (/[?&]app=1/.test(location.search) || matc
 </svg>
 <main>
   <header class="haut" id="haut">
-    <a class="marque" href="./">Who thinks of it?</a>
+    <a class="marque" href="./"><svg class="sigle" viewBox="8 2 48 60" width="19" height="24" aria-hidden="true"><path d="M44.29 5.69A24 24 0 0 0 21.76 48.07Z" fill="#1F6F6B"/><path d="M42.24 15.93A24 24 0 0 1 19.71 58.31Z" fill="#B5502A"/></svg>Who thinks of it?</a>
     <button type="button" class="burger" aria-expanded="false" aria-controls="menu"><span class="sr">Menu</span><i aria-hidden="true"></i></button>
     <nav class="menu" id="menu" aria-label="Site"><div class="sous" hidden><button type="button" class="sous-btn" aria-expanded="false" aria-controls="menu-sous">About</button><div class="sous-liste" id="menu-sous"></div></div><a href="../methode/" hreflang="fr" lang="fr">Method (in French)</a><a href="professionals/" data-lien="pro-menu">Professionals</a><a href="blog/">Resources</a><a href="https://ko-fi.com/quiypense?utm_source=quiypense&amp;utm_medium=menu-en&amp;utm_campaign=soutenir" target="_blank" rel="noopener" data-soutenir="menu">Support</a><a class="btn petit" href="#nomA" id="menu-go">Take stock</a></nav>
   </header>
@@ -3343,7 +3345,11 @@ try { if (location.hash.length < 2 && (/[?&]app=1/.test(location.search) || matc
       const ctx = cv.getContext("2d"), r = compute(), ink = tok("--ink"), muted = tok("--muted");
       ctx.fillStyle = tok("--bg"); ctx.fillRect(0, 0, W, H);
       // en-tête : la marque et un filet d'encre, comme les titres de famille du site
-      texte(ctx, "Who thinks of it?", X, 132, serif(40), ink);
+      // le logo : les deux moitiés (vert et terracotta) puis le nom en minuscules, comme dans l'en-tête du site
+      ctx.save(); ctx.translate(X - 9, 86); ctx.scale(.94, .94);
+      ctx.fillStyle = tok("--a"); ctx.fill(new Path2D("M44.29 5.69A24 24 0 0 0 21.76 48.07Z"));
+      ctx.fillStyle = tok("--alerte"); ctx.fill(new Path2D("M42.24 15.93A24 24 0 0 1 19.71 58.31Z")); ctx.restore();
+      texte(ctx, "who thinks of it?", X + 58, 130, sans(40, 600), ink);
       texte(ctx, "Who does what at home", W - X, 132, sans(26), muted, "right");
       ctx.fillStyle = ink; ctx.fillRect(X, 158, LARG, 3);
       const p = PHRASES[phrase], g = avec ? ajuste(ctx, p, 3, 56, 44) : ajuste(ctx, p, 5, 100, 64);

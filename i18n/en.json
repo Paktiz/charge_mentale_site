@@ -1891,6 +1891,38 @@
   [
    "`${noms} aviez commencé à faire le point : ${v.n} tâche${v.n > 1 ? \"s\" : \"\"} sur ${v.total} déjà répondue${v.n > 1 ? \"s\" : \"\"}, encore ${min} min environ.`",
    "`${noms} had started taking stock: ${v.n} of ${v.total} tasks already answered, about ${min} min to go.`"
+  ],
+  [
+   "<meta name=\"apple-mobile-web-app-title\" content=\"Qui y pense ?\">",
+   "<meta name=\"apple-mobile-web-app-title\" content=\"Who thinks of it?\">"
+  ],
+  [
+   ">Gardez votre résultat sous la main<",
+   ">Keep your result to hand<"
+  ],
+  [
+   "Installez Qui y pense&nbsp;? sur votre téléphone : l'app rouvre votre dernier résultat d'un geste, sans chercher le lien. Votre résultat reste sur ce téléphone, rien n'est envoyé.",
+   "Install Who thinks of it? on your phone: the app reopens your latest result in one tap, no need to find the link. Your result stays on this phone, nothing is sent."
+  ],
+  [
+   "Touchez <strong>Partager</strong>",
+   "Tap <strong>Share</strong>"
+  ],
+  [
+   "(dans la barre de Safari, ou dans le menu «&nbsp;…&nbsp;»), puis <strong>Sur l'écran d'accueil</strong>.",
+   "(in the Safari toolbar, or in the “…” menu), then <strong>Add to Home Screen</strong>."
+  ],
+  [
+   "id=\"installer-go\">Installer l'app<",
+   "id=\"installer-go\">Install the app<"
+  ],
+  [
+   "id=\"installer-non\">Non merci<",
+   "id=\"installer-non\">No thanks<"
+  ],
+  [
+   ".textContent = \"Compris\";",
+   ".textContent = \"Got it\";"
   ]
  ]
 }

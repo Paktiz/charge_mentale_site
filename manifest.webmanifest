@@ -1,7 +1,8 @@
 {
+  "id": "/",
   "name": "Qui y pense ?",
   "short_name": "Qui y pense",
-  "description": "Qui fait quoi à la maison, et qui y pense. Le compte de la charge mentale du foyer, à deux, en dix minutes.",
+  "description": "Qui fait quoi à la maison, et qui y pense. Faites le point sur la charge mentale du foyer, à deux, en dix minutes.",
   "lang": "fr",
   "start_url": "./",
   "display": "standalone",

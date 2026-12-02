@@ -23,6 +23,19 @@ jobs:
       - uses: actions/configure-pages@v5
         with:
           enablement: true
+      # Contrôles avant mise en ligne (02/12/2026) : la version anglaise doit être régénérée depuis le français,
+      # et aucun tiret cadratin ne doit apparaître dans le dépôt. Un échec arrête le déploiement, le site en ligne ne bouge pas.
+      - name: Vérifier que la version anglaise suit le français
+        run: |
+          node tools/traduire.mjs --strict
+          if ! git diff --quiet -- en/index.html catalogue-en.js; then
+            echo "en/index.html ou catalogue-en.js n'est pas à jour : lancer node tools/traduire.mjs et committer le résultat."
+            git diff --stat -- en/index.html catalogue-en.js; exit 1
+          fi
+      - name: Vérifier l'absence de tiret cadratin
+        run: |
+          if git grep -nIP '\xe2\x80\x94' -- . ; then echo "Tiret cadratin trouvé : le remplacer par une virgule, deux-points ou parenthèses."; exit 1; fi
+          echo "OK : aucun tiret cadratin."
       # Seuls les fichiers du site partent en ligne : aucun fichier caché (.git, .github, .gitignore…), aucun .md
       # (README, RELEASE…), ni les outils et leurs entrées (tools/, i18n/ lu par tools/traduire.mjs).
       - name: Assembler le site

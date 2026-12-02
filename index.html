@@ -1880,7 +1880,7 @@ try { if (location.hash.length < 2 && (/[?&]app=1/.test(location.search) || matc
   // Charge mentale pondérée par la fréquence (12/11/2026, décision interne) : une tâche à penser chaque semaine ou plus
   // pèse 3, chaque mois ou plus 2, plus rare 1, selon la fréquence indiquée pour le foyer. Le nombre de choses en tête
   // reste affiché tel quel ; les pourcentages de charge mentale suivent le poids.
-  function poids(st) { const f = st.n * 365.25 / J[st.p]; return f >= 51.9 ? 3 : f >= 11.9 ? 2 : 1; }
+  function poids(st) { const f = st.n * 365.25 / J[st.p]; return f >= 51.9 ? 3 : f >= 11.9 ? 2 : 1; }   // seuils copiés de data/regles.json du dépôt privé
   function parts(who, pa = 50) { return who === "a" || who === "b" ? [[who, 1]] : who === "both" ? [["a", pa / 100], ["b", 1 - pa / 100]] : []; }
 
   // Familles recomposées (14/11/2026, idée de Marie) : deux vues du résultat. « Votre couple » (par défaut) ne garde des
@@ -2478,7 +2478,7 @@ try { if (location.hash.length < 2 && (/[?&]app=1/.test(location.search) || matc
     if (vide(S.proA) && vide(S.proB)) return null;
     return { a: vide(S.proA) ? 0 : S.proA, b: vide(S.proB) ? 0 : S.proB, zeroA: vide(S.proA), zeroB: vide(S.proB) };
   }
-  function travailCat(pf, ph) {   // mêmes règles que tools/reperes.py
+  function travailCat(pf, ph) {   // copie de data/regles.json du dépôt privé (tools/test_regles.py vérifie)
     if (pf === null || pf === undefined || ph === null || ph === undefined) return null;
     if (pf >= 30 && ph >= 30) return "deux-tp";
     if (ph - pf > 5) return "lui-plus";

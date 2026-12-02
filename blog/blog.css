@@ -111,6 +111,11 @@ main { max-width: 68ch; margin: 0 auto; padding: 32px 16px 48px; }
 .pied-titre { margin: 0 0 .3rem; font-size: .78rem; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; color: var(--ink); }
 .pied-cols a { padding: .28rem 0; color: var(--ink); text-decoration: none; overflow-wrap: anywhere; }
 .pied-cols a:hover, .pied-cols a[aria-current] { text-decoration: underline; text-underline-offset: 3px; }
+/* Réseaux (02/12/2026) : deux icônes discrètes, cible tactile de 44 px, sans texte visible (aria-label). */
+.pied-reseaux { display: flex; gap: .25rem; margin: -.4rem 0 .6rem -11px; }
+.pied-reseaux a { display: inline-flex; align-items: center; justify-content: center; width: 44px; height: 44px; border-radius: 999px; color: var(--muted); }
+.pied-reseaux a:hover { color: var(--ink); background: var(--bg-2); }
+.pied-reseaux svg { width: 22px; height: 22px; fill: currentColor; }
 .pied-bas { margin: 0; padding-top: 1rem; border-top: 1px solid var(--line); font-size: .82rem; }
 /* Mobile : deux colonnes équilibrées, « Le site » puis « Légal » à gauche, « À propos » à droite. */
 @media (max-width: 520px) { .pied-cols { grid-template-columns: 1fr 1fr; } .pied-cols div:nth-child(1) { grid-area: 1 / 1; } .pied-cols div:nth-child(3) { grid-area: 2 / 1; } .pied-cols div:nth-child(2) { grid-area: 1 / 2 / span 2; } .pied-cols a { padding: .45rem 0; } }

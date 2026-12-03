@@ -61,19 +61,19 @@
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", demarrer); else demarrer();
 })();
 
-/* Menu du site : burger sur mobile, sous-menu « À propos » sur ordinateur. Même code dans index.html pour l'accueil. */
+/* Menu du site : burger à 900 px et moins ; au-dessus, menus déroulants (Guides, Pour les pros, À propos). Même code dans index.html pour l'accueil. */
 (function () {
   function init() {
     var h = document.querySelector(".haut"), b = h && h.querySelector(".burger"); if (!b) return;
-    var s = h.querySelector(".sous"), sb = s && s.querySelector(".sous-btn");
+    var ss = [].slice.call(h.querySelectorAll(".sous"));
     function menu(o) { h.classList.toggle("ouvert", o); b.setAttribute("aria-expanded", String(o)); document.documentElement.classList.toggle("menu-ouvert", o); }
-    function sous(o) { if (s) { s.classList.toggle("ouvert", o); sb.setAttribute("aria-expanded", String(o)); } }
+    function sous(x, o) { ss.forEach(function (s) { var v = s === x && o; s.classList.toggle("ouvert", v); s.querySelector(".sous-btn").setAttribute("aria-expanded", String(v)); }); }
     b.addEventListener("click", function () { menu(!h.classList.contains("ouvert")); });
-    if (sb) sb.addEventListener("click", function () { sous(!s.classList.contains("ouvert")); });
-    document.addEventListener("click", function (e) { if (s && !s.contains(e.target)) sous(false); if (!h.contains(e.target)) menu(false); });
-    document.addEventListener("keydown", function (e) { if (e.key === "Escape") { if (h.classList.contains("ouvert")) b.focus(); menu(false); sous(false); } });
-    h.querySelectorAll(".menu a").forEach(function (a) { a.addEventListener("click", function () { menu(false); }); });
-    if (window.matchMedia) matchMedia("(min-width: 761px)").addEventListener("change", function () { menu(false); });
+    ss.forEach(function (s) { s.querySelector(".sous-btn").addEventListener("click", function () { sous(s, !s.classList.contains("ouvert")); }); });
+    document.addEventListener("click", function (e) { if (!e.target.closest || !e.target.closest(".sous")) sous(null, false); if (!h.contains(e.target)) menu(false); });
+    document.addEventListener("keydown", function (e) { if (e.key === "Escape") { var o = h.querySelector(".sous.ouvert"); if (o) o.querySelector(".sous-btn").focus(); else if (h.classList.contains("ouvert")) b.focus(); menu(false); sous(null, false); } });
+    h.querySelectorAll(".menu a").forEach(function (a) { a.addEventListener("click", function () { menu(false); sous(null, false); }); });
+    if (window.matchMedia) matchMedia("(min-width: 901px)").addEventListener("change", function () { menu(false); sous(null, false); });
   }
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", init); else init();
 })();

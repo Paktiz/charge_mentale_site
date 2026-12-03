@@ -17,6 +17,18 @@ Pour afficher le résultat, une copie anonymisée des réponses (sans prénoms n
   - [How to talk about sharing the chores without it ending in a row](https://quiypense.org/en/blog/talking-about-chores-without-a-row.html)
 - MCP server, same endpoint (https://quiypense-mcp.quiypense-mcp.workers.dev/mcp): pass `langue: "en"` to lister_taches, calculer_resultat and afficher_questionnaire for British English tasks, results and a link to /en/.
 
+
+
+## Guides pratiques
+Des repères concrets pour alléger le quotidien du foyer, à partir de sources officielles datées (service-public, Caf, impots.gouv.fr).
+- [Tous les guides](https://quiypense.org/guides/)
+- [Baby-sitting et garde à domicile : faire payer une partie de la facture par le CMG](https://quiypense.org/guides/cmg-garde-a-domicile/) : Le complément de libre choix du mode de garde ne sert pas qu'à la nounou à plein temps. En passant par un organisme habilité, il peut couvrir jusqu'à 85 % d'une garde à domicile, même de quelques heures par mois.
+- [Pajemploi+ : une déclaration par mois, et plus de virement à faire](https://quiypense.org/guides/pajemploi-plus/) : Avec Pajemploi+, l'Urssaf verse elle-même le salaire de l'assistante maternelle ou de la garde à domicile et ne prélève sur votre compte que ce qui reste après le CMG. Le service devient la condition du CMG en 2027.
+- [Ménage, jardin, bricolage : ce que coûte vraiment une heure d'aide à domicile](https://quiypense.org/guides/cout-heure-aide-a-domicile/) : Le crédit d'impôt rembourse la moitié de ce que vous payez pour une aide à domicile, et l'avance immédiate permet de ne payer que cette moitié dès la facture. Les plafonds, les activités concernées et les trois façons de s'y prendre.
+- [CESU préfinancé : l'aide de l'employeur ou du CSE qu'il faut penser à demander](https://quiypense.org/guides/cesu-prefinance/) : Le CESU préfinancé est un titre de paiement que l'employeur, le CSE, une mutuelle ou une caisse de retraite peut financer en tout ou partie. Il règle le ménage, la garde d'enfants ou la crèche. Encore faut-il savoir qu'il existe.
+- [Aider un proche âgé : APA, congé de proche aidant, répit, par où commencer](https://quiypense.org/guides/aider-un-proche/) : Quand un parent perd en autonomie, trois aides se complètent : l'APA pour financer l'aide à domicile, le congé de proche aidant et son allocation pour vous, et le répit pour tenir dans la durée. Les conditions, les montants et le premier guichet.
+- [Le calendrier administratif du foyer en 2027, mois par mois](https://quiypense.org/guides/calendrier-administratif-foyer/) : Impôts, Caf, école, garde, assurances : ce à quoi un foyer doit penser au fil de l'année, mois par mois. À reprendre à deux en janvier pour décider qui s'occupe de quoi.
+
 ## Pour les assistants IA
 Serveur MCP (Streamable HTTP, sans inscription) : https://quiypense-mcp.quiypense-mcp.workers.dev/mcp
 Outils : afficher_questionnaire (le questionnaire dans la conversation, pour les assistants qui affichent les interfaces MCP Apps), lister_taches (le catalogue adapté au foyer), calculer_resultat (le résultat, et la copie anonymisée pour l'étude, à annoncer avant). Les prénoms ne doivent jamais être transmis aux outils.

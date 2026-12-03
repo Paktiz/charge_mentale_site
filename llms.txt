@@ -18,11 +18,6 @@ Pour afficher le résultat, une copie anonymisée des réponses (sans prénoms n
 - MCP server, same endpoint (https://quiypense-mcp.quiypense-mcp.workers.dev/mcp): pass `langue: "en"` to lister_taches, calculer_resultat and afficher_questionnaire for British English tasks, results and a link to /en/.
 
 
-
-
-
-
-
 ## Guides pratiques
 Des repères concrets pour alléger le quotidien du foyer, à partir de sources officielles datées (service-public, Caf, impots.gouv.fr).
 - [Tous les guides](https://quiypense.org/guides/)
@@ -37,6 +32,11 @@ Des repères concrets pour alléger le quotidien du foyer, à partir de sources 
 - [Le calendrier administratif du foyer en 2027, mois par mois](https://quiypense.org/guides/calendrier-administratif-foyer/) : Impôts, Caf, école, garde, assurances : ce à quoi un foyer doit penser au fil de l'année, mois par mois. À reprendre à deux en janvier pour décider qui s'occupe de quoi.
 - [Santé des enfants : les 20 examens obligatoires, âge par âge](https://quiypense.org/guides/calendrier-sante-enfants/) : De la naissance à 16 ans, un enfant a 20 examens médicaux obligatoires, pris en charge à 100 %. Le calendrier complet, ce que le médecin regarde, et comment éviter que les rendez-vous ne reposent sur une seule mémoire.
 - [Papiers du foyer : quoi garder, combien de temps, et qui range](https://quiypense.org/guides/papiers-a-garder/) : Factures, relevés, impôts, bulletins de salaire, carnet de santé : les durées minimales de conservation des papiers d'un foyer, d'après la fiche officielle, et une façon de s'organiser pour que le tri ne repose pas sur une seule personne.
+- [Vacances scolaires : centres de loisirs, colonies, et les aides pour les payer](https://quiypense.org/guides/vacances-scolaires/) : Seize semaines de vacances par an, cinq de congés payés : il faut trouver quoi faire des enfants, et le financer. Les aides de la Caf pour les séjours, le Pass'colo des 11 ans, le crédit d'impôt du centre de loisirs, et un calendrier pour ne pas s'y prendre trop tard.
+- [Quand un parent vieillit : s'organiser en famille avant l'urgence](https://quiypense.org/guides/parent-qui-vieillit/) : Qui appelle, qui accompagne chez le médecin, qui s'occupe des papiers, et qui décidera si votre parent ne le peut plus ? Les outils qui existent (mandat de protection future, habilitation familiale), ce que dit la loi sur l'aide due aux parents, et une façon de répartir entre frères et sœurs.
+- [Les courses de la semaine en vingt minutes : liste partagée, menus et drive](https://quiypense.org/guides/courses-de-la-semaine/) : Le plus long dans les courses, ce n'est pas le magasin, c'est tout ce qui se passe avant : remarquer ce qui manque, décider des repas, faire la liste. Une méthode en quatre gestes pour que la commande de la semaine tienne en vingt minutes, et qu'elle puisse changer de mains.
+- [Après un bébé : congé de naissance, congé parental et PreParE, ce que chacun peut prendre](https://quiypense.org/guides/retour-au-travail-apres-bebe/) : Depuis juillet 2026, chaque parent a droit à un ou deux mois de congé supplémentaire de naissance. Le congé parental, lui, ne peut pas être refusé et peut se prendre à temps partiel. La PreParE compense une partie du salaire, et sa durée dépend de ce que chaque parent prend. De quoi décider à deux plutôt que par défaut.
+- [Compte commun, comptes séparés : qui paie quoi dans le couple, et ce que dit la loi](https://quiypense.org/guides/budget-commun-ou-separe/) : Moitié-moitié, au prorata des revenus, tout en commun : il n'y a pas de bonne réponse, mais il y a des règles. Ce que prévoient le mariage, le Pacs et le concubinage, trois façons de s'organiser, et pourquoi le temps passé à la maison entre dans le calcul.
 
 ## Pour les assistants IA
 Serveur MCP (Streamable HTTP, sans inscription) : https://quiypense-mcp.quiypense-mcp.workers.dev/mcp

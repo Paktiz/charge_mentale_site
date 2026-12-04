@@ -40,6 +40,7 @@
   table.faits td { padding: .6rem .7rem .6rem 0; border-bottom: 1px solid var(--line); vertical-align: top; }
   table.faits td:first-child { font-family: var(--serif); font-weight: 600; }
   table.faits td:last-child { color: var(--muted); font-size: .88rem; }
+  table.faits.comparaison td:last-child { color: inherit; font-size: inherit; }
   .note-methode { font-size: .88rem; color: var(--muted); }
   ul.essentiel { padding-left: 1.1rem; } ul.essentiel li { margin-bottom: .7rem; }
   .citer { margin: 1rem 0 1.6rem; padding: 1rem 1.1rem; background: var(--bg-2); border-radius: 12px; font-family: var(--serif); font-size: 1.05rem; line-height: 1.4; }
@@ -51,7 +52,7 @@
   }
 </style>
 <script type="application/ld+json">
-{"@context": "https://schema.org", "@type": "WebPage", "name": "The mental load in couples: the 2026 figures", "inLanguage": "en", "url": "https://quiypense.org/en/figures/", "description": "In 84% of couples, she carries more than half of the mental load. The 2026 figures from the Who thinks of it? study, task by task, across 27,819 couples.", "datePublished": "2026-11-27", "dateModified": "2026-11-27", "isPartOf": {"@type": "WebSite", "name": "Who thinks of it?", "url": "https://quiypense.org/en/"}, "publisher": {"@id": "https://quiypense.org/#org", "@type": "Organization", "name": "Qui y pense ?", "url": "https://quiypense.org/"}, "mainEntity": {"@id": "https://quiypense.org/en/figures/#etude"}}
+{"@context": "https://schema.org", "@type": "WebPage", "name": "The mental load in couples: the 2026 figures", "inLanguage": "en", "url": "https://quiypense.org/en/figures/", "description": "In 84% of couples, she carries more than half of the mental load. The 2026 figures from the Who thinks of it? study, task by task, across 27,819 couples.", "datePublished": "2026-11-27", "dateModified": "2026-12-04", "isPartOf": {"@type": "WebSite", "name": "Who thinks of it?", "url": "https://quiypense.org/en/"}, "publisher": {"@id": "https://quiypense.org/#org", "@type": "Organization", "name": "Qui y pense ?", "url": "https://quiypense.org/"}, "mainEntity": {"@id": "https://quiypense.org/en/figures/#etude"}}
 </script>
 <script type="application/ld+json">
 {"@context": "https://schema.org", "@type": "Dataset", "@id": "https://quiypense.org/en/figures/#etude", "name": "Who thinks of it? study on the sharing of household tasks and the mental load in couples", "description": "Open, anonymous study run since September 2026 from answers to the Who thinks of it? (Qui y pense ?) test: for each of 50 household tasks, who does it (time) and who thinks of it (mental load). 27,819 woman-man couples as of 26 November 2026. Only aggregated results are published.", "url": "https://quiypense.org/en/figures/", "inLanguage": "en", "isAccessibleForFree": true, "creator": {"@type": "Organization", "@id": "https://quiypense.org/#org", "name": "Qui y pense ?", "url": "https://quiypense.org/"}, "temporalCoverage": "2026-09/2026-11-26", "spatialCoverage": {"@type": "Place", "name": "France"}, "variableMeasured": ["Share of the mental load carried by each person", "Share of domestic time carried by each person", "Hours of household tasks per week", "Number of children", "Who fills in the questionnaire", "Paid working hours per week"], "measurementTechnique": "Online questionnaire, two questions per task (who does it, who thinks of it); default durations from the INSEE time-use survey; mental load weighted by task frequency.", "keywords": ["mental load", "household chores", "domestic work", "couples", "statistics 2026"], "datePublished": "2026-11-27", "dateModified": "2026-11-26", "distribution": [{"@type": "DataDownload", "encodingFormat": "text/csv", "contentUrl": "https://quiypense.org/chiffres/qui-y-pense-chiffres-2026-11-26.csv"}]}
@@ -132,6 +133,19 @@
   </table>
   </div>
   <p class="note-methode">The rows on 13,176 couples cover those who entered their paid working hours, figures as of 15 November 2026. More in the article <a href="/en/blog/paid-work-and-housework.html">Paid work and work at home</a>.</p>
+
+  <h2 id="insee">What INSEE says</h2>
+  <p>On 3 December 2026, INSEE, the French national statistics office, published its edition “Women and men, equality in question”. It uses a different method: a single overall question, put to a representative sample of 4,000 people (DREES opinion barometer, 2024). Both studies point the same way.</p>
+  <div class="faits-cadre">
+  <table class="faits comparaison">
+    <tr><th>Finding</th><th>INSEE and DREES</th><th>Who thinks of it?</th></tr>
+    <tr><td>She carries most of the mental load</td><td>59% of women say so, 9% of men say it of themselves</td><td>She carries more than half in 84% of couples</td></tr>
+    <tr><td>The answer depends on who answers</td><td>Equal sharing: 50% of men see it, 34% of women</td><td>Her share: 69% when she fills it in, 48% when he does</td></tr>
+    <tr><td>Children add to the load</td><td>She carries most of it: 57% without children, 62% with</td><td>Her share: 60% without children, 66% with three or more</td></tr>
+  </table>
+  </div>
+  <p>INSEE brings representativeness, Who thinks of it? the task-by-task detail and the time. The edition adds a figure on young children: a child under 6 spends on average 23 hours a week alone with their mother and 6 hours alone with their father, and 45% are never alone with him (DREES, childcare survey 2021).</p>
+  <p class="note-methode">Sources: INSEE, <a href="https://www.insee.fr/fr/statistiques/9092603">France, portrait social, 2026 edition</a> (in French), section 6.1 “Combining work and family” and the report on present fathers.</p>
 
   <aside class="compte">
 <p class="compte-titre">Take stock at home</p>

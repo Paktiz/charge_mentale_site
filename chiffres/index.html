@@ -40,6 +40,7 @@
   table.faits td { padding: .6rem .7rem .6rem 0; border-bottom: 1px solid var(--line); vertical-align: top; }
   table.faits td:first-child { font-family: var(--serif); font-weight: 600; }
   table.faits td:last-child { color: var(--muted); font-size: .88rem; }
+  table.faits.comparaison td:last-child { color: inherit; font-size: inherit; }
   .note-methode { font-size: .88rem; color: var(--muted); }
   ul.essentiel { padding-left: 1.1rem; } ul.essentiel li { margin-bottom: .7rem; }
   .citer { margin: 1rem 0 1.6rem; padding: 1rem 1.1rem; background: var(--bg-2); border-radius: 12px; font-family: var(--serif); font-size: 1.05rem; line-height: 1.4; }
@@ -51,7 +52,7 @@
   }
 </style>
 <script type="application/ld+json">
-{"@context": "https://schema.org", "@type": "WebPage", "name": "Charge mentale dans le couple&nbsp;: les chiffres 2026", "inLanguage": "fr", "url": "https://quiypense.org/chiffres/", "description": "Dans 84 % des couples, elle porte plus de la moitié de la charge mentale. Les chiffres 2026 de l'étude Qui y pense ?, tâche par tâche, sur 27 819 couples.", "datePublished": "2026-11-27", "dateModified": "2026-11-27", "isPartOf": {"@type": "WebSite", "name": "Qui y pense ?", "url": "https://quiypense.org/"}, "publisher": {"@id": "https://quiypense.org/#org", "@type": "Organization", "name": "Qui y pense ?", "url": "https://quiypense.org/"}, "mainEntity": {"@id": "https://quiypense.org/chiffres/#etude"}}
+{"@context": "https://schema.org", "@type": "WebPage", "name": "Charge mentale dans le couple&nbsp;: les chiffres 2026", "inLanguage": "fr", "url": "https://quiypense.org/chiffres/", "description": "Dans 84 % des couples, elle porte plus de la moitié de la charge mentale. Les chiffres 2026 de l'étude Qui y pense ?, tâche par tâche, sur 27 819 couples.", "datePublished": "2026-11-27", "dateModified": "2026-12-04", "isPartOf": {"@type": "WebSite", "name": "Qui y pense ?", "url": "https://quiypense.org/"}, "publisher": {"@id": "https://quiypense.org/#org", "@type": "Organization", "name": "Qui y pense ?", "url": "https://quiypense.org/"}, "mainEntity": {"@id": "https://quiypense.org/chiffres/#etude"}}
 </script>
 <script type="application/ld+json">
 {"@context": "https://schema.org", "@type": "Dataset", "@id": "https://quiypense.org/chiffres/#etude", "name": "Étude Qui y pense ? sur la répartition des tâches et la charge mentale dans le couple", "description": "Étude ouverte et anonyme menée depuis septembre 2026 à partir des réponses au test Qui y pense ? : pour chacune des 50 tâches du foyer, qui s'en occupe (le temps) et qui y pense (la charge mentale). 27 819 couples femme-homme au 26 novembre 2026. Seuls des résultats agrégés sont publiés.", "url": "https://quiypense.org/chiffres/", "inLanguage": "fr", "isAccessibleForFree": true, "creator": {"@type": "Organization", "@id": "https://quiypense.org/#org", "name": "Qui y pense ?", "url": "https://quiypense.org/"}, "temporalCoverage": "2026-09/2026-11-26", "spatialCoverage": {"@type": "Place", "name": "France"}, "variableMeasured": ["Part de la charge mentale portée par chaque personne", "Part du temps domestique portée par chaque personne", "Heures de tâches domestiques par semaine", "Nombre d'enfants", "Qui remplit le questionnaire", "Heures de travail payé par semaine"], "measurementTechnique": "Questionnaire en ligne, deux questions par tâche (qui s'en occupe, qui y pense) ; durées par défaut issues de l'enquête Emploi du temps de l'INSEE ; charge mentale pondérée par la fréquence des tâches.", "keywords": ["charge mentale", "répartition des tâches", "travail domestique", "couple", "chiffres 2026"], "datePublished": "2026-11-27", "dateModified": "2026-11-26", "distribution": [{"@type": "DataDownload", "encodingFormat": "text/csv", "contentUrl": "https://quiypense.org/chiffres/qui-y-pense-chiffres-2026-11-26.csv"}]}
@@ -132,6 +133,19 @@
   </table>
   </div>
   <p class="note-methode">Les lignes sur 13&nbsp;176 couples portent sur ceux qui ont indiqué leurs heures de travail payé, chiffres arrêtés au 15 novembre 2026. Le détail est dans l'article <a href="/blog/travail-paye-et-maison.html">Travail payé et travail à la maison</a>.</p>
+
+  <h2 id="insee">Ce que dit l'Insee</h2>
+  <p>L'Insee a publié le 3 décembre 2026 son édition «&nbsp;Femmes et hommes, l'égalité en questions&nbsp;». Elle repose sur une autre méthode&nbsp;: une seule question globale, posée à un échantillon représentatif de 4&nbsp;000 personnes (baromètre d'opinion de la Drees, 2024). Les deux études vont dans le même sens.</p>
+  <div class="faits-cadre">
+  <table class="faits comparaison">
+    <tr><th>Constat</th><th>Insee et Drees</th><th>Qui y pense&nbsp;?</th></tr>
+    <tr><td>Elle porte l'essentiel de la charge mentale</td><td>59&nbsp;% des femmes le disent, 9&nbsp;% des hommes le disent d'eux-mêmes</td><td>Elle en porte plus de la moitié dans 84&nbsp;% des couples</td></tr>
+    <tr><td>La réponse dépend de qui répond</td><td>Partage égal&nbsp;: 50&nbsp;% des hommes le voient, 34&nbsp;% des femmes</td><td>Part portée par elle&nbsp;: 69&nbsp;% quand elle remplit, 48&nbsp;% quand il remplit</td></tr>
+    <tr><td>Les enfants alourdissent la charge</td><td>Elle porte l'essentiel&nbsp;: 57&nbsp;% sans enfant, 62&nbsp;% avec</td><td>Part portée par elle&nbsp;: 60&nbsp;% sans enfant, 66&nbsp;% avec trois enfants et plus</td></tr>
+  </table>
+  </div>
+  <p>L'Insee apporte la représentativité, Qui y pense&nbsp;? le détail tâche par tâche et le temps. L'édition ajoute un chiffre sur les jeunes enfants&nbsp;: un enfant de moins de 6 ans passe en moyenne 23 heures par semaine seul avec sa mère et 6 heures seul avec son père, et 45&nbsp;% ne sont jamais seuls avec lui (Drees, enquête Modes de garde 2021).</p>
+  <p class="note-methode">Sources&nbsp;: Insee, <a href="https://www.insee.fr/fr/statistiques/9092603">France, portrait social, édition 2026</a>, fiche 6.1 «&nbsp;Articuler emploi et famille&nbsp;» et dossier «&nbsp;Des pères présents&nbsp;».</p>
 
   <aside class="compte">
 <p class="compte-titre">Faites le point chez vous</p>

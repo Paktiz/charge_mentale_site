@@ -58,17 +58,22 @@
   @media (max-width: 720px) { .atouts { grid-template-columns: 1fr; } .colle p { display: none; } .colle { justify-content: space-between; } }
   @media print { .colle { display: none; } }
   body { padding-bottom: 4rem; }
-  .apercu { margin: 1.4rem 0 1rem; border-radius: 14px; overflow: hidden; background: var(--ink); color: #FAF6EF; }
+  .apercu { margin: 1.4rem 0 1rem; border-radius: 14px; overflow: hidden; background: #1F6F6B; color: #FAF6EF; }
+  .apercu .familles { padding: 1rem 1.1rem; border-radius: 10px; background: #FAF6EF; color: var(--ink); }
+  .apercu .b { transform-origin: left center; } .apercu.vu .b { animation: pousse .9s cubic-bezier(.2,.7,.2,1) both; } .apercu.vu .ligne:nth-child(3) .b { animation-delay: .12s; } .apercu.vu .ligne:nth-child(4) .b { animation-delay: .24s; } .apercu.vu .ligne:nth-child(5) .b { animation-delay: .36s; }
+  .apercu.vu .gros { animation: monte .7s ease-out both; }
+  @keyframes pousse { from { transform: scaleX(0); } } @keyframes monte { from { opacity: 0; transform: translateY(12px); } }
+  @media (prefers-reduced-motion: reduce) { .apercu.vu .b, .apercu.vu .gros { animation: none; } }
   .apercu-tete { display: flex; flex-wrap: wrap; justify-content: space-between; gap: .3rem 1rem; padding: .7rem 1.3rem; border-bottom: 1px solid rgba(250,246,239,.2); font-size: .8rem; font-weight: 600; letter-spacing: .06em; text-transform: uppercase; }
   .apercu .fictif { letter-spacing: 0; text-transform: none; font-weight: 400; opacity: .8; }
   .apercu-corps { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 1.6rem; padding: 1.4rem 1.3rem 1.5rem; }
   .apercu p { margin: 0; } .apercu .gros { font-family: var(--serif); font-size: 4rem; font-weight: 600; line-height: 1; margin-bottom: .5rem; }
   .apercu .repere { margin-top: .8rem; font-weight: 600; } .apercu .base { margin-top: .6rem; font-size: .8rem; opacity: .75; }
   .apercu .legende { font-size: .8rem; margin-bottom: .7rem; } .apercu .pastille { display: inline-block; width: .7rem; height: .7rem; border-radius: 2px; margin: 0 .3rem 0 .6rem; vertical-align: -1px; } .apercu .pastille:first-child { margin-left: 0; }
-  .apercu .orga { background: #F2C14E; } .apercu .etude { background: rgba(250,246,239,.38); }
+  .apercu .orga { background: #1F6F6B; } .apercu .etude { background: #B5502A; }
   .apercu .ligne { display: grid; grid-template-columns: 8.5rem 1fr; gap: .6rem; align-items: center; margin-bottom: .6rem; font-size: .88rem; }
   .apercu .barres { display: flex; flex-direction: column; gap: 3px; } .apercu .b { display: block; height: .95rem; border-radius: 0 3px 3px 0; text-align: right; }
-  .apercu .b b { display: inline-block; padding-right: .35rem; font-size: .7rem; line-height: .95rem; font-weight: 600; vertical-align: top; } .apercu .b.orga b { color: var(--ink); }
+  .apercu .b b { display: inline-block; padding-right: .35rem; font-size: .7rem; line-height: .95rem; font-weight: 600; vertical-align: top; } .apercu .b b { color: #fff; }
   @media (max-width: 720px) { .apercu-corps { grid-template-columns: 1fr; } .apercu .gros { font-size: 3.2rem; } .apercu .ligne { grid-template-columns: 6.8rem 1fr; } }
   .lien-pro { display: flex; flex-wrap: wrap; align-items: center; gap: .6rem 1rem; margin: .8rem 0 2rem; padding: .9rem 1.1rem;
     background: var(--paper); border: 1.5px solid var(--line); border-radius: 12px; }
@@ -161,7 +166,7 @@
       Personne n'a à montrer son résultat.</li>
   </ol>
 
-  <h2 id="rapport">Un rapport pour votre organisation <span class="bientot">en préparation</span></h2>
+  <h2 id="rapport">Un rapport pour votre organisation</h2>
   <p>Pour aller plus loin que le message&nbsp;: un lien propre à votre organisation, et un rapport d'ensemble dès que
     30&nbsp;personnes ont fait le point. Vous y lisez la répartition moyenne dans les foyers de vos salariés, famille de
     tâches par famille, à côté de celle de l'ensemble des foyers de l'étude. Pour chaque salarié, rien ne change&nbsp;:
@@ -198,6 +203,7 @@
     l'ouverture.</p>
   <script>
     const ping = (test, choix) => { try { fetch("https://charlusminus.app.n8n.cloud/webhook/quiypense-interet", { method: "POST", mode: "no-cors", keepalive: true, body: new URLSearchParams({ test, choix, page: location.origin + location.pathname }) }); } catch (e) {} };
+    if ("IntersectionObserver" in window) { const v = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add("vu"); v.unobserve(e.target); } }), { threshold: .35 }); document.querySelectorAll(".apercu").forEach(x => v.observe(x)); } else document.querySelectorAll(".apercu").forEach(x => x.classList.add("vu"));
     document.querySelectorAll("[data-reserver]").forEach(a => a.addEventListener("click", () => { ping("orga", a.dataset.reserver); if (window.gtag && window.__ga) gtag("event", "rapport_orga_reserver", { formule: a.dataset.reserver }); }));
     document.querySelectorAll("[data-relais]").forEach(a => a.addEventListener("click", () => { ping("relais", "page-entreprises"); if (window.gtag && window.__ga) gtag("event", "relais_employeur", { moyen: "page-entreprises" }); }));
     document.addEventListener("DOMContentLoaded", () => { const c = document.getElementById("colle"), r = document.getElementById("rapport"), f = document.querySelector(".formules");

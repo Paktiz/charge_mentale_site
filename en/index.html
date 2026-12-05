@@ -563,6 +563,7 @@ try { if (location.hash.length < 2 && (/[?&]app=1/.test(location.search) || matc
   /* lien vers l'article « parler sans dispute », sous l'envoi (09/11/2026 : avis de dispute et de colère après le résultat) */
   .parler { margin-top: 1rem; padding: .9rem 1rem; background: var(--bg-2); border-left: 3px solid var(--alerte); border-radius: 0 var(--r) var(--r) 0; font-size: .92rem; }
   .parler a { color: var(--ink); font-weight: 600; text-underline-offset: 3px; }
+  .parler input[type=email] { font: inherit; width: 13rem; max-width: 100%; margin-top: .3rem; padding: .2rem .5rem; border: 1px solid var(--ink); border-radius: 6px; background: var(--bg); color: var(--ink); }
   .plan-oui { margin-left: .2rem; padding: 0; border: 0; background: none; font: inherit; font-weight: 600; color: var(--ink); text-decoration: underline; text-underline-offset: 3px; cursor: pointer; }
   .avert-5050 { margin-top: 1rem; padding: .9rem 1rem; background: var(--bg-2); border-left: 3px solid var(--alerte); border-radius: 0 var(--r) var(--r) 0; font-size: .92rem; }
   .avert-5050 strong { display: block; margin-bottom: .15rem; }
@@ -2995,8 +2996,12 @@ try { if (location.hash.length < 2 && (/[?&]app=1/.test(location.search) || matc
     b.addEventListener("click", () => { const o = !h.classList.contains("ouvert"); menu(o); if (o && window.__ga) gtag("event", "menu_ouvert"); });
     // Liens internes : un événement GA plutôt que des paramètres utm dans l'adresse (15/11/2026), qui créaient des doublons indexés.
     document.addEventListener("click", e => { const a = e.target.closest && e.target.closest("a[data-lien]"); if (a && window.__ga) gtag("event", "lien_interne", { origine: a.dataset.lien }); });
-    { const ping = (test, choix) => { try { fetch("https://charlusminus.app.n8n.cloud/webhook/quiypense-interet", { method: "POST", mode: "no-cors", keepalive: true, body: new URLSearchParams({ test, choix, page: location.origin + location.pathname }) }); } catch (e) {} };
-      document.querySelectorAll("[data-plan]").forEach(b => b.addEventListener("click", () => { document.getElementById("plan-choix").hidden = true; document.getElementById("plan-merci").hidden = false; ping("plan", b.dataset.plan); if (window.__ga) gtag("event", "plan_interet", { prix: 12, usage: b.dataset.plan === "offrir" ? "offrir" : "pour-nous" }); }));
+    { const ping = (test, choix, email) => { try { fetch("https://charlusminus.app.n8n.cloud/webhook/quiypense-interet", { method: "POST", mode: "no-cors", keepalive: true, body: new URLSearchParams(Object.assign({ test, choix, page: location.origin + location.pathname }, email ? { email } : {})) }); } catch (e) {} };
+      let planChoix = "plan";
+      { const ok = document.getElementById("plan-prevenir-ok"), em = document.getElementById("plan-email");
+        if (ok) { const envoi = () => { if (!em.value.trim() || !em.checkValidity()) { em.focus(); return; } ping("prevenir", planChoix, em.value.trim()); document.getElementById("plan-prevenir").hidden = true; document.getElementById("plan-note").hidden = false; if (window.__ga) gtag("event", "prevenir_lancement", { offre: planChoix }); };
+          ok.addEventListener("click", envoi); em.addEventListener("keydown", e => { if (e.key === "Enter") { e.preventDefault(); envoi(); } }); } }
+      document.querySelectorAll("[data-plan]").forEach(b => b.addEventListener("click", () => { document.getElementById("plan-choix").hidden = true; document.getElementById("plan-merci").hidden = false; planChoix = b.dataset.plan === "offrir" ? "offrir" : "plan"; ping("plan", b.dataset.plan); if (window.__ga) gtag("event", "plan_interet", { prix: 12, usage: b.dataset.plan === "offrir" ? "offrir" : "pour-nous" }); }));
       document.querySelectorAll("[data-relais]").forEach(b => b.addEventListener("click", () => { if (b.dataset.message && navigator.clipboard) navigator.clipboard.writeText(b.dataset.message).then(() => { document.getElementById("relais-ok").hidden = false; }).catch(() => {}); ping("relais", b.dataset.relais); if (window.__ga) gtag("event", "relais_employeur", { moyen: b.dataset.relais }); })); }   // test de prix du 05/12/2026
     ss.forEach(s => s.querySelector(".sous-btn").addEventListener("click", () => sous(s, !s.classList.contains("ouvert"))));
     document.addEventListener("click", e => { if (!e.target.closest || !e.target.closest(".sous")) sous(null, false); if (!h.contains(e.target)) menu(false); });

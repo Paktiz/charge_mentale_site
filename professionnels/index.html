@@ -59,7 +59,8 @@
   @media print { .haut, .pied, .cta, .lien-pro button, .fil { display: none; } }
   .sondage { margin: 0 0 1.2rem; display: flex; flex-wrap: wrap; gap: .5rem; }
   .sondage p { flex: 1 0 100%; margin: 0 0 .2rem; }
-  .sondage button { font-family: inherit; cursor: pointer; }
+  #pro-email { font: inherit; width: 14rem; max-width: 100%; padding: .35rem .6rem; border: 1px solid currentColor; border-radius: 6px; background: transparent; color: inherit; }
+    .sondage button { font-family: inherit; cursor: pointer; }
   @media print { .sondage, #espace-pro, #espace-pro + p { display: none; } }
 </style>
 <script type="application/ld+json">
@@ -190,13 +191,23 @@
     <button class="btn petit secondary" type="button" data-reponse="par-couple">Plutôt un paiement par couple suivi</button>
   </div>
   <p class="date">Réponse anonyme, en un clic&nbsp;: seul le bouton choisi nous parvient, sans rien qui vous identifie.</p>
+  <p id="pro-prevenir" hidden>Merci. Pour être prévenu à l'ouverture de cet espace, laissez un e-mail (facultatif, un seul message)&nbsp;:
+    <input type="email" id="pro-email" autocomplete="email" placeholder="votre e-mail" aria-label="Votre e-mail, facultatif">
+    <button class="btn petit secondary" type="button" id="pro-prevenir-ok">Me prévenir</button></p>
+  <p id="pro-note" hidden>C'est noté&nbsp;: un seul message, à l'ouverture.</p>
   <script>
     document.querySelectorAll(".sondage").forEach(d => d.addEventListener("click", e => {
       const b = e.target.closest("[data-reponse]"); if (!b || d.dataset.fait) return;
-      d.dataset.fait = "1"; d.querySelectorAll("button").forEach(x => { x.disabled = true; if (x !== b) x.style.opacity = ".45"; });
+      d.dataset.fait = "1"; if (!document.getElementById("pro-note").dataset.fait) document.getElementById("pro-prevenir").hidden = false; d.querySelectorAll("button").forEach(x => { x.disabled = true; if (x !== b) x.style.opacity = ".45"; });
       try { fetch("https://charlusminus.app.n8n.cloud/webhook/quiypense-interet", { method: "POST", mode: "no-cors", keepalive: true, body: new URLSearchParams({ test: "pro", choix: d.dataset.question + ":" + b.dataset.reponse, page: location.origin + location.pathname }) }); } catch (e) {}
       if (window.gtag && window.__ga) gtag("event", "sondage_pro", { question: d.dataset.question, reponse: b.dataset.reponse });
     }));
+    { const ok = document.getElementById("pro-prevenir-ok"), em = document.getElementById("pro-email");
+      const envoi = () => { if (!em.value.trim() || !em.checkValidity()) { em.focus(); return; }
+        try { fetch("https://charlusminus.app.n8n.cloud/webhook/quiypense-interet", { method: "POST", mode: "no-cors", keepalive: true, body: new URLSearchParams({ test: "prevenir", choix: "pro", email: em.value.trim(), page: location.origin + location.pathname }) }); } catch (e) {}
+        document.getElementById("pro-prevenir").hidden = true; const n = document.getElementById("pro-note"); n.hidden = false; n.dataset.fait = "1";
+        if (window.gtag && window.__ga) gtag("event", "prevenir_lancement", { offre: "pro" }); };
+      ok.addEventListener("click", envoi); em.addEventListener("keydown", e => { if (e.key === "Enter") { e.preventDefault(); envoi(); } }); }
   </script>
 
   <div class="cta">

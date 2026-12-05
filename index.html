@@ -563,6 +563,7 @@ try { if (location.hash.length < 2 && (/[?&]app=1/.test(location.search) || matc
   /* lien vers l'article « parler sans dispute », sous l'envoi (09/11/2026 : avis de dispute et de colère après le résultat) */
   .parler { margin-top: 1rem; padding: .9rem 1rem; background: var(--bg-2); border-left: 3px solid var(--alerte); border-radius: 0 var(--r) var(--r) 0; font-size: .92rem; }
   .parler a { color: var(--ink); font-weight: 600; text-underline-offset: 3px; }
+  .plan-oui { margin-left: .2rem; padding: 0; border: 0; background: none; font: inherit; font-weight: 600; color: var(--ink); text-decoration: underline; text-underline-offset: 3px; cursor: pointer; }
   .avert-5050 { margin-top: 1rem; padding: .9rem 1rem; background: var(--bg-2); border-left: 3px solid var(--alerte); border-radius: 0 var(--r) var(--r) 0; font-size: .92rem; }
   .avert-5050 strong { display: block; margin-bottom: .15rem; }
   .avert-5050 a { color: var(--a); text-decoration: underline; text-underline-offset: 3px; }
@@ -1389,7 +1390,8 @@ try { if (location.hash.length < 2 && (/[?&]app=1/.test(location.search) || matc
         <p class="small muted">Pour le lire ensemble : la personne qui ouvre le lien retrouve exactement ce résultat.</p>
       </div>
 <!-- en:retirer -->      <p class="parler"><strong>Avant d'en parler à deux.</strong> Une méthode en une soirée, testée chez nous et chez des amis : <a href="blog/parler-repartition-couple.html" data-lien="parler-resultat" target="_blank" rel="noopener">comment parler du partage des tâches sans que ça finisse en dispute</a> (2 min de lecture).</p>
-      <p class="parler"><strong>Des pistes pour alléger.</strong> Aides pour la garde d'enfants, l'aide à domicile ou un proche âgé, calendrier des papiers : <a href="guides/" data-lien="guides-resultat" target="_blank" rel="noopener">les guides pratiques</a>, avec leurs sources officielles.</p><!-- /en:retirer --><!-- en:parler -->
+      <p class="parler"><strong>Des pistes pour alléger.</strong> Aides pour la garde d'enfants, l'aide à domicile ou un proche âgé, calendrier des papiers : <a href="guides/" data-lien="guides-resultat" target="_blank" rel="noopener">les guides pratiques</a>, avec leurs sources officielles.</p>
+      <p class="parler" id="plan-offre"><strong>Un plan pour la suite, en préparation.</strong> Votre résultat reste gratuit et complet. Nous réfléchissons à un supplément payé une fois, 12&nbsp;€ : une répartition proposée sur trois mois, tâche par tâche, un guide pour en parler à deux, puis un nouveau point comparé au premier. <button class="plan-oui" type="button" id="plan-oui">Ça nous intéresserait</button><span id="plan-merci" hidden>Merci. Ce plan n'existe pas encore : nous regardons d'abord si l'idée intéresse.</span></p><!-- /en:retirer --><!-- en:parler -->
       <div class="comparer" id="comparer" hidden></div>
       <section class="amis" id="amis" aria-labelledby="amis-titre">
         <h3 id="amis-titre">Envoyez-le à un couple d'amis</h3>
@@ -3002,6 +3004,7 @@ try { if (location.hash.length < 2 && (/[?&]app=1/.test(location.search) || matc
     b.addEventListener("click", () => { const o = !h.classList.contains("ouvert"); menu(o); if (o && window.__ga) gtag("event", "menu_ouvert"); });
     // Liens internes : un événement GA plutôt que des paramètres utm dans l'adresse (15/11/2026), qui créaient des doublons indexés.
     document.addEventListener("click", e => { const a = e.target.closest && e.target.closest("a[data-lien]"); if (a && window.__ga) gtag("event", "lien_interne", { origine: a.dataset.lien }); });
+    { const po = document.getElementById("plan-oui"); if (po) po.addEventListener("click", () => { po.hidden = true; document.getElementById("plan-merci").hidden = false; if (window.__ga) gtag("event", "plan_interet", { prix: 12 }); }); }   // test de prix du 05/12/2026
     ss.forEach(s => s.querySelector(".sous-btn").addEventListener("click", () => sous(s, !s.classList.contains("ouvert"))));
     document.addEventListener("click", e => { if (!e.target.closest || !e.target.closest(".sous")) sous(null, false); if (!h.contains(e.target)) menu(false); });
     document.addEventListener("keydown", e => { if (e.key === "Escape") { const o = h.querySelector(".sous.ouvert"); if (o) o.querySelector(".sous-btn").focus(); else if (h.classList.contains("ouvert")) b.focus(); menu(false); sous(null, false); } });

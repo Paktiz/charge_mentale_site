@@ -59,6 +59,15 @@
   .message .actions { display: flex; flex-wrap: wrap; gap: .6rem 1rem; align-items: center; margin-top: .9rem; }
   .message .note { font-size: .9rem; color: var(--muted); margin: 0; }
   @media print { .message .actions { display: none; } }
+  .formules { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1rem; margin: 1.2rem 0 1rem; }
+  .formules div { display: flex; flex-direction: column; gap: .5rem; padding: 1.1rem 1.2rem; background: var(--paper); border: 1.5px solid var(--line); border-radius: 12px; }
+  .formules h3 { margin: 0; font-size: 1.05rem; }
+  .formules .prix { margin: 0; font-family: var(--serif); font-size: 1.5rem; font-weight: 600; }
+  .formules .prix small { font-family: var(--sans, inherit); font-size: .85rem; font-weight: 400; color: var(--muted); }
+  .formules .btn { margin-top: auto; text-align: center; }
+  .bientot { display: inline-block; margin-left: .4rem; padding: .1rem .55rem; border: 1px solid var(--line); border-radius: 99px; font-family: inherit; font-size: .8rem; font-weight: 600; color: var(--muted); vertical-align: middle; }
+  @media (max-width: 720px) { .formules { grid-template-columns: 1fr; } }
+  @media print { .formules .btn { display: none; } }
 </style>
 </head>
 <body>
@@ -122,6 +131,32 @@
       Personne n'a à montrer son résultat.</li>
   </ol>
 
+  <h2 id="rapport">Un rapport pour votre organisation <span class="bientot">en préparation</span></h2>
+  <p>Pour aller plus loin que le message&nbsp;: un lien propre à votre organisation, et un rapport d'ensemble dès que
+    30&nbsp;personnes ont fait le point. Vous y lisez la répartition moyenne dans les foyers de vos salariés, famille de
+    tâches par famille, à côté de celle de l'ensemble des foyers de l'étude. Pour chaque salarié, rien ne change&nbsp;:
+    les mêmes 50 tâches, gratuit et sans inscription, le résultat à l'écran.</p>
+  <ul>
+    <li>Des moyennes seulement&nbsp;: jamais un résultat individuel, jamais la liste des personnes qui ont répondu.</li>
+    <li>Les salariés sont prévenus, avant leur résultat, que leur copie anonymisée compte dans le rapport de leur organisation.</li>
+    <li>En dessous de 30 réponses, pas de rapport&nbsp;: le forfait est reporté ou remboursé.</li>
+  </ul>
+  <div class="formules">
+    <div><h3>Jusqu'à 500 salariés</h3><p class="prix">490&nbsp;€ <small>HT par an</small></p>
+      <a class="btn secondary" href="mailto:contact@quiypense.org?subject=Qui%20y%20pense%20%3F%20Rapport%20d%27organisation%2C%20formule%20490&amp;body=Bonjour%2C%0A%0ANous%20souhaitons%20recevoir%20un%20devis%20pour%20le%20rapport%20d%27organisation%20%28formule%20490%29.%0A%0AOrganisation%20%3A%20%0AEffectif%20%3A%20%0AP%C3%A9riode%20envisag%C3%A9e%20%3A%20%0A%0AMerci." data-reserver="490">Réserver</a></div>
+    <div><h3>De 500 à 2&nbsp;000 salariés</h3><p class="prix">1&nbsp;200&nbsp;€ <small>HT par an</small></p>
+      <a class="btn secondary" href="mailto:contact@quiypense.org?subject=Qui%20y%20pense%20%3F%20Rapport%20d%27organisation%2C%20formule%201200&amp;body=Bonjour%2C%0A%0ANous%20souhaitons%20recevoir%20un%20devis%20pour%20le%20rapport%20d%27organisation%20%28formule%201200%29.%0A%0AOrganisation%20%3A%20%0AEffectif%20%3A%20%0AP%C3%A9riode%20envisag%C3%A9e%20%3A%20%0A%0AMerci." data-reserver="1200">Réserver</a></div>
+    <div><h3>Plus de 2&nbsp;000 salariés, collectivités</h3><p class="prix">2&nbsp;900&nbsp;€ <small>HT par an</small></p>
+      <a class="btn secondary" href="mailto:contact@quiypense.org?subject=Qui%20y%20pense%20%3F%20Rapport%20d%27organisation%2C%20formule%202900&amp;body=Bonjour%2C%0A%0ANous%20souhaitons%20recevoir%20un%20devis%20pour%20le%20rapport%20d%27organisation%20%28formule%202900%29.%0A%0AOrganisation%20%3A%20%0AEffectif%20%3A%20%0AP%C3%A9riode%20envisag%C3%A9e%20%3A%20%0A%0AMerci." data-reserver="2900">Réserver</a></div>
+  </div>
+  <p class="date">Chaque formule comprend le lien, le message et l'affiche à diffuser, et le rapport de l'année.
+    Ouverture prévue en février 2027. Réserver n'engage à rien&nbsp;: vous recevez un devis, et rien n'est facturé avant
+    l'ouverture.</p>
+  <script>
+    document.querySelectorAll("[data-reserver]").forEach(a => a.addEventListener("click", () => { if (window.gtag && window.__ga) gtag("event", "rapport_orga_reserver", { formule: a.dataset.reserver }); }));
+    if ("IntersectionObserver" in window) { const o = new IntersectionObserver(e => { if (e[0].isIntersecting) { o.disconnect(); if (window.gtag && window.__ga) gtag("event", "rapport_orga_vu"); } }, { threshold: .5 }); o.observe(document.querySelector(".formules")); }
+  </script>
+
   <h2>Ce que l'entreprise voit, et ce qu'elle ne voit pas</h2>
   <div class="paire">
     <div class="oui">
@@ -134,7 +169,7 @@
       </ul>
     </div>
     <div class="non">
-      <h3>Ce qui n'existe pas</h3>
+      <h3>Ce qui n'existe pas, avec ce message</h3>
       <ul>
         <li>Un tableau de bord pour l'employeur</li>
         <li>Une liste des salariés qui ont répondu</li>
@@ -142,13 +177,15 @@
       </ul>
     </div>
   </div>
+  <p>Le rapport d'organisation, s'il ouvre, passera par un lien distinct, annoncé comme tel aux salariés. Le lien du
+    message ci-dessus, lui, ne dira jamais de quelle entreprise vient une visite.</p>
 
   <div class="cta">
     <p>Vous préparez une communication interne ou un atelier&nbsp;? Écrivez-nous&nbsp;: nous pouvons vous envoyer les
       chiffres de l'étude à jour.</p>
     <a class="btn" href="mailto:contact@quiypense.org?subject=Qui%20y%20pense%20%3F%20en%20entreprise">Nous écrire</a>
   </div>
-  <p class="date">Page publiée le 30 novembre 2026.</p>
+  <p class="date">Page publiée le 30 novembre 2026, mise à jour le 5 décembre 2026.</p>
 </main>
 
 

@@ -153,7 +153,9 @@
     Ouverture prévue en février 2027. Réserver n'engage à rien&nbsp;: vous recevez un devis, et rien n'est facturé avant
     l'ouverture.</p>
   <script>
-    document.querySelectorAll("[data-reserver]").forEach(a => a.addEventListener("click", () => { if (window.gtag && window.__ga) gtag("event", "rapport_orga_reserver", { formule: a.dataset.reserver }); }));
+    const ping = (test, choix) => { try { fetch("https://charlusminus.app.n8n.cloud/webhook/quiypense-interet", { method: "POST", mode: "no-cors", keepalive: true, body: new URLSearchParams({ test, choix, page: location.origin + location.pathname }) }); } catch (e) {} };
+    document.querySelectorAll("[data-reserver]").forEach(a => a.addEventListener("click", () => { ping("orga", a.dataset.reserver); if (window.gtag && window.__ga) gtag("event", "rapport_orga_reserver", { formule: a.dataset.reserver }); }));
+    if (/[?&]utm_source=salarie\b/.test(location.search) && !sessionStorage.getItem("arrivee-salarie")) { sessionStorage.setItem("arrivee-salarie", "1"); ping("orga", "arrivee-salarie"); }
     if ("IntersectionObserver" in window) { const o = new IntersectionObserver(e => { if (e[0].isIntersecting) { o.disconnect(); if (window.gtag && window.__ga) gtag("event", "rapport_orga_vu"); } }, { threshold: .5 }); o.observe(document.querySelector(".formules")); }
   </script>
 

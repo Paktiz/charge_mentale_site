@@ -189,12 +189,12 @@
     <button class="btn petit secondary" type="button" data-reponse="19-par-mois">Oui, jusqu'à 19&nbsp;€ par mois</button>
     <button class="btn petit secondary" type="button" data-reponse="par-couple">Plutôt un paiement par couple suivi</button>
   </div>
-  <p class="date">Réponse anonyme, en un clic. Elle n'est comptée que si vous avez accepté la mesure d'audience&nbsp;;
-    sinon, un mot par e-mail nous aide tout autant.</p>
+  <p class="date">Réponse anonyme, en un clic&nbsp;: seul le bouton choisi nous parvient, sans rien qui vous identifie.</p>
   <script>
     document.querySelectorAll(".sondage").forEach(d => d.addEventListener("click", e => {
       const b = e.target.closest("[data-reponse]"); if (!b || d.dataset.fait) return;
       d.dataset.fait = "1"; d.querySelectorAll("button").forEach(x => { x.disabled = true; if (x !== b) x.style.opacity = ".45"; });
+      try { fetch("https://charlusminus.app.n8n.cloud/webhook/quiypense-interet", { method: "POST", mode: "no-cors", keepalive: true, body: new URLSearchParams({ test: "pro", choix: d.dataset.question + ":" + b.dataset.reponse, page: location.origin + location.pathname }) }); } catch (e) {}
       if (window.gtag && window.__ga) gtag("event", "sondage_pro", { question: d.dataset.question, reponse: b.dataset.reponse });
     }));
   </script>

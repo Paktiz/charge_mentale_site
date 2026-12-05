@@ -40,6 +40,23 @@
   .paire ul { margin: 0; padding-left: 1.1rem; font-size: .95rem; }
   .paire li { margin-bottom: .35rem; }
   .paire .non h3 { color: var(--b); } .paire .oui h3 { color: var(--a); }
+  .paire ul { list-style: none; padding-left: 0; }
+  .paire li { position: relative; padding-left: 1.7rem; }
+  .paire li::before { position: absolute; left: 0; top: .12rem; width: 1.15rem; height: 1.15rem; border-radius: 50%; color: #fff; font-size: .75rem; font-weight: 700; line-height: 1.15rem; text-align: center; }
+  .paire .oui li::before { content: "\2713"; background: var(--a); } .paire .non li::before { content: "\2715"; background: var(--b); }
+  .paire.rapport { margin-bottom: .6rem; } .paire.rapport div { background: var(--paper); border: 1.5px solid var(--line); }
+  .apercu { margin: 1.4rem 0 1rem; border-radius: 14px; overflow: hidden; background: var(--ink); color: #FAF6EF; }
+  .apercu-tete { display: flex; flex-wrap: wrap; justify-content: space-between; gap: .3rem 1rem; padding: .7rem 1.3rem; border-bottom: 1px solid rgba(250,246,239,.2); font-size: .8rem; font-weight: 600; letter-spacing: .06em; text-transform: uppercase; }
+  .apercu .fictif { letter-spacing: 0; text-transform: none; font-weight: 400; opacity: .8; }
+  .apercu-corps { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 1.6rem; padding: 1.4rem 1.3rem 1.5rem; }
+  .apercu p { margin: 0; } .apercu .gros { font-family: var(--serif); font-size: 4rem; font-weight: 600; line-height: 1; margin-bottom: .5rem; }
+  .apercu .repere { margin-top: .8rem; font-weight: 600; } .apercu .base { margin-top: .6rem; font-size: .8rem; opacity: .75; }
+  .apercu .legende { font-size: .8rem; margin-bottom: .7rem; } .apercu .pastille { display: inline-block; width: .7rem; height: .7rem; border-radius: 2px; margin: 0 .3rem 0 .6rem; vertical-align: -1px; } .apercu .pastille:first-child { margin-left: 0; }
+  .apercu .orga { background: #F2C14E; } .apercu .etude { background: rgba(250,246,239,.38); }
+  .apercu .ligne { display: grid; grid-template-columns: 8.5rem 1fr; gap: .6rem; align-items: center; margin-bottom: .6rem; font-size: .88rem; }
+  .apercu .barres { display: flex; flex-direction: column; gap: 3px; } .apercu .b { display: block; height: .95rem; border-radius: 0 3px 3px 0; text-align: right; }
+  .apercu .b b { display: inline-block; padding-right: .35rem; font-size: .7rem; line-height: .95rem; font-weight: 600; vertical-align: top; } .apercu .b.orga b { color: var(--ink); }
+  @media (max-width: 720px) { .apercu-corps { grid-template-columns: 1fr; } .apercu .gros { font-size: 3.2rem; } .apercu .ligne { grid-template-columns: 6.8rem 1fr; } }
   .lien-pro { display: flex; flex-wrap: wrap; align-items: center; gap: .6rem 1rem; margin: .8rem 0 2rem; padding: .9rem 1.1rem;
     background: var(--paper); border: 1.5px solid var(--line); border-radius: 12px; }
   .lien-pro code { font-size: 1rem; word-break: break-all; flex: 1 1 16rem; }
@@ -136,11 +153,35 @@
     30&nbsp;personnes ont fait le point. Vous y lisez la répartition moyenne dans les foyers de vos salariés, famille de
     tâches par famille, à côté de celle de l'ensemble des foyers de l'étude. Pour chaque salarié, rien ne change&nbsp;:
     les mêmes 50 tâches, gratuit et sans inscription, le résultat à l'écran.</p>
-  <ul>
-    <li>Des moyennes seulement&nbsp;: jamais un résultat individuel, jamais la liste des personnes qui ont répondu.</li>
-    <li>Les salariés sont prévenus, avant leur résultat, que leur copie anonymisée compte dans le rapport de leur organisation.</li>
-    <li>En dessous de 30 réponses, pas de rapport&nbsp;: le forfait est reporté ou remboursé.</li>
-  </ul>
+  <figure class="apercu" aria-label="Aperçu du rapport, exemple fictif">
+    <div class="apercu-tete"><span>Rapport d'organisation 2027</span><span class="fictif">Exemple fictif, chiffres inventés</span></div>
+    <div class="apercu-corps">
+      <div class="chiffre"><p class="gros">67&nbsp;%</p><p>de la charge mentale du foyer repose sur une seule personne, en moyenne, chez vos salariés.</p>
+        <p class="repere">Ensemble de l'étude&nbsp;: 65&nbsp;%</p><p class="base">142 réponses, toutes anonymes</p></div>
+      <div class="familles"><p class="legende"><span class="pastille orga"></span>Votre organisation <span class="pastille etude"></span>Ensemble de l'étude</p>
+        <div class="ligne"><span class="nom">Repas et courses</span><span class="barres"><span class="b orga" style="width:71%"><b>71&nbsp;%</b></span><span class="b etude" style="width:66%"><b>66&nbsp;%</b></span></span></div><div class="ligne"><span class="nom">Enfants</span><span class="barres"><span class="b orga" style="width:74%"><b>74&nbsp;%</b></span><span class="b etude" style="width:69%"><b>69&nbsp;%</b></span></span></div><div class="ligne"><span class="nom">Linge et ménage</span><span class="barres"><span class="b orga" style="width:63%"><b>63&nbsp;%</b></span><span class="b etude" style="width:67%"><b>67&nbsp;%</b></span></span></div><div class="ligne"><span class="nom">Papiers et budget</span><span class="barres"><span class="b orga" style="width:58%"><b>58&nbsp;%</b></span><span class="b etude" style="width:61%"><b>61&nbsp;%</b></span></span></div>
+        <p class="base">Part de la charge mentale portée par la personne qui en porte le plus, par famille de tâches.</p></div>
+    </div>
+  </figure>
+  <div class="paire rapport">
+    <div class="oui">
+      <h3>Ce que vous voyez</h3>
+      <ul>
+        <li>La répartition moyenne dans les foyers de vos salariés, famille de tâches par famille</li>
+        <li>L'écart avec l'ensemble des foyers de l'étude</li>
+        <li>Des pistes à proposer&nbsp;: horaires, garde, aides existantes</li>
+      </ul>
+    </div>
+    <div class="non">
+      <h3>Ce que vous ne voyez jamais</h3>
+      <ul>
+        <li>Un résultat individuel</li>
+        <li>La liste des personnes qui ont répondu</li>
+        <li>Un rapport sous 30 réponses&nbsp;: le forfait est alors reporté ou remboursé</li>
+      </ul>
+    </div>
+  </div>
+  <p class="date">Les salariés sont prévenus, avant leur résultat, que leur copie anonymisée compte dans le rapport de leur organisation.</p>
   <div class="formules">
     <div><h3>Jusqu'à 500 salariés</h3><p class="prix">490&nbsp;€ <small>HT par an</small></p>
       <a class="btn secondary" href="mailto:contact@quiypense.org?subject=Qui%20y%20pense%20%3F%20Rapport%20d%27organisation%2C%20formule%20490&amp;body=Bonjour%2C%0A%0ANous%20souhaitons%20recevoir%20un%20devis%20pour%20le%20rapport%20d%27organisation%20%28formule%20490%29.%0A%0AOrganisation%20%3A%20%0AEffectif%20%3A%20%0AP%C3%A9riode%20envisag%C3%A9e%20%3A%20%0A%0AMerci." data-reserver="490">Réserver</a></div>

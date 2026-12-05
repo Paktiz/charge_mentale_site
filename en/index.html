@@ -561,7 +561,10 @@ try { if (location.hash.length < 2 && (/[?&]app=1/.test(location.search) || matc
   .affiner .unite { margin-left: .3rem; color: var(--muted); font-size: .85rem; }
   .affiner tr.pas-nous input, .affiner tr.pas-nous select[data-k="p"], .affiner tr.pas-nous .hj { opacity: .45; }
   /* lien vers l'article « parler sans dispute », sous l'envoi (09/11/2026 : avis de dispute et de colère après le résultat) */
-  .parler { margin-top: 1rem; padding: .9rem 1rem; background: var(--bg-2); border-left: 3px solid var(--alerte); border-radius: 0 var(--r) var(--r) 0; font-size: .92rem; }
+  .parler { margin: 1rem 0 0; padding: 1rem 1.1rem; background: var(--paper); border: 1px solid var(--line); border-radius: var(--r); font-size: .92rem; }
+  .parler > strong:first-child { display: block; margin-bottom: .25rem; font-family: var(--serif); font-size: 1.05rem; }
+  .pistes { display: grid; grid-template-columns: 1fr 1fr; gap: .8rem; margin-top: 1rem; } .pistes .parler { margin: 0; }
+  @media (max-width: 720px) { .pistes { grid-template-columns: 1fr; } }
   .parler a { color: var(--ink); font-weight: 600; text-underline-offset: 3px; }
   .parler input[type=email] { font: inherit; width: 13rem; max-width: 100%; margin-top: .3rem; padding: .2rem .5rem; border: 1px solid var(--ink); border-radius: 6px; background: var(--bg); color: var(--ink); }
   .plan-oui { margin-left: .2rem; padding: 0; border: 0; background: none; font: inherit; font-weight: 600; color: var(--ink); text-decoration: underline; text-underline-offset: 3px; cursor: pointer; }

@@ -39,12 +39,25 @@
   .paire h3 { margin: 0 0 .5rem; font-size: 1.1rem; }
   .paire ul { margin: 0; padding-left: 1.1rem; font-size: .95rem; }
   .paire li { margin-bottom: .35rem; }
+  .paire.seule { grid-template-columns: 1fr; margin-bottom: 1rem; }
   .paire .non h3 { color: var(--b); } .paire .oui h3 { color: var(--a); }
   .paire ul { list-style: none; padding-left: 0; }
   .paire li { position: relative; padding-left: 1.7rem; }
   .paire li::before { position: absolute; left: 0; top: .12rem; width: 1.15rem; height: 1.15rem; border-radius: 50%; color: #fff; font-size: .75rem; font-weight: 700; line-height: 1.15rem; text-align: center; }
   .paire .oui li::before { content: "\2713"; background: var(--a); } .paire .non li::before { content: "\2715"; background: var(--b); }
-  .paire.rapport { margin-bottom: .6rem; } .paire.rapport div { background: var(--paper); border: 1.5px solid var(--line); }
+  .atouts { list-style: none; display: grid; grid-template-columns: repeat(3, 1fr); gap: 1rem; margin: 0 0 .6rem; padding: 0; }
+  .atouts li { padding: 1rem 1.1rem; background: var(--paper); border: 1.5px solid var(--line); border-top: 3px solid var(--a); border-radius: 12px; font-size: .95rem; }
+  .atouts strong { display: block; margin-bottom: .3rem; font-family: var(--serif); font-size: 1.08rem; }
+  .formules .salarie { grid-column: 1 / -1; flex-direction: row; flex-wrap: wrap; align-items: center; gap: .6rem 1.2rem; background: var(--bg-2); border-color: transparent; }
+  .formules .salarie p { margin: 0; flex: 1 1 16rem; } .formules .salarie .btn { margin-top: 0; }
+  .colle { position: fixed; left: 0; right: 0; bottom: 0; z-index: 20; display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: .5rem 1.2rem; padding: .7rem 1rem; background: var(--bg-2); border-top: 1px solid var(--line); transition: transform .25s; }
+  .colle[hidden] { display: none; } .colle.bas { transform: translateY(110%); }
+  .colle p { margin: 0; font-family: var(--serif); font-weight: 600; } .colle .btn { padding: .55rem 1.1rem; }
+  .colle .lien { font-size: .9rem; color: var(--ink); text-underline-offset: 3px; }
+  @media (prefers-reduced-motion: reduce) { .colle { transition: none; } }
+  @media (max-width: 720px) { .atouts { grid-template-columns: 1fr; } .colle p { display: none; } .colle { justify-content: space-between; } }
+  @media print { .colle { display: none; } }
+  body { padding-bottom: 4rem; }
   .apercu { margin: 1.4rem 0 1rem; border-radius: 14px; overflow: hidden; background: var(--ink); color: #FAF6EF; }
   .apercu-tete { display: flex; flex-wrap: wrap; justify-content: space-between; gap: .3rem 1rem; padding: .7rem 1.3rem; border-bottom: 1px solid rgba(250,246,239,.2); font-size: .8rem; font-weight: 600; letter-spacing: .06em; text-transform: uppercase; }
   .apercu .fictif { letter-spacing: 0; text-transform: none; font-weight: 400; opacity: .8; }
@@ -163,25 +176,13 @@
         <p class="base">Part de la charge mentale portée par la personne qui en porte le plus, par famille de tâches.</p></div>
     </div>
   </figure>
-  <div class="paire rapport">
-    <div class="oui">
-      <h3>Ce que vous voyez</h3>
-      <ul>
-        <li>La répartition moyenne dans les foyers de vos salariés, famille de tâches par famille</li>
-        <li>L'écart avec l'ensemble des foyers de l'étude</li>
-        <li>Des pistes à proposer&nbsp;: horaires, garde, aides existantes</li>
-      </ul>
-    </div>
-    <div class="non">
-      <h3>Ce que vous ne voyez jamais</h3>
-      <ul>
-        <li>Un résultat individuel</li>
-        <li>La liste des personnes qui ont répondu</li>
-        <li>Un rapport sous 30 réponses&nbsp;: le forfait est alors reporté ou remboursé</li>
-      </ul>
-    </div>
-  </div>
-  <p class="date">Les salariés sont prévenus, avant leur résultat, que leur copie anonymisée compte dans le rapport de leur organisation.</p>
+  <ul class="atouts">
+    <li><strong>Une photographie de vos équipes</strong>La répartition moyenne dans les foyers de vos salariés, famille de tâches par famille.</li>
+    <li><strong>Un repère national</strong>L'écart avec l'ensemble des foyers de l'étude, pour savoir où vous vous situez.</li>
+    <li><strong>De quoi agir</strong>Des pistes à proposer&nbsp;: horaires, garde, aides existantes.</li>
+  </ul>
+  <p class="date">Des moyennes seulement, à partir de 30 réponses (en dessous, le forfait est reporté ou remboursé)&nbsp;: jamais de résultat individuel
+    ni de liste des répondants. Les salariés sont prévenus avant leur résultat.</p>
   <div class="formules">
     <div><h3>Jusqu'à 500 salariés</h3><p class="prix">490&nbsp;€ <small>HT par an</small></p>
       <a class="btn secondary" href="mailto:contact@quiypense.org?subject=Qui%20y%20pense%20%3F%20Rapport%20d%27organisation%2C%20formule%20490&amp;body=Bonjour%2C%0A%0ANous%20souhaitons%20recevoir%20un%20devis%20pour%20le%20rapport%20d%27organisation%20%28formule%20490%29.%0A%0AOrganisation%20%3A%20%0AEffectif%20%3A%20%0AP%C3%A9riode%20envisag%C3%A9e%20%3A%20%0A%0AMerci." data-reserver="490">Réserver</a></div>
@@ -189,6 +190,8 @@
       <a class="btn secondary" href="mailto:contact@quiypense.org?subject=Qui%20y%20pense%20%3F%20Rapport%20d%27organisation%2C%20formule%201200&amp;body=Bonjour%2C%0A%0ANous%20souhaitons%20recevoir%20un%20devis%20pour%20le%20rapport%20d%27organisation%20%28formule%201200%29.%0A%0AOrganisation%20%3A%20%0AEffectif%20%3A%20%0AP%C3%A9riode%20envisag%C3%A9e%20%3A%20%0A%0AMerci." data-reserver="1200">Réserver</a></div>
     <div><h3>Plus de 2&nbsp;000 salariés, collectivités</h3><p class="prix">2&nbsp;900&nbsp;€ <small>HT par an</small></p>
       <a class="btn secondary" href="mailto:contact@quiypense.org?subject=Qui%20y%20pense%20%3F%20Rapport%20d%27organisation%2C%20formule%202900&amp;body=Bonjour%2C%0A%0ANous%20souhaitons%20recevoir%20un%20devis%20pour%20le%20rapport%20d%27organisation%20%28formule%202900%29.%0A%0AOrganisation%20%3A%20%0AEffectif%20%3A%20%0AP%C3%A9riode%20envisag%C3%A9e%20%3A%20%0A%0AMerci." data-reserver="2900">Réserver</a></div>
+    <div class="salarie" id="salarie"><p><strong>Vous êtes salarié&nbsp;?</strong> Suggérez ce rapport à votre employeur ou à votre CSE&nbsp;: un message prêt à envoyer, à qui vous voulez.</p>
+      <a class="btn secondary" href="mailto:?subject=Une%20id%C3%A9e%20pour%20l%27%C3%A9quipe%20%3A%20faire%20le%20point%20sur%20la%20charge%20mentale%20%C3%A0%20la%20maison&amp;body=Bonjour%2C%0A%0AJe%20suis%20tomb%C3%A9%20sur%20Qui%20y%20pense%20%3F%2C%20un%20test%20gratuit%2C%20anonyme%20et%20sans%20inscription%20pour%20faire%20le%20point%20sur%20la%20r%C3%A9partition%20des%20t%C3%A2ches%20%C3%A0%20la%20maison%20%2850%20t%C3%A2ches%2C%20une%20dizaine%20de%20minutes%29.%0A%0AIl%20existe%20une%20formule%20pour%20les%20employeurs%20et%20les%20CSE%20%3A%20un%20lien%20%C3%A0%20diffuser%20%C3%A0%20l%27%C3%A9quipe%2C%20et%20un%20rapport%20d%27ensemble%20anonyme.%20Je%20me%20dis%20que%20cela%20pourrait%20nous%20int%C3%A9resser.%0A%0ALa%20pr%C3%A9sentation%20%3A%20https%3A//quiypense.org/entreprises/%3Futm_source%3Dsalarie%0A%0ABonne%20journ%C3%A9e" data-relais="page-entreprises">Le suggérer à mon entreprise</a></div>
   </div>
   <p class="date">Chaque formule comprend le lien, le message et l'affiche à diffuser, et le rapport de l'année.
     Ouverture prévue en février 2027. Réserver n'engage à rien&nbsp;: vous recevez un devis, et rien n'est facturé avant
@@ -196,14 +199,16 @@
   <script>
     const ping = (test, choix) => { try { fetch("https://charlusminus.app.n8n.cloud/webhook/quiypense-interet", { method: "POST", mode: "no-cors", keepalive: true, body: new URLSearchParams({ test, choix, page: location.origin + location.pathname }) }); } catch (e) {} };
     document.querySelectorAll("[data-reserver]").forEach(a => a.addEventListener("click", () => { ping("orga", a.dataset.reserver); if (window.gtag && window.__ga) gtag("event", "rapport_orga_reserver", { formule: a.dataset.reserver }); }));
+    document.querySelectorAll("[data-relais]").forEach(a => a.addEventListener("click", () => { ping("relais", "page-entreprises"); if (window.gtag && window.__ga) gtag("event", "relais_employeur", { moyen: "page-entreprises" }); }));
+    document.addEventListener("DOMContentLoaded", () => { const c = document.getElementById("colle"), r = document.getElementById("rapport"), f = document.querySelector(".formules");
+      if (c && "IntersectionObserver" in window) { c.hidden = false; const vus = new Set(); const o = new IntersectionObserver(es => { es.forEach(e => e.isIntersecting ? vus.add(e.target) : vus.delete(e.target)); c.classList.toggle("bas", vus.size > 0); }); o.observe(r); o.observe(f); } });
     if (/[?&]utm_source=salarie\b/.test(location.search) && !sessionStorage.getItem("arrivee-salarie")) { sessionStorage.setItem("arrivee-salarie", "1"); ping("orga", "arrivee-salarie"); }
     if ("IntersectionObserver" in window) { const o = new IntersectionObserver(e => { if (e[0].isIntersecting) { o.disconnect(); if (window.gtag && window.__ga) gtag("event", "rapport_orga_vu"); } }, { threshold: .5 }); o.observe(document.querySelector(".formules")); }
   </script>
 
-  <h2>Ce que l'entreprise voit, et ce qu'elle ne voit pas</h2>
-  <div class="paire">
+  <h2>Ce qui se passe pour le salarié</h2>
+  <div class="paire seule">
     <div class="oui">
-      <h3>Ce qui se passe</h3>
       <ul>
         <li>Le salarié répond sur son téléphone ou son ordinateur, sans créer d'accès ni donner son adresse</li>
         <li>Le calcul se fait dans son navigateur (<a href="/methode/">la méthode</a>)</li>
@@ -211,15 +216,8 @@
           c'est annoncé avant le résultat (<a href="/confidentialite/">confidentialité</a>)</li>
       </ul>
     </div>
-    <div class="non">
-      <h3>Ce qui n'existe pas, avec ce message</h3>
-      <ul>
-        <li>Un tableau de bord pour l'employeur</li>
-        <li>Une liste des salariés qui ont répondu</li>
-        <li>Des résultats par entreprise ou par équipe</li>
-      </ul>
-    </div>
   </div>
+  <p>Avec ce message, l'employeur ne reçoit rien&nbsp;: ni tableau de bord, ni liste, ni résultat.</p>
   <p>Le rapport d'organisation, s'il ouvre, passera par un lien distinct, annoncé comme tel aux salariés. Le lien du
     message ci-dessus, lui, ne dira jamais de quelle entreprise vient une visite.</p>
 
@@ -230,6 +228,7 @@
   </div>
   <p class="date">Page publiée le 30 novembre 2026, mise à jour le 5 décembre 2026.</p>
 </main>
+<div class="colle" id="colle" hidden><p>Un rapport pour votre organisation, dès 490&nbsp;€ HT par an</p><a class="btn" href="#rapport">Voir les formules</a><a class="lien" href="#salarie">Salarié&nbsp;? Le suggérer à mon entreprise</a></div>
 
 
 <footer class="pied">

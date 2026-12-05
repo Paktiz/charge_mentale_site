@@ -57,6 +57,9 @@
   .date { font-size: .9rem; color: var(--muted); }
   @media (max-width: 720px) { .paire { grid-template-columns: 1fr; } table.deroule td:first-child { white-space: normal; width: 5rem; } }
   @media print { .haut, .pied, .cta, .lien-pro button, .fil { display: none; } }
+  .sondage { margin: 0 0 1.2rem; display: flex; flex-wrap: wrap; gap: .5rem; }
+  .sondage p { flex: 1 0 100%; margin: 0 0 .2rem; }
+  @media print { .sondage, #espace-pro, #espace-pro + p { display: none; } }
 </style>
 <script type="application/ld+json">
 {"@context": "https://schema.org", "@type": "WebPage", "name": "Qui y pense ? pour les professionnels du couple et de la famille", "inLanguage": "fr", "url": "https://quiypense.org/professionnels/", "description": "Conseil conjugal, thérapie de couple, médiation, ateliers parentalité : un support de séance en 50 tâches et dix minutes, gratuit et sans inscription.", "isPartOf": {"@type": "WebSite", "name": "Qui y pense ?", "url": "https://quiypense.org/"}, "publisher": {"@id": "https://quiypense.org/#org", "@type": "Organization", "name": "Qui y pense ?", "url": "https://quiypense.org/"}}
@@ -168,11 +171,38 @@
     document.querySelectorAll("[data-pdf]").forEach(a => a.addEventListener("click", () => { if (window.gtag && window.__ga) gtag("event", "pdf_pro", { support: a.dataset.pdf }); }));
   </script>
 
+  <h2 id="espace-pro">Un espace professionnel, en préparation</h2>
+  <p>Nous réfléchissons à un espace pour les praticiens&nbsp;: un rapport de séance en PDF, la comparaison avant et
+    après pour un couple suivi, un guide d'animation. Faire le point resterait gratuit pour les couples. Deux questions
+    pour savoir si ça vaut le coup&nbsp;:</p>
+  <div class="sondage" data-question="usage">
+    <p><strong>Utilisez-vous déjà Qui y pense&nbsp;? avec des couples ou des groupes&nbsp;?</strong></p>
+    <button class="btn petit secondary" type="button" data-reponse="regulierement">Oui, régulièrement</button>
+    <button class="btn petit secondary" type="button" data-reponse="parfois">Quelques fois</button>
+    <button class="btn petit secondary" type="button" data-reponse="pas-encore">Pas encore</button>
+  </div>
+  <div class="sondage" data-question="prix">
+    <p><strong>Cet espace, vous le prendriez&nbsp;?</strong></p>
+    <button class="btn petit secondary" type="button" data-reponse="non">Non, la version gratuite me suffit</button>
+    <button class="btn petit secondary" type="button" data-reponse="9-par-mois">Oui, jusqu'à 9&nbsp;€ par mois</button>
+    <button class="btn petit secondary" type="button" data-reponse="19-par-mois">Oui, jusqu'à 19&nbsp;€ par mois</button>
+    <button class="btn petit secondary" type="button" data-reponse="par-couple">Plutôt un paiement par couple suivi</button>
+  </div>
+  <p class="date">Réponse anonyme, en un clic. Elle n'est comptée que si vous avez accepté la mesure d'audience&nbsp;;
+    sinon, un mot par e-mail nous aide tout autant.</p>
+  <script>
+    document.querySelectorAll(".sondage").forEach(d => d.addEventListener("click", e => {
+      const b = e.target.closest("[data-reponse]"); if (!b || d.dataset.fait) return;
+      d.dataset.fait = "1"; d.querySelectorAll("button").forEach(x => { x.disabled = true; if (x !== b) x.style.opacity = ".45"; });
+      if (window.gtag && window.__ga) gtag("event", "sondage_pro", { question: d.dataset.question, reponse: b.dataset.reponse });
+    }));
+  </script>
+
   <div class="cta">
     <p>Vous l'utilisez déjà, ou vous voulez l'essayer avec un groupe&nbsp;? Écrivez-nous&nbsp;: vos retours font évoluer l'outil.</p>
     <a class="btn" href="mailto:contact@quiypense.org?subject=Qui%20y%20pense%20%3F%20en%20s%C3%A9ance">Nous écrire</a>
   </div>
-  <p class="date">Page publiée le 27 novembre 2026.</p>
+  <p class="date">Page publiée le 27 novembre 2026, mise à jour le 5 décembre 2026.</p>
 </main>
 
 </main>

@@ -97,8 +97,8 @@
   .formules { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1rem; margin: 1.2rem 0 1rem; }
   .formules div { display: flex; flex-direction: column; gap: .5rem; padding: 1.1rem 1.2rem; background: var(--paper); border: 1.5px solid var(--line); border-radius: 12px; }
   .formules h3 { margin: 0; font-size: 1.05rem; }
-  .formules .prix { margin: 0; font-family: var(--serif); font-size: 1.5rem; font-weight: 600; }
-  .formules .prix small { font-family: var(--sans, inherit); font-size: .85rem; font-weight: 400; color: var(--muted); }
+  .formules .contact-orga { grid-column: 1 / -1; flex-direction: row; flex-wrap: wrap; align-items: center; gap: .6rem 1.2rem; }
+  .formules .contact-orga p { margin: 0; flex: 1 1 16rem; } .formules .contact-orga .btn { margin-top: 0; }
   .formules .btn { margin-top: auto; text-align: center; }
   .bientot { display: inline-block; margin-left: .4rem; padding: .1rem .55rem; border: 1px solid var(--line); border-radius: 99px; font-family: inherit; font-size: .8rem; font-weight: 600; color: var(--muted); vertical-align: middle; }
   @media (max-width: 720px) { .formules { grid-template-columns: 1fr; } }
@@ -186,21 +186,17 @@
     <li><strong>Un repère national</strong>L'écart avec l'ensemble des foyers de l'étude, pour savoir où vous vous situez.</li>
     <li><strong>De quoi agir</strong>Des pistes à proposer&nbsp;: horaires, garde, aides existantes.</li>
   </ul>
-  <p class="date">Des moyennes seulement, à partir de 30 réponses (en dessous, le forfait est reporté ou remboursé)&nbsp;: jamais de résultat individuel
+  <p class="date">Des moyennes seulement, à partir de 30 réponses (en dessous, rien n'est facturé)&nbsp;: jamais de résultat individuel
     ni de liste des répondants. Les salariés sont prévenus avant leur résultat.</p>
   <div class="formules">
-    <div><h3>Jusqu'à 500 salariés</h3><p class="prix">490&nbsp;€ <small>HT par an</small></p>
-      <a class="btn secondary" href="mailto:contact@quiypense.org?subject=Qui%20y%20pense%20%3F%20Rapport%20d%27organisation%2C%20formule%20490&amp;body=Bonjour%2C%0A%0ANous%20souhaitons%20recevoir%20un%20devis%20pour%20le%20rapport%20d%27organisation%20%28formule%20490%29.%0A%0AOrganisation%20%3A%20%0AEffectif%20%3A%20%0AP%C3%A9riode%20envisag%C3%A9e%20%3A%20%0A%0AMerci." data-reserver="490">Réserver</a></div>
-    <div><h3>De 500 à 2&nbsp;000 salariés</h3><p class="prix">1&nbsp;200&nbsp;€ <small>HT par an</small></p>
-      <a class="btn secondary" href="mailto:contact@quiypense.org?subject=Qui%20y%20pense%20%3F%20Rapport%20d%27organisation%2C%20formule%201200&amp;body=Bonjour%2C%0A%0ANous%20souhaitons%20recevoir%20un%20devis%20pour%20le%20rapport%20d%27organisation%20%28formule%201200%29.%0A%0AOrganisation%20%3A%20%0AEffectif%20%3A%20%0AP%C3%A9riode%20envisag%C3%A9e%20%3A%20%0A%0AMerci." data-reserver="1200">Réserver</a></div>
-    <div><h3>Plus de 2&nbsp;000 salariés, collectivités</h3><p class="prix">2&nbsp;900&nbsp;€ <small>HT par an</small></p>
-      <a class="btn secondary" href="mailto:contact@quiypense.org?subject=Qui%20y%20pense%20%3F%20Rapport%20d%27organisation%2C%20formule%202900&amp;body=Bonjour%2C%0A%0ANous%20souhaitons%20recevoir%20un%20devis%20pour%20le%20rapport%20d%27organisation%20%28formule%202900%29.%0A%0AOrganisation%20%3A%20%0AEffectif%20%3A%20%0AP%C3%A9riode%20envisag%C3%A9e%20%3A%20%0A%0AMerci." data-reserver="2900">Réserver</a></div>
+    <div class="contact-orga"><p><strong>Le rapport vous intéresse&nbsp;?</strong> Écrivez-nous en quelques lignes&nbsp;: votre organisation,
+      votre effectif, la période envisagée. Nous revenons vers vous avec une proposition adaptée.</p>
+      <a class="btn" href="mailto:contact@quiypense.org?subject=Qui%20y%20pense%20%3F%20Rapport%20d%27organisation&amp;body=Bonjour%2C%0A%0ALe%20rapport%20d%27organisation%20nous%20int%C3%A9resse.%0A%0AOrganisation%20%3A%20%0AEffectif%20%3A%20%0AP%C3%A9riode%20envisag%C3%A9e%20%3A%20%0A%0AMerci." data-reserver="contact">Nous contacter</a></div>
     <div class="salarie" id="salarie"><p><strong>Vous êtes salarié&nbsp;?</strong> Suggérez ce rapport à votre employeur ou à votre CSE&nbsp;: un message prêt à envoyer, à qui vous voulez.</p>
       <a class="btn secondary" href="mailto:?subject=Une%20id%C3%A9e%20pour%20l%27%C3%A9quipe%20%3A%20faire%20le%20point%20sur%20la%20charge%20mentale%20%C3%A0%20la%20maison&amp;body=Bonjour%2C%0A%0AJe%20suis%20tomb%C3%A9%20sur%20Qui%20y%20pense%20%3F%2C%20un%20test%20gratuit%2C%20anonyme%20et%20sans%20inscription%20pour%20faire%20le%20point%20sur%20la%20r%C3%A9partition%20des%20t%C3%A2ches%20%C3%A0%20la%20maison%20%2850%20t%C3%A2ches%2C%20une%20dizaine%20de%20minutes%29.%0A%0AIl%20existe%20une%20formule%20pour%20les%20employeurs%20et%20les%20CSE%20%3A%20un%20lien%20%C3%A0%20diffuser%20%C3%A0%20l%27%C3%A9quipe%2C%20et%20un%20rapport%20d%27ensemble%20anonyme.%20Je%20me%20dis%20que%20cela%20pourrait%20nous%20int%C3%A9resser.%0A%0ALa%20pr%C3%A9sentation%20%3A%20https%3A//quiypense.org/entreprises/%3Futm_source%3Dsalarie%0A%0ABonne%20journ%C3%A9e" data-relais="page-entreprises">Le suggérer à mon entreprise</a></div>
   </div>
-  <p class="date">Chaque formule comprend le lien, le message et l'affiche à diffuser, et le rapport de l'année.
-    Ouverture prévue en février 2027. Réserver n'engage à rien&nbsp;: vous recevez un devis, et rien n'est facturé avant
-    l'ouverture.</p>
+  <p class="date">Le rapport comprend le lien, le message et l'affiche à diffuser, et le rapport de l'année.
+    Ouverture prévue en février 2027. Nous écrire n'engage à rien.</p>
   <script>
     const ping = (test, choix) => { try { fetch("https://charlusminus.app.n8n.cloud/webhook/quiypense-interet", { method: "POST", mode: "no-cors", keepalive: true, body: new URLSearchParams({ test, choix, page: location.origin + location.pathname }) }); } catch (e) {} };
     if ("IntersectionObserver" in window) { const v = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add("vu"); v.unobserve(e.target); } }), { threshold: .35 }); document.querySelectorAll(".apercu").forEach(x => v.observe(x)); } else document.querySelectorAll(".apercu").forEach(x => x.classList.add("vu"));
@@ -232,9 +228,9 @@
       chiffres de l'étude à jour.</p>
     <a class="btn" href="mailto:contact@quiypense.org?subject=Qui%20y%20pense%20%3F%20en%20entreprise">Nous écrire</a>
   </div>
-  <p class="date">Page publiée le 30 novembre 2026, mise à jour le 5 décembre 2026.</p>
+  <p class="date">Page publiée le 30 novembre 2026, mise à jour le 9 décembre 2026.</p>
 </main>
-<div class="colle" id="colle" hidden><p>Un rapport pour votre organisation, dès 490&nbsp;€ HT par an</p><a class="btn" href="#rapport">Voir les formules</a><a class="lien" href="#salarie">Salarié&nbsp;? Le suggérer à mon entreprise</a></div>
+<div class="colle" id="colle" hidden><p>Un rapport pour votre organisation</p><a class="btn" href="#rapport">En savoir plus</a><a class="lien" href="#salarie">Salarié&nbsp;? Le suggérer à mon entreprise</a></div>
 
 
 <footer class="pied">

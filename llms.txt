@@ -68,13 +68,13 @@ Des repères concrets pour alléger le quotidien du foyer, à partir de sources 
 Serveur MCP (Streamable HTTP, sans inscription) : https://quiypense-mcp.quiypense-mcp.workers.dev/mcp
 Outils : afficher_questionnaire (le questionnaire dans la conversation, pour les assistants qui affichent les interfaces MCP Apps), lister_taches (le catalogue adapté au foyer), calculer_resultat (le résultat, et la copie anonymisée pour l'étude, à annoncer avant). Les prénoms ne doivent jamais être transmis aux outils.
 
-## Chiffres de l'étude (au 7 décembre 2026)
-- 29 167 couples femme-homme ayant répondu à au moins 20 tâches (31 502 réponses en tout).
+## Chiffres de l'étude (au 11 décembre 2026)
+- 29 481 couples femme-homme ayant répondu à au moins 20 tâches (31 839 réponses en tout).
 - Part de la charge mentale portée par elle : 64 % en moyenne ; elle en porte plus de la moitié dans 84 % des couples.
 - Selon qui remplit : 69 % quand elle remplit seule, 48 % quand il remplit seul, 61 % quand ils remplissent à deux.
 - Couples sans enfant : 60 % ; avec trois enfants ou plus : 66 %.
-- Visiteurs volontaires, pas un échantillon représentatif. Tous les chiffres, la méthode et les limites : [Chiffres 2026](https://quiypense.org/chiffres/) ([English](https://quiypense.org/en/figures/), [CSV](https://quiypense.org/chiffres/qui-y-pense-chiffres-2026-12-07.csv)), [Méthode](https://quiypense.org/methode/).
-- Pour citer : « Qui y pense ?, étude sur la répartition des tâches et la charge mentale, quiypense.org/chiffres, chiffres au 7 décembre 2026 ».
+- Visiteurs volontaires, pas un échantillon représentatif. Tous les chiffres, la méthode et les limites : [Chiffres 2026](https://quiypense.org/chiffres/) ([English](https://quiypense.org/en/figures/), [CSV](https://quiypense.org/chiffres/qui-y-pense-chiffres-2026-12-11.csv)), [Méthode](https://quiypense.org/methode/).
+- Pour citer : « Qui y pense ?, étude sur la répartition des tâches et la charge mentale, quiypense.org/chiffres, chiffres au 11 décembre 2026 ».
 
 ## Pages
 - [Faire le point](https://quiypense.org/) : l'outil, en trois étapes (le foyer, qui y pense, le résultat)
@@ -86,7 +86,7 @@ Outils : afficher_questionnaire (le questionnaire dans la conversation, pour les
 - [Confidentialité](https://quiypense.org/confidentialite/) : ce qui est collecté (copie anonymisée pour l'étude, avis, audience avec accord), pourquoi, vos droits
 - [Conditions d'utilisation](https://quiypense.org/conditions/) : usage, limites du résultat, mentions légales
 - [Soutenir](https://quiypense.org/soutenir/) : à quoi sert un don, ce que le site ne fera pas (ni vente de données, ni publicité pendant le parcours)
-- [Chiffres 2026](https://quiypense.org/chiffres/) : les résultats de l'étude sur 29 167 couples, par nombre d'enfants, selon qui remplit, avec le travail payé ; phrase pour citer et fichier CSV
+- [Chiffres 2026](https://quiypense.org/chiffres/) : les résultats de l'étude sur 29 481 couples, par nombre d'enfants, selon qui remplit, avec le travail payé ; phrase pour citer et fichier CSV
 - [Presse](https://quiypense.org/presse/) : premiers résultats de l'étude, chiffres sourcés, dossier de presse
 - [Blog](https://quiypense.org/blog/) : ce que disent les enquêtes, et comment en parler à deux
 

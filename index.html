@@ -225,6 +225,8 @@ try { if (location.hash.length < 2 && (/[?&]app=1/.test(location.search) || matc
   .faq p { color: var(--muted); margin: .5rem 0 .2rem; }
   /* blog sur l'accueil : quatre articles, liste tenue par blog/build.py */
   .blog-accueil { margin-top: 64px; max-width: var(--lecture); }
+  .blog-liens { display: flex; flex-wrap: wrap; gap: .6rem; }
+  @media (max-width: 420px) { .blog-liens .btn { padding: .8rem 1rem; } }   /* les deux boutons tiennent sur une ligne sur un téléphone de 390 px */
   .blog-cartes { list-style: none; padding: 0; margin: 1rem 0 1.2rem; display: grid; gap: .7rem; }
   .blog-cartes a { display: block; padding: .9rem 1rem 1rem; background: var(--paper); border: 1.5px solid var(--line); border-radius: 12px; text-decoration: none; color: var(--ink); }
   .blog-cartes a:hover { border-color: var(--ink); }
@@ -1299,9 +1301,8 @@ try { if (location.hash.length < 2 && (/[?&]app=1/.test(location.search) || matc
 
     <div class="pourquoi">
       <h2>Pourquoi faire l'exercice</h2>
-      <p>Qui y pense&nbsp;? est un test de charge mentale pour le couple. Le questionnaire passe en revue une cinquantaine de tâches du quotidien (repas, linge, courses, enfants, papiers, rendez-vous) et, pour chacune, pose deux questions&nbsp;: qui le fait, et qui y pense. Le calcul donne la répartition des tâches à la maison, en heures par jour pour chacun, et la part de charge mentale, c'est-à-dire tout ce qu'il faut garder en tête.</p>
-      <p>La plupart des couples n'ont jamais listé ce qu'il y a à faire. Chacun voit ce qu'il fait, et une partie de ce que l'autre fait. Le reste est invisible : remarquer qu'il n'y a plus de lessive, savoir quand tombe le rendez-vous chez le dentiste, vérifier que le sac de piscine est prêt. Ce travail-là ne prend pas d'heures, il prend de la place dans la tête.</p>
-      <p>Cette page ne juge rien. Elle met des chiffres à la place des impressions, pour que la conversation parte de quelque chose de concret. Chez nous, la première version a surtout révélé les tâches que personne ne voyait.</p>
+      <p>Qui y pense&nbsp;? est un test de charge mentale pour le couple. Pour 50 tâches du quotidien, deux questions&nbsp;: qui le fait, et qui y pense. Le résultat donne la répartition des tâches à la maison, en heures par jour, et la part de charge mentale de chacun.</p>
+      <p>Remarquer qu'il n'y a plus de lessive, penser au rendez-vous chez le dentiste&nbsp;: ce travail-là ne se voit pas. Le test ne juge rien, il met des chiffres à la place des impressions pour en parler à deux.</p>
     </div>
 
     <!-- Article de presse (déplacé avant la FAQ le 10/11/2026 : en haut de page, il arrivait trop tôt) -->
@@ -1336,7 +1337,7 @@ try { if (location.hash.length < 2 && (/[?&]app=1/.test(location.search) || matc
         <li><a href="blog/elle-remplit-il-remplit.html"><span class="titre">Elle remplit, il remplit&nbsp;: pourquoi les chiffres ne disent pas la même chose</span><span class="desc">Quand elle fait le point seule, elle porte en moyenne 69 % de la charge mentale. Quand il le fait seul, 48 %. À deux, 61 %. Personne ne ment&nbsp;: chacun voit d'abord ce qu'il fait. D'où l'intérêt de remplir ensemble.</span></a></li>
 <!-- blog:fin -->
       </ul>
-      <p><a class="btn secondary" href="blog/">Toutes les ressources</a></p>
+      <p class="blog-liens"><a class="btn secondary" href="blog/">Tous les articles</a><a class="btn secondary" href="guides/" data-lien="guides-accueil">Guides pratiques</a></p>
     </section>
     <!-- /en:retirer -->
     <!-- en:blog -->

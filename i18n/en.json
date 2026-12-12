@@ -141,8 +141,8 @@
    "<a class=\"marque\" href=\"./\"><svg class=\"sigle\" viewBox=\"5 5 54 54\" width=\"24\" height=\"24\" aria-hidden=\"true\"><path d=\"M33.7 5.05A27 27 0 1 1 25.29 58.15L28.27 46.53A15 15 0 1 0 32.94 17.03Z\" fill=\"#1F6F6B\"/><path d=\"M20.5 56.43A27 27 0 0 1 28.62 5.21L30.12 17.12A15 15 0 0 0 25.61 45.57Z\" fill=\"#B5502A\"/></svg>Who thinks of it?</a><script>try{sessionStorage.qypLogo?document.documentElement.classList.add(\"logo-vu\"):sessionStorage.qypLogo=1}catch(e){}</script>"
   ],
   [
-   "<nav class=\"fil\" id=\"fil\" aria-label=\"Étapes\"><span data-n=\"1\">Vous</span><span data-n=\"2\">Qui y pense</span><span data-n=\"3\">Le résultat</span></nav>",
-   "<nav class=\"fil\" id=\"fil\" aria-label=\"Steps\"><span data-n=\"1\">You</span><span data-n=\"2\">Who thinks of it</span><span data-n=\"3\">Your results</span></nav>"
+   "<nav class=\"fil\" id=\"fil\" aria-label=\"Étapes\"><span data-n=\"1\"><a href=\"#nomA\" id=\"fil-vous\">Vous</a></span><span data-n=\"2\">Qui y pense</span><span data-n=\"3\">Le résultat</span></nav>",
+   "<nav class=\"fil\" id=\"fil\" aria-label=\"Steps\"><span data-n=\"1\"><a href=\"#nomA\" id=\"fil-vous\">You</a></span><span data-n=\"2\">Who thinks of it</span><span data-n=\"3\">Your results</span></nav>"
   ],
   [
    "<p class=\"lead\">Vous partagez les tâches. Et le fait d'y&nbsp;penser&nbsp;?</p>",

@@ -225,6 +225,8 @@ try { if (location.hash.length < 2 && (/[?&]app=1/.test(location.search) || matc
   .faq p { color: var(--muted); margin: .5rem 0 .2rem; }
   /* blog sur l'accueil : quatre articles, liste tenue par blog/build.py */
   .blog-accueil { margin-top: 64px; max-width: var(--lecture); }
+  .blog-liens { display: flex; flex-wrap: wrap; gap: .6rem; }
+  @media (max-width: 420px) { .blog-liens .btn { padding: .8rem 1rem; } }   /* les deux boutons tiennent sur une ligne sur un téléphone de 390 px */
   .blog-cartes { list-style: none; padding: 0; margin: 1rem 0 1.2rem; display: grid; gap: .7rem; }
   .blog-cartes a { display: block; padding: .9rem 1rem 1rem; background: var(--paper); border: 1.5px solid var(--line); border-radius: 12px; text-decoration: none; color: var(--ink); }
   .blog-cartes a:hover { border-color: var(--ink); }
@@ -1299,9 +1301,8 @@ try { if (location.hash.length < 2 && (/[?&]app=1/.test(location.search) || matc
 
     <div class="pourquoi">
       <h2>Why take stock</h2>
-      <p>Who thinks of it? is a mental load test for couples. The questionnaire goes through around fifty everyday tasks (meals, laundry, shopping, children, paperwork, appointments) and asks two questions about each: who does it, and who thinks of it. The result shows how the household chores are shared, in hours a day for each of you, and each person's share of the mental load: everything that has to be kept in mind.</p>
-      <p>Most couples have never listed everything there is to do. Each of you sees what you do, and part of what the other does. The rest is invisible: noticing that the washing powder has run out, knowing when the dentist appointment is, checking that the swimming bag is ready. That work does not take hours, it takes up room in your head.</p>
-      <p>This page judges nothing. It puts figures in place of impressions, so that the conversation starts from something concrete. In our home, the first version mostly revealed the tasks nobody saw.</p>
+      <p>Who thinks of it? is a mental load test for couples. For 50 everyday tasks, two questions: who does it, and who thinks of it. The result shows how the household chores are shared, in hours a day, and each person's share of the mental load.</p>
+      <p>Noticing the washing powder has run out, remembering the dentist appointment: that work goes unseen. The test judges nothing, it puts figures in place of impressions so you can talk it over together.</p>
     </div>
 
     <!-- Article de presse (déplacé avant la FAQ le 10/11/2026 : en haut de page, il arrivait trop tôt) -->
@@ -1334,7 +1335,7 @@ try { if (location.hash.length < 2 && (/[?&]app=1/.test(location.search) || matc
         <li><a href="blog/she-fills-it-in-he-fills-it-in.html"><span class="titre">She fills it in, he fills it in: why the figures don't say the same thing</span><span class="desc">On the French site, she carries 69% of the mental load on average when she takes stock alone, 48% when he does and 61% when they do it together. Nobody is lying: each of us sees our own work first, which is why it helps to fill it in together.</span></a></li>
         <li><a href="blog/talking-about-chores-without-a-row.html"><span class="titre">How to talk about sharing the chores without it ending in a row</span><span class="desc">A method that takes one evening, tried in our home and with friends: the same list, each of you on your own, then the comparison. Why to start with the facts, what not to say, and what to do with the result.</span></a></li>
       </ul>
-      <p><a class="btn secondary" href="blog/">All resources</a></p>
+      <p><a class="btn secondary" href="blog/">All articles</a></p>
     </section>
 
 

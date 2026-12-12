@@ -8,7 +8,14 @@
 .guide .etapes li::marker { font-family: var(--serif); font-weight: 600; color: var(--a); }
 .guide .faq h3 { font-size: 1.08rem; margin: 1.3rem 0 .3rem; }
 .guide .reserve { margin-top: 2rem; font-size: .88rem; color: var(--muted); }
-.guides .rubrique { margin: 2.2rem 0 0; }
+/* Sommaire de la page d'accueil des guides (12/12/2026) : les rubriques en étiquettes, pour y aller sans faire défiler (surtout sur mobile). */
+.guides .sommaire { margin: 1.4rem 0 0; }
+.guides .sommaire-titre { font-size: .92rem; color: var(--muted); margin: 0 0 .5rem; }
+.guides .sommaire ul { list-style: none; padding: 0; margin: 0; display: flex; flex-wrap: wrap; gap: .5rem; }
+.guides .sommaire li { margin: 0; }
+.guides .sommaire a { display: inline-flex; align-items: center; min-height: 44px; padding: .45rem .9rem; background: var(--paper); border: 1px solid var(--line); border-radius: 999px; color: var(--ink); text-decoration: none; font-size: .98rem; line-height: 1.2; }
+.guides .sommaire a:hover, .guides .sommaire a:focus-visible { border-color: var(--a); color: var(--a); }
+.guides .rubrique { margin: 2.2rem 0 0; scroll-margin-top: 1rem; }
 .guides .rubrique h2 { margin-bottom: .2rem; }
 .guides .rubrique .intro { color: var(--muted); margin: 0 0 .8rem; }
 .guides .compte { margin-top: 2.6rem; }

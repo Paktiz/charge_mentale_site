@@ -40,14 +40,14 @@ try { if (location.hash.length < 2 && (/[?&]app=1/.test(location.search) || matc
 <meta property="og:title" content="Qui y pense ? Qui fait quoi à la maison">
 <meta property="og:description" content="Faire le point sur la charge mentale du foyer, à deux, en dix minutes. Gratuit, sans inscription.">
 <meta property="og:url" content="https://quiypense.org/">
-<meta property="og:image" content="https://quiypense.org/img/apercu-2026-12.png">
+<meta property="og:image" content="https://quiypense.org/img/apercu-2026-12b.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="Qui y pense ? On fait le point, à deux ? Pour chaque tâche de la maison : qui s'en occupe, et qui y pense. Dix minutes, sans jugement.">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Qui y pense ? Qui fait quoi à la maison">
 <meta name="twitter:description" content="Faire le point sur la charge mentale du foyer, à deux, en dix minutes. Gratuit, sans inscription.">
-<meta name="twitter:image" content="https://quiypense.org/img/apercu-2026-12.png">
+<meta name="twitter:image" content="https://quiypense.org/img/apercu-2026-12b.png">
 <link rel="icon" href="/favicon.ico" sizes="48x48">
 <link rel="icon" href="/img/favicon.svg" type="image/svg+xml">
 <link rel="icon" href="/img/icon-96.png" sizes="96x96" type="image/png">
@@ -84,7 +84,7 @@ try { if (location.hash.length < 2 && (/[?&]app=1/.test(location.search) || matc
       "isAccessibleForFree": true,
       "offers": { "@type": "Offer", "price": "0", "priceCurrency": "EUR" },
       "author": { "@id": "https://quiypense.org/#org" },
-      "image": "https://quiypense.org/img/apercu-2026-12.png"
+      "image": "https://quiypense.org/img/apercu-2026-12b.png"
     },
     {
       "@type": "Organization",
@@ -710,19 +710,19 @@ try { if (location.hash.length < 2 && (/[?&]app=1/.test(location.search) || matc
 
   /* en-tête de site */
   .haut { display: flex; align-items: center; justify-content: space-between; gap: 1rem; padding: 14px 0 0; }
-  /* Logo (29/11/2026) : le signe des deux moitiés et le nom en minuscules, Instrument Sans gras. */
+  /* Logo (12/12/2026) : l'anneau de répartition et le nom en minuscules, Instrument Sans gras. */
   .marque { display: inline-flex; align-items: center; gap: .45em; font-family: var(--sans); font-weight: 600; font-variation-settings: "wght" 700; letter-spacing: -.02em; text-transform: lowercase; font-size: 1.1rem; color: var(--ink); text-decoration: none; white-space: nowrap; }
   .marque .sigle { height: 1.45em; width: auto; flex: none; }
-  /* Logo animé (29/11/2026) : à la première page de la visite, les deux moitiés se rejoignent, en moins d'une seconde.
+  /* Logo animé (12/12/2026) : à la première page de la visite, les deux arcs de l'anneau tournent jusqu'à leur place, en moins d'une seconde.
      La classe logo-vu est posée par le petit script qui suit le logo (sessionStorage) : pas de reprise aux pages suivantes.
      Rien ne bouge si la personne a demandé à réduire les animations. Seuls transform et opacity sont animés. */
   @media (prefers-reduced-motion: no-preference) {
     html:not(.logo-vu) .marque .sigle { overflow: visible; }
-    html:not(.logo-vu) .marque .sigle path { animation: logo-a .7s cubic-bezier(.25, 1.15, .5, 1) .15s both; }
+    html:not(.logo-vu) .marque .sigle path { transform-origin: 32px 32px; animation: logo-a .8s cubic-bezier(.25, 1.15, .5, 1) .15s both; }
     html:not(.logo-vu) .marque .sigle path + path { animation-name: logo-b; }
   }
-  @keyframes logo-a { from { transform: translate(-11px, -17px); opacity: 0; } }
-  @keyframes logo-b { from { transform: translate(11px, 17px); opacity: 0; } }
+  @keyframes logo-a { from { transform: rotate(-120deg) scale(.6); opacity: 0; } }
+  @keyframes logo-b { from { transform: rotate(120deg) scale(.6); opacity: 0; } }
   /* Menu du site (refonte du 03/12/2026) : le même en-tête partout, écrit par tools/habillage.py du dépôt privé.
      Trois familles, dans le même ordre que le pied de page : votre foyer, les pros, le projet. Ordinateur : Guides,
      Pour les pros et À propos en menus déroulants. 900 px et moins : burger, bouton « Faire le point » dans l'en-tête,
@@ -1145,7 +1145,7 @@ try { if (location.hash.length < 2 && (/[?&]app=1/.test(location.search) || matc
 </svg>
 <main>
   <header class="haut" id="haut">
-    <a class="marque" href="./"><svg class="sigle" viewBox="8 2 48 60" width="19" height="24" aria-hidden="true"><path d="M44.29 5.69A24 24 0 0 0 21.76 48.07Z" fill="#1F6F6B"/><path d="M42.24 15.93A24 24 0 0 1 19.71 58.31Z" fill="#B5502A"/></svg>Qui y pense&nbsp;?</a><script>try{sessionStorage.qypLogo?document.documentElement.classList.add("logo-vu"):sessionStorage.qypLogo=1}catch(e){}</script>
+    <a class="marque" href="./"><svg class="sigle" viewBox="5 5 54 54" width="24" height="24" aria-hidden="true"><path d="M33.7 5.05A27 27 0 1 1 25.29 58.15L28.27 46.53A15 15 0 1 0 32.94 17.03Z" fill="#1F6F6B"/><path d="M20.5 56.43A27 27 0 0 1 28.62 5.21L30.12 17.12A15 15 0 0 0 25.61 45.57Z" fill="#B5502A"/></svg>Qui y pense&nbsp;?</a><script>try{sessionStorage.qypLogo?document.documentElement.classList.add("logo-vu"):sessionStorage.qypLogo=1}catch(e){}</script>
     <button type="button" class="burger" aria-expanded="false" aria-controls="menu"><span class="sr">Menu</span><i aria-hidden="true"></i></button>
     <nav class="menu" id="menu" aria-label="Site"><div class="menu-appel"><a class="btn" href="#nomA" data-go>Faire le point</a><span>Gratuit et sans inscription</span></div><div class="menu-g menu-foyer"><p class="menu-titre">Pour votre foyer</p><div class="sous"><button type="button" class="sous-btn" aria-expanded="false" aria-controls="menu-guides">Guides</button><div class="sous-liste" id="menu-guides"><a href="guides/#garde">Faire garder les enfants</a><a href="guides/#maison">Se faire aider à la maison</a><a href="guides/#proches">Aider un proche</a><a href="guides/#sante">Santé du foyer</a><a href="guides/#papiers">Papiers et budget</a><a href="guides/#quotidien">Organiser le quotidien</a><a class="tous" href="guides/" data-lien="guides-menu"><span class="l-b">Tous les guides</span><span class="l-m">Guides pratiques</span></a></div></div><a href="blog/">Articles</a><a href="chiffres/">Chiffres</a></div><div class="menu-g menu-pros"><p class="menu-titre">Pour les pros</p><div class="sous"><button type="button" class="sous-btn" aria-expanded="false" aria-controls="menu-pros">Pour les pros</button><div class="sous-liste large" id="menu-pros"><a href="professionnels/" data-lien="pro-menu">Professionnels<small>Du couple et de la famille&nbsp;: affiche et cartes à remettre</small></a><a href="entreprises/">Entreprises<small>Parler de la charge mentale au travail</small></a><a href="partenaires/">Partenaires<small>Soutenir le baromètre 2027</small></a><a href="presse/">Presse<small>Dossier et chiffres</small></a></div></div></div><div class="menu-g menu-projet"><p class="menu-titre">Le projet</p><div class="sous"><button type="button" class="sous-btn" aria-expanded="false" aria-controls="menu-projet">À propos</button><div class="sous-liste" id="menu-projet"><a href="methode/">Méthode</a><a href="charte/">Charte</a><a href="soutenir/" data-lien="soutenir-menu" data-soutenir="menu">Soutenir</a><a href="mailto:contact@quiypense.org">Contact</a></div></div></div><a class="btn petit menu-go" href="#nomA" id="menu-go" data-go>Faire le point</a><div class="menu-bas"><span class="menu-reseaux"><a href="https://www.instagram.com/quiypense/" aria-label="Instagram" target="_blank" rel="noopener me"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill-rule="evenodd" d="M7 2h10a5 5 0 0 1 5 5v10a5 5 0 0 1-5 5H7a5 5 0 0 1-5-5V7a5 5 0 0 1 5-5zm0 2a3 3 0 0 0-3 3v10a3 3 0 0 0 3 3h10a3 3 0 0 0 3-3V7a3 3 0 0 0-3-3H7zm5 3.5a4.5 4.5 0 1 1 0 9 4.5 4.5 0 0 1 0-9zm0 2a2.5 2.5 0 1 0 0 5 2.5 2.5 0 0 0 0-5zM17.5 5.3a1.2 1.2 0 1 1 0 2.4 1.2 1.2 0 0 1 0-2.4z"/></svg></a><a href="https://www.facebook.com/profile.php?id=61596506253068" aria-label="Facebook" target="_blank" rel="noopener me"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/></svg></a></span><a class="langue" href="en/" hreflang="en" lang="en">English</a></div></nav>
   </header>
@@ -1463,7 +1463,7 @@ try { if (location.hash.length < 2 && (/[?&]app=1/.test(location.search) || matc
   </div>
 
   <footer>
-    <div class="pied-cols c4"><div class="pied-marque"><a class="marque" href="./"><svg class="sigle" viewBox="8 2 48 60" width="19" height="24" aria-hidden="true"><path d="M44.29 5.69A24 24 0 0 0 21.76 48.07Z" fill="#1F6F6B"/><path d="M42.24 15.93A24 24 0 0 1 19.71 58.31Z" fill="#B5502A"/></svg>Qui y pense&nbsp;?</a><p>Né d'un tableur tenu à deux, à la maison. Un projet indépendant, gratuit et sans inscription.</p><p class="pied-reseaux"><a href="https://www.instagram.com/quiypense/" target="_blank" rel="noopener me"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill-rule="evenodd" d="M7 2h10a5 5 0 0 1 5 5v10a5 5 0 0 1-5 5H7a5 5 0 0 1-5-5V7a5 5 0 0 1 5-5zm0 2a3 3 0 0 0-3 3v10a3 3 0 0 0 3 3h10a3 3 0 0 0 3-3V7a3 3 0 0 0-3-3H7zm5 3.5a4.5 4.5 0 1 1 0 9 4.5 4.5 0 0 1 0-9zm0 2a2.5 2.5 0 1 0 0 5 2.5 2.5 0 0 0 0-5zM17.5 5.3a1.2 1.2 0 1 1 0 2.4 1.2 1.2 0 0 1 0-2.4z"/></svg>Instagram</a><a href="https://www.facebook.com/profile.php?id=61596506253068" target="_blank" rel="noopener me"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/></svg>Facebook</a></p></div><div><p class="pied-titre">Pour votre foyer</p><a href="guides/" data-lien="guides-pied">Guides pratiques</a><a href="blog/">Articles</a><a href="chiffres/">Chiffres</a><a href="methode/">Méthode</a></div><div><p class="pied-titre">Pour les pros</p><a href="professionnels/" data-lien="pro-pied">Professionnels</a><a href="entreprises/">Entreprises</a><a href="partenaires/">Partenaires</a><a href="presse/">Presse</a></div><div><p class="pied-titre">Le projet</p><a href="charte/">Charte</a><a href="soutenir/" data-lien="soutenir-pied" data-soutenir="pied">Soutenir</a><a href="mailto:contact@quiypense.org">Contact</a><button type="button" id="pied-partager" aria-expanded="false" aria-controls="pied-partage"><svg aria-hidden="true"><use href="#i-partager"/></svg>Partager le site</button></div></div>
+    <div class="pied-cols c4"><div class="pied-marque"><a class="marque" href="./"><svg class="sigle" viewBox="5 5 54 54" width="24" height="24" aria-hidden="true"><path d="M33.7 5.05A27 27 0 1 1 25.29 58.15L28.27 46.53A15 15 0 1 0 32.94 17.03Z" fill="#1F6F6B"/><path d="M20.5 56.43A27 27 0 0 1 28.62 5.21L30.12 17.12A15 15 0 0 0 25.61 45.57Z" fill="#B5502A"/></svg>Qui y pense&nbsp;?</a><p>Né d'un tableur tenu à deux, à la maison. Un projet indépendant, gratuit et sans inscription.</p><p class="pied-reseaux"><a href="https://www.instagram.com/quiypense/" target="_blank" rel="noopener me"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill-rule="evenodd" d="M7 2h10a5 5 0 0 1 5 5v10a5 5 0 0 1-5 5H7a5 5 0 0 1-5-5V7a5 5 0 0 1 5-5zm0 2a3 3 0 0 0-3 3v10a3 3 0 0 0 3 3h10a3 3 0 0 0 3-3V7a3 3 0 0 0-3-3H7zm5 3.5a4.5 4.5 0 1 1 0 9 4.5 4.5 0 0 1 0-9zm0 2a2.5 2.5 0 1 0 0 5 2.5 2.5 0 0 0 0-5zM17.5 5.3a1.2 1.2 0 1 1 0 2.4 1.2 1.2 0 0 1 0-2.4z"/></svg>Instagram</a><a href="https://www.facebook.com/profile.php?id=61596506253068" target="_blank" rel="noopener me"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/></svg>Facebook</a></p></div><div><p class="pied-titre">Pour votre foyer</p><a href="guides/" data-lien="guides-pied">Guides pratiques</a><a href="blog/">Articles</a><a href="chiffres/">Chiffres</a><a href="methode/">Méthode</a></div><div><p class="pied-titre">Pour les pros</p><a href="professionnels/" data-lien="pro-pied">Professionnels</a><a href="entreprises/">Entreprises</a><a href="partenaires/">Partenaires</a><a href="presse/">Presse</a></div><div><p class="pied-titre">Le projet</p><a href="charte/">Charte</a><a href="soutenir/" data-lien="soutenir-pied" data-soutenir="pied">Soutenir</a><a href="mailto:contact@quiypense.org">Contact</a><button type="button" id="pied-partager" aria-expanded="false" aria-controls="pied-partage"><svg aria-hidden="true"><use href="#i-partager"/></svg>Partager le site</button></div></div>
     <div class="rs rs-pied" id="pied-partage" data-partage="site" hidden></div>
     <p class="pied-bas"><span>© Qui y pense&nbsp;?</span><a href="confidentialite/">Confidentialité</a><a href="conditions/">Conditions</a><a href="#" id="consent-lien">Cookies</a><a class="langue" href="en/" hreflang="en" lang="en">English</a></p>
     <p class="pied-sources">Le lien de partage contient vos réponses, rien d'autre. Sources : <a href="https://www.insee.fr/fr/statistiques/2123967">INSEE, Emploi du temps 2010</a>, <a href="https://www.ined.fr/fr/premiers-resultats-enquete-famemp">INED, FAMEMP</a>, <a href="https://journals.sagepub.com/doi/10.1177/0003122419859007">Daminger 2019</a>, <a href="https://www.fairplaylife.com/the-book">Fair Play</a>.</p>
@@ -3417,10 +3417,10 @@ try { if (location.hash.length < 2 && (/[?&]app=1/.test(location.search) || matc
       const ctx = cv.getContext("2d"), r = compute(), ink = tok("--ink"), muted = tok("--muted");
       ctx.fillStyle = tok("--bg"); ctx.fillRect(0, 0, W, H);
       // en-tête : la marque et un filet d'encre, comme les titres de famille du site
-      // le logo : les deux moitiés (vert et terracotta) puis le nom en minuscules, comme dans l'en-tête du site
-      ctx.save(); ctx.translate(X - 9, 86); ctx.scale(.94, .94);
-      ctx.fillStyle = tok("--a"); ctx.fill(new Path2D("M44.29 5.69A24 24 0 0 0 21.76 48.07Z"));
-      ctx.fillStyle = tok("--alerte"); ctx.fill(new Path2D("M42.24 15.93A24 24 0 0 1 19.71 58.31Z")); ctx.restore();
+      // le logo : l'anneau de répartition (arc vert et arc terracotta) puis le nom en minuscules, comme dans l'en-tête du site
+      ctx.save(); ctx.translate(X - 5, 85); ctx.scale(.94, .94);
+      ctx.fillStyle = tok("--a"); ctx.fill(new Path2D("M33.7 5.05A27 27 0 1 1 25.29 58.15L28.27 46.53A15 15 0 1 0 32.94 17.03Z"));
+      ctx.fillStyle = tok("--alerte"); ctx.fill(new Path2D("M20.5 56.43A27 27 0 0 1 28.62 5.21L30.12 17.12A15 15 0 0 0 25.61 45.57Z")); ctx.restore();
       texte(ctx, "qui y pense ?", X + 58, 130, sans(40, 600), ink);
       texte(ctx, "Qui fait quoi à la maison", W - X, 132, sans(26), muted, "right");
       ctx.fillStyle = ink; ctx.fillRect(X, 158, LARG, 3);

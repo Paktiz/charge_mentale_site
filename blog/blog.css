@@ -22,19 +22,19 @@ blockquote p { margin: 0; }
 strong { font-weight: 600; }
 
 .haut { max-width: 68ch; margin: 0 auto; padding: 18px 16px 0; display: flex; align-items: center; justify-content: space-between; gap: 1rem; }
-/* Logo (29/11/2026) : le signe des deux moitiés et le nom en minuscules, Instrument Sans gras. */
+/* Logo (12/12/2026) : l'anneau de répartition et le nom en minuscules, Instrument Sans gras. */
 .marque { display: inline-flex; align-items: center; gap: .45em; font-family: var(--sans); font-weight: 600; font-variation-settings: "wght" 700; letter-spacing: -.02em; text-transform: lowercase; font-size: 1.25rem; color: var(--ink); text-decoration: none; white-space: nowrap; }
 .marque .sigle { height: 1.45em; width: auto; flex: none; }
-/* Logo animé (29/11/2026) : à la première page de la visite, les deux moitiés se rejoignent, en moins d'une seconde.
+/* Logo animé (12/12/2026) : à la première page de la visite, les deux arcs de l'anneau tournent jusqu'à leur place, en moins d'une seconde.
    La classe logo-vu est posée par le petit script qui suit le logo (sessionStorage) : pas de reprise aux pages suivantes.
    Rien ne bouge si la personne a demandé à réduire les animations. Seuls transform et opacity sont animés. */
 @media (prefers-reduced-motion: no-preference) {
   html:not(.logo-vu) .marque .sigle { overflow: visible; }
-  html:not(.logo-vu) .marque .sigle path { animation: logo-a .7s cubic-bezier(.25, 1.15, .5, 1) .15s both; }
+  html:not(.logo-vu) .marque .sigle path { transform-origin: 32px 32px; animation: logo-a .8s cubic-bezier(.25, 1.15, .5, 1) .15s both; }
   html:not(.logo-vu) .marque .sigle path + path { animation-name: logo-b; }
 }
-@keyframes logo-a { from { transform: translate(-11px, -17px); opacity: 0; } }
-@keyframes logo-b { from { transform: translate(11px, 17px); opacity: 0; } }
+@keyframes logo-a { from { transform: rotate(-120deg) scale(.6); opacity: 0; } }
+@keyframes logo-b { from { transform: rotate(120deg) scale(.6); opacity: 0; } }
 /* Menu du site (refonte du 03/12/2026) : le même en-tête partout, écrit par tools/habillage.py du dépôt privé.
    Trois familles, dans le même ordre que le pied de page : votre foyer, les pros, le projet. Ordinateur : Guides,
    Pour les pros et À propos en menus déroulants. 900 px et moins : burger, bouton « Faire le point » dans l'en-tête,

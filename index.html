@@ -168,6 +168,9 @@ try { if (location.hash.length < 2 && (/[?&]app=1/.test(location.search) || matc
   .fil span { display: flex; align-items: center; gap: .4rem; }
   .fil span::before { content: attr(data-n); display: inline-grid; place-items: center; width: 22px; height: 22px; border-radius: 50%; border: 1.5px solid var(--line); font-size: .75rem; }
   .fil span.on { color: var(--ink); font-weight: 600; }
+  /* « Vous » mène au formulaire, comme « Faire le point » (demande du 12/12/2026). */
+  .fil a { color: inherit; text-decoration: none; }
+  .fil a:hover, .fil a:focus-visible { text-decoration: underline; text-underline-offset: 3px; }
   .fil span.on::before { background: var(--ink); color: var(--bg); border-color: var(--ink); }
   .fil span.fait::before { background: var(--bg-2); border-color: var(--ink); }
 
@@ -1149,7 +1152,7 @@ try { if (location.hash.length < 2 && (/[?&]app=1/.test(location.search) || matc
     <button type="button" class="burger" aria-expanded="false" aria-controls="menu"><span class="sr">Menu</span><i aria-hidden="true"></i></button>
     <nav class="menu" id="menu" aria-label="Site"><div class="menu-appel"><a class="btn" href="#nomA" data-go>Faire le point</a><span>Gratuit et sans inscription</span></div><div class="menu-g menu-foyer"><p class="menu-titre">Pour votre foyer</p><div class="sous"><button type="button" class="sous-btn" aria-expanded="false" aria-controls="menu-guides">Guides</button><div class="sous-liste" id="menu-guides"><a href="guides/#garde">Faire garder les enfants</a><a href="guides/#maison">Se faire aider à la maison</a><a href="guides/#proches">Aider un proche</a><a href="guides/#sante">Santé du foyer</a><a href="guides/#papiers">Papiers et budget</a><a href="guides/#quotidien">Organiser le quotidien</a><a class="tous" href="guides/" data-lien="guides-menu"><span class="l-b">Tous les guides</span><span class="l-m">Guides pratiques</span></a></div></div><a href="blog/">Articles</a><a href="chiffres/">Chiffres</a></div><div class="menu-g menu-pros"><p class="menu-titre">Pour les pros</p><div class="sous"><button type="button" class="sous-btn" aria-expanded="false" aria-controls="menu-pros">Pour les pros</button><div class="sous-liste large" id="menu-pros"><a href="professionnels/" data-lien="pro-menu">Professionnels<small>Du couple et de la famille&nbsp;: affiche et cartes à remettre</small></a><a href="entreprises/">Entreprises<small>Parler de la charge mentale au travail</small></a><a href="partenaires/">Partenaires<small>Soutenir le baromètre 2027</small></a><a href="presse/">Presse<small>Dossier et chiffres</small></a></div></div></div><div class="menu-g menu-projet"><p class="menu-titre">Le projet</p><div class="sous"><button type="button" class="sous-btn" aria-expanded="false" aria-controls="menu-projet">À propos</button><div class="sous-liste" id="menu-projet"><a href="methode/">Méthode</a><a href="charte/">Charte</a><a href="soutenir/" data-lien="soutenir-menu" data-soutenir="menu">Soutenir</a><a href="mailto:contact@quiypense.org">Contact</a></div></div></div><a class="btn petit menu-go" href="#nomA" id="menu-go" data-go>Faire le point</a><div class="menu-bas"><span class="menu-reseaux"><a href="https://www.instagram.com/quiypense/" aria-label="Instagram" target="_blank" rel="noopener me"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill-rule="evenodd" d="M7 2h10a5 5 0 0 1 5 5v10a5 5 0 0 1-5 5H7a5 5 0 0 1-5-5V7a5 5 0 0 1 5-5zm0 2a3 3 0 0 0-3 3v10a3 3 0 0 0 3 3h10a3 3 0 0 0 3-3V7a3 3 0 0 0-3-3H7zm5 3.5a4.5 4.5 0 1 1 0 9 4.5 4.5 0 0 1 0-9zm0 2a2.5 2.5 0 1 0 0 5 2.5 2.5 0 0 0 0-5zM17.5 5.3a1.2 1.2 0 1 1 0 2.4 1.2 1.2 0 0 1 0-2.4z"/></svg></a><a href="https://www.facebook.com/profile.php?id=61596506253068" aria-label="Facebook" target="_blank" rel="noopener me"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/></svg></a></span><a class="langue" href="en/" hreflang="en" lang="en">English</a></div></nav>
   </header>
-  <nav class="fil" id="fil" aria-label="Étapes"><span data-n="1">Vous</span><span data-n="2">Qui y pense</span><span data-n="3">Le résultat</span></nav>
+  <nav class="fil" id="fil" aria-label="Étapes"><span data-n="1"><a href="#nomA" id="fil-vous">Vous</a></span><span data-n="2">Qui y pense</span><span data-n="3">Le résultat</span></nav>
 
   <!-- ÉCRAN 1 : accueil -->
   <div class="ecran" id="e1">
@@ -3030,6 +3033,11 @@ try { if (location.hash.length < 2 && (/[?&]app=1/.test(location.search) || matc
   });
   document.getElementById("dem-retour").addEventListener("click", () => { demPartie(1); document.getElementById("nomA").focus(); });
   document.getElementById("back1").addEventListener("click", () => show(1));
+  document.getElementById("fil-vous").addEventListener("click", e => {
+    e.preventDefault();
+    if ((S.ecran || 1) === 1) { document.getElementById("hero-go").click(); return; }
+    show(1); document.getElementById("nomA").focus();
+  });
   document.getElementById("go3").addEventListener("click", voirCompte);
   document.getElementById("suiviBtn").addEventListener("click", voirCompte);
   document.getElementById("back2").addEventListener("click", () => show(2));

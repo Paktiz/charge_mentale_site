@@ -814,6 +814,13 @@ try { if (location.hash.length < 2 && (/[?&]app=1/.test(location.search) || matc
   .soutien-actions { display: flex; flex-wrap: wrap; align-items: center; gap: .6rem 1.2rem; margin-top: 1rem; }
   .soutien-actions .btn { display: inline-flex; align-items: center; gap: .55rem; }
   .soutien-actions a:not(.bmc) { color: var(--ink); font-weight: 600; text-underline-offset: 3px; }
+  /* the book, under the result: hidden while data-url is empty, and on the English site */
+  .livre { margin-top: 2rem; padding: 1.3rem 1.4rem; border: 1.5px solid var(--line); border-radius: 12px; display: grid; grid-template-columns: 132px 1fr; gap: 1.4rem; align-items: center; }
+  .livre[hidden] { display: none; }
+  .livre img { width: 100%; height: auto; border: 1px solid var(--line); border-radius: 4px; }
+  .livre h2 { font-size: 1.35rem; margin-bottom: .3rem; }
+  .livre-action { margin: 1rem 0 0; }
+  @media (max-width: 560px) { .livre { grid-template-columns: 84px 1fr; gap: 1rem; padding: 1.1rem; align-items: start; } }
   /* faire connaître, sous le compte */
   .connaitre { margin-top: 2.4rem; padding-top: 1.6rem; border-top: 1.5px solid var(--ink); }
   .connaitre h2 { margin-bottom: .3rem; }
@@ -1437,6 +1444,14 @@ try { if (location.hash.length < 2 && (/[?&]app=1/.test(location.search) || matc
         <p class="small muted garde-note">This result is not stored anywhere for you: copy the link or bookmark the page to find it again.</p>
         <p class="small"><a href="#" id="reset">Start again from the beginning</a></p>
       </div>
+      <section class="livre" id="livre" aria-labelledby="livre-titre" data-url="" hidden>
+        <img src="../img/livre-couverture.webp?v=20261215" alt="Cover of the book Qui y pense ? (in French)" width="600" height="849" loading="lazy" decoding="async">
+        <div>
+          <h2 id="livre-titre">The book (in French)</h2>
+          <p class="muted">The book builds on your result: more than 250 practical ideas to talk about it kindly and share things differently, with a 30-day plan and phrases to open the conversation.</p>
+          <p class="livre-action"><a class="btn" id="livre-lien" href="#" target="_blank" rel="noopener">See the book</a></p>
+        </div>
+      </section>
       <section class="soutien" id="soutien" aria-labelledby="soutien-titre">
         <h2 id="soutien-titre">Was this useful?</h2>
         <p class="muted">Who thinks of it? is free, with no sign-up, and made in spare time. A coffee helps keep it online and prepare what comes next: taking stock again in six months, an online save.</p>
@@ -3307,6 +3322,14 @@ try { if (location.hash.length < 2 && (/[?&]app=1/.test(location.search) || matc
   function fermerModale(m) { m.hidden = true; document.body.classList.remove("modale-ouverte"); }
   function modaleOuverte() { return document.body.classList.contains("modale-ouverte") || document.body.classList.contains("consent-ouvert"); }
 
+  (function livre() {
+    // The book: shown only when data-url holds the shop address, and on the French site only.
+    const box = document.getElementById("livre"), url = box && box.dataset.url;
+    if (!url || document.documentElement.lang !== "fr") return;
+    const a = document.getElementById("livre-lien");
+    a.href = url; box.hidden = false;
+    a.addEventListener("click", () => { if (window.__ga) gtag("event", "livre_clic", { origine: "resultat" }); });
+  })();
   (function soutenir() {
     // Soutenir (09/11/2026) : les boutons mènent droit à la page Ko-fi, dans un nouvel onglet (avant : une modale
     // avec l'iframe Ko-fi). Rien de Ko-fi n'est chargé sur le site.

@@ -814,6 +814,13 @@ try { if (location.hash.length < 2 && (/[?&]app=1/.test(location.search) || matc
   .soutien-actions { display: flex; flex-wrap: wrap; align-items: center; gap: .6rem 1.2rem; margin-top: 1rem; }
   .soutien-actions .btn { display: inline-flex; align-items: center; gap: .55rem; }
   .soutien-actions a:not(.bmc) { color: var(--ink); font-weight: 600; text-underline-offset: 3px; }
+  /* le livre, sous « Garder votre résultat » (15/12/2026) : masqué tant que data-url est vide, et dans la version anglaise (livre en français) */
+  .livre { margin-top: 2rem; padding: 1.3rem 1.4rem; border: 1.5px solid var(--line); border-radius: 12px; display: grid; grid-template-columns: 132px 1fr; gap: 1.4rem; align-items: center; }
+  .livre[hidden] { display: none; }
+  .livre img { width: 100%; height: auto; border: 1px solid var(--line); border-radius: 4px; }
+  .livre h2 { font-size: 1.35rem; margin-bottom: .3rem; }
+  .livre-action { margin: 1rem 0 0; }
+  @media (max-width: 560px) { .livre { grid-template-columns: 84px 1fr; gap: 1rem; padding: 1.1rem; align-items: start; } }
   /* faire connaître, sous le compte */
   .connaitre { margin-top: 2.4rem; padding-top: 1.6rem; border-top: 1.5px solid var(--ink); }
   .connaitre h2 { margin-bottom: .3rem; }
@@ -1446,6 +1453,14 @@ try { if (location.hash.length < 2 && (/[?&]app=1/.test(location.search) || matc
         <p class="small muted garde-note">Ce résultat n'est gardé pour vous nulle part : copiez le lien ou ajoutez la page aux favoris pour le retrouver.</p>
         <p class="small"><a href="#" id="reset">Recommencer depuis le début</a></p>
       </div>
+      <section class="livre" id="livre" aria-labelledby="livre-titre" data-url="" hidden>
+        <img src="img/livre-couverture.webp?v=20261215" alt="Couverture du livre Qui y pense ?" width="600" height="849" loading="lazy" decoding="async">
+        <div>
+          <h2 id="livre-titre">Et maintenant, on en parle&nbsp;?</h2>
+          <p class="muted">Le livre prolonge votre résultat&nbsp;: plus de 250 idées concrètes pour en parler sans se blesser et partager autrement, avec un plan sur 30&nbsp;jours et des phrases pour ouvrir la conversation.</p>
+          <p class="livre-action"><a class="btn" id="livre-lien" href="#" target="_blank" rel="noopener">Découvrir le livre</a></p>
+        </div>
+      </section>
       <section class="soutien" id="soutien" aria-labelledby="soutien-titre">
         <h2 id="soutien-titre">Ce point vous a servi&nbsp;?</h2>
         <p class="muted">Qui y pense&nbsp;? est gratuit, sans inscription, et fait sur du temps libre. Un café aide à le garder en ligne et à préparer la suite&nbsp;: refaire le point dans six mois, une sauvegarde en ligne.</p>
@@ -3316,6 +3331,14 @@ try { if (location.hash.length < 2 && (/[?&]app=1/.test(location.search) || matc
   function fermerModale(m) { m.hidden = true; document.body.classList.remove("modale-ouverte"); }
   function modaleOuverte() { return document.body.classList.contains("modale-ouverte") || document.body.classList.contains("consent-ouvert"); }
 
+  (function livre() {
+    // Le livre (15/12/2026) : l'encart ne s'affiche que si data-url porte l'adresse de vente, et en français seulement.
+    const box = document.getElementById("livre"), url = box && box.dataset.url;
+    if (!url || document.documentElement.lang !== "fr") return;
+    const a = document.getElementById("livre-lien");
+    a.href = url; box.hidden = false;
+    a.addEventListener("click", () => { if (window.__ga) gtag("event", "livre_clic", { origine: "resultat" }); });
+  })();
   (function soutenir() {
     // Soutenir (09/11/2026) : les boutons mènent droit à la page Ko-fi, dans un nouvel onglet (avant : une modale
     // avec l'iframe Ko-fi). Rien de Ko-fi n'est chargé sur le site.

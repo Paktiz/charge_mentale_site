@@ -1899,6 +1899,30 @@
   [
    "<p class=\"pied-sources\">Le lien de partage contient vos réponses, rien d'autre. Sources : <a href=\"https://www.insee.fr/fr/statistiques/2123967\">INSEE, Emploi du temps 2010</a>, <a href=\"https://www.ined.fr/fr/premiers-resultats-enquete-famemp\">INED, FAMEMP</a>, <a href=\"https://journals.sagepub.com/doi/10.1177/0003122419859007\">Daminger 2019</a>, <a href=\"https://www.fairplaylife.com/the-book\">Fair Play</a>.</p>",
    "<p class=\"pied-sources\">The share link contains your answers, nothing else. Sources: <a href=\"https://www.ons.gov.uk/employmentandlabourmarket/peopleinwork/earningsandworkinghours/articles/womenshouldertheresponsibilityofunpaidwork/2016-11-10\">ONS, unpaid work 2015</a>, <a href=\"https://www.ons.gov.uk/peoplepopulationandcommunity/personalandhouseholdfinances/incomeandwealth/bulletins/timeuseintheuk/march2023\">ONS, Time use in the UK 2023</a>, <a href=\"https://www.insee.fr/fr/statistiques/2123967\">INSEE, time-use survey 2010 (France, default durations)</a>, <a href=\"https://journals.sagepub.com/doi/10.1177/0003122419859007\">Daminger 2019</a>, <a href=\"https://www.fairplaylife.com/the-book\">Fair Play</a>.</p>"
+  ],
+  [
+   "alt=\"Couverture du livre Qui y pense ?\"",
+   "alt=\"Cover of the book Qui y pense ? (in French)\""
+  ],
+  [
+   "<h2 id=\"livre-titre\">Et maintenant, on en parle&nbsp;?</h2>",
+   "<h2 id=\"livre-titre\">The book (in French)</h2>"
+  ],
+  [
+   "Le livre prolonge votre résultat&nbsp;: plus de 250 idées concrètes pour en parler sans se blesser et partager autrement, avec un plan sur 30&nbsp;jours et des phrases pour ouvrir la conversation.",
+   "The book builds on your result: more than 250 practical ideas to talk about it kindly and share things differently, with a 30-day plan and phrases to open the conversation."
+  ],
+  [
+   ">Découvrir le livre</a>",
+   ">See the book</a>"
+  ],
+  [
+   "// Le livre (15/12/2026) : l'encart ne s'affiche que si data-url porte l'adresse de vente, et en français seulement.",
+   "// The book: shown only when data-url holds the shop address, and on the French site only."
+  ],
+  [
+   "/* le livre, sous « Garder votre résultat » (15/12/2026) : masqué tant que data-url est vide, et dans la version anglaise (livre en français) */",
+   "/* the book, under the result: hidden while data-url is empty, and on the English site */"
   ]
  ]
 }

@@ -480,8 +480,8 @@
    "<h3>And paid work?</h3>"
   ],
   [
-   "<p class=\"small muted\">Facultatif. Le temps de travail payé de chacun par semaine, trajets compris. Il s'affiche à côté du résultat pour voir la charge totale, sans le changer. Laissez vide si vous préférez.</p>",
-   "<p class=\"small muted\">Optional. Each person's paid working time per week, commuting included. It is shown next to the result so you can see the total load, without changing it. Leave blank if you prefer.</p>"
+   "<p class=\"small muted\">Le temps de travail payé de chacun par semaine, trajets compris (0 si pas d'emploi). Il sert à l'étude et s'affiche à côté du résultat, sans le changer.</p>",
+   "<p class=\"small muted\">Paid working hours for each of you per week, commuting included (0 if not in work). They are used for the study and shown next to your result, without changing it.</p>"
   ],
   [
    " h / semaine</span>",
@@ -1910,6 +1910,14 @@
   [
    "aria-label=\"La part de qui\"><span class=\"small muted\">La part de</span>",
    "aria-label=\"Whose share\"><span class=\"small muted\">Share of</span>"
+  ],
+  [
+   "> Nous préférons ne pas répondre</label>",
+   "> We'd rather not say</label>"
+  ],
+  [
+   "\"Les heures de travail payé, ou « Nous préférons ne pas répondre ».\"",
+   "\"Your paid working hours, or tick “We’d rather not say”.\""
   ]
  ]
 }

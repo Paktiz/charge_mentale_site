@@ -457,7 +457,12 @@ try { if (location.hash.length < 2 && (/[?&]app=1/.test(location.search) || matc
   .cmp-seg { display: inline-flex; flex-wrap: wrap; border: 1.5px solid var(--border); border-radius: var(--r); overflow: hidden; margin-top: .8rem; }
   .cmp-seg button { font: 500 .9rem var(--sans); color: var(--ink); background: var(--paper); border: 0; border-right: 1px solid var(--line); padding: .5rem .8rem; cursor: pointer; }
   .cmp-seg button:last-child { border-right: 0; }
+  .cmp-qui { display: flex; flex-wrap: wrap; align-items: center; gap: .3rem .6rem; margin-top: .8rem; }
+  .cmp-qui .cmp-seg { margin-top: 0; }
+  .cmp-qui .cmp-seg button[data-qui="a"][aria-pressed="true"] { background: var(--a); }
+  .cmp-qui .cmp-seg button[data-qui="b"][aria-pressed="true"] { background: var(--b); }
   .cmp-seg button[aria-pressed="true"] { background: var(--ink); color: var(--bg); }
+  @media (max-width: 520px) { .cmp-qui .cmp-seg { grid-template-columns: repeat(2, minmax(0, 1fr)); flex: 1; } }
   @media (max-width: 520px) { .cmp-seg { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); width: 100%; } .cmp-seg button { padding: .55rem .3rem; font-size: .82rem; line-height: 1.2; min-height: 44px; } }
   .comparer .carte[hidden] { display: none; }
   .comparer .carte { background: var(--paper); border: 1.5px solid var(--line); border-radius: 12px; padding: 1rem 1.1rem 1.1rem; margin-top: 1rem; }
@@ -2540,6 +2545,7 @@ try { if (location.hash.length < 2 && (/[?&]app=1/.test(location.search) || matc
     return "proches";
   }
   let cmpVue = 0;   // graphique affiché dans « Et les autres couples ? » : 0 charge mentale, 1 temps, 2 temps total
+  let cmpQui = null;   // personne dont on regarde la part (18/12/2026, retour utilisateur) : null = celle qui a rempli, sinon A
   let cmpPar = null, cmpAge = "";   // critère choisi dans « Et les autres couples ? » (heures de travail ou âge), âge saisi sur place
   function renderComparer(r) {
     const box = document.getElementById("comparer"), R = window.REPERES;
@@ -2560,7 +2566,14 @@ try { if (location.hash.length < 2 && (/[?&]app=1/.test(location.search) || matc
     if (!(document.documentElement.lang || "fr").startsWith("fr")) { box.innerHTML = `<h3>Et les autres couples ?</h3><p class="muted">Les repères arriveront dès que 30 couples auront fait le point dans cette langue : les comparer aux couples français n'aurait pas de sens.</p>`; return; }   // version anglaise : repères français non comparables
     if (S.recompo) { box.innerHTML = `<h3>Et les autres couples ?</h3><p class="muted">Les familles recomposées auront leurs propres repères dès qu'elles seront assez nombreuses à avoir fait le point : les comparer aux autres foyers n'aurait pas de sens.</p>`; return; }
     if (!fh) { box.innerHTML = `<h3>Et les autres couples ?</h3><p class="muted">La comparaison porte pour l'instant sur les couples femme et homme, les plus nombreux à avoir fait le point. Elle s'ouvrira aux autres couples quand ils seront assez nombreux.</p>`; return; }
-    const elle = fh, nom = elle === "a" ? nomA() : nomB(), cls = elle === "a" ? "pa" : "pb";
+    const elle = fh;
+    // Part de qui ? (18/12/2026, retour utilisateur : la comparaison montrait toujours la part d'elle). Par défaut la
+    // personne qui a rempli (A si rempli à deux), et un clic pour passer à l'autre. Les repères sont calculés sur la part
+    // d'elle : la part de lui en est le miroir (100 - v, histogramme retourné, quartiles échangés).
+    let saisie = ""; try { saisie = sessionStorage.getItem("saisie") || ""; } catch (e) {}
+    const sujet = cmpQui || (saisie === "b" ? "b" : "a"), miroir = sujet !== elle;
+    const nom = sujet === "a" ? nomA() : nomB(), cls = sujet === "a" ? "pa" : "pb", pron = miroir ? "il" : "elle";
+    const vers = (v, res) => miroir ? [100 - v, { hist: res.hist.slice().reverse(), q: [100 - res.q[2], 100 - res.q[1], 100 - res.q[0]] }] : [v, res];
     const totH = r.a.h + r.b.h, totP = r.a.m + r.b.m;
     if (!totH || !totP) { box.hidden = true; return; }
     const tete = Math.round(100 * r[elle].m / totP), temps = Math.round(100 * r[elle].h / totH);
@@ -2584,7 +2597,8 @@ try { if (location.hash.length < 2 && (/[?&]app=1/.test(location.search) || matc
     else puces.push(`<button type="button" class="puce off" data-aller="pro">Heures de travail : à indiquer plus haut</button>`);
     if (okA) puces.push(cle === ka ? `<span class="puce on">${AGES[age]}</span>` : `<button type="button" class="puce off" data-par="age">${AGES[age]}</button>`);
     else puces.push(`<label class="puce off puce-age"><select data-age-cmp aria-label="Âge d'elle"><option value="">Âge d'elle : choisir</option>${Object.entries(AGES).map(([k, v]) => `<option value="${k}"${k === age ? " selected" : ""}>${v}</option>`).join("")}</select></label>`);
-    const carte = (titre, v, res, verbe, legende) => {
+    const carte = (titre, v0, res0, verbe, legende) => {
+      const [v, res] = vers(v0, res0);
       const max = Math.max(...res.hist, 1), ici = Math.min(9, Math.floor(v / 10)), [q1, , q3] = res.q;
       const barres = res.hist.map((n, i) => { const c = i * 10 + 5; return `<i class="${i === ici ? "ici" : (c >= q1 && c <= q3 ? "mil" : "")}" style="height:${Math.round(100 * n / max)}%"></i>`; }).join("");
       return `<div class="carte"><h4>${titre} <span class="${cls}">${nom}</span></h4>
@@ -2592,7 +2606,7 @@ try { if (location.hash.length < 2 && (/[?&]app=1/.test(location.search) || matc
         <div class="vous${v < 15 ? " gauche" : v > 85 ? " droite" : ""}" style="left:${v}%"><span>${nom}, ${v}\u00a0%</span></div></div>
         <div class="axe"><span>0\u00a0%</span><span>à parts égales</span><span>100\u00a0%</span></div>
         ${legende ? `<div class="legende"><span><i style="background:var(--c)"></i>votre tranche</span><span><i style="background:#B9AA92"></i>la moitié des couples du milieu</span><span><i style="background:#D9CDB9"></i>les autres</span></div>` : ""}
-        <p class="phrase">Chez la moitié de ces couples, elle en ${verbe} entre <b>${q1}</b> et <b>${q3}\u00a0%</b>. Chez vous, <b>${v}\u00a0%</b>.</p></div>`;
+        <p class="phrase">Chez la moitié de ces couples, ${pron} en ${verbe} entre <b>${q1}</b> et <b>${q3}\u00a0%</b>. Chez vous, <b>${v}\u00a0%</b>.</p></div>`;
     };
     // Troisième repère (10/11/2026) : part du temps total, travail payé par semaine plus maison (heures par jour x 7),
     // seulement quand les heures de travail sont indiquées ; sinon une carte vide qui renvoie à la saisie.
@@ -2605,21 +2619,26 @@ try { if (location.hash.length < 2 && (/[?&]app=1/.test(location.search) || matc
       } else totalCarte = `<div class="carte carte-vide"><h4>${titreT} <span class="${cls}">${nom}</span></h4>
         <p class="phrase">Le travail payé compte aussi. <button type="button" class="lien" data-aller="pro">Indiquer les heures de travail</button> pour vous situer parmi les ${g.total.n.toLocaleString("fr-FR")} couples qui l'ont fait.</p></div>`;
     }
-    box.style.setProperty("--c", `var(--${elle})`);
+    box.style.setProperty("--c", `var(--${sujet})`);
     box.innerHTML = `<h3>Et les autres couples ?</h3>
       <p class="muted">Votre résultat, à côté de ceux des couples qui vous ressemblent. Un repère pour en parler, pas une note.</p>
       <div class="filtres">${puces.join("")}</div>
       <p class="small muted">${g.n.toLocaleString("fr-FR")} couples comparables ont fait le point.${note}</p>
+      <div class="cmp-qui" role="group" aria-label="La part de qui"><span class="small muted">La part de</span><div class="cmp-seg"><button type="button" data-qui="a">${nomA()}</button><button type="button" data-qui="b">${nomB()}</button></div></div>
       <div class="cmp-seg" role="group" aria-label="Ce que l'on compare"><button type="button" data-vue="0">Charge mentale</button><button type="button" data-vue="1">Temps à la maison</button>${totalCarte ? `<button type="button" data-vue="2">Temps total</button>` : ""}</div>
       <div class="cmp-cartes">${carte("Part de la charge mentale portée par", tete, g.tete, "porte", true)}
       ${carte("Part du temps à la maison fait par", temps, g.temps, "fait", true)}
       ${totalCarte}</div>
       <p class="small muted">Repères calculés à partir des copies anonymisées de l'étude, mis à jour chaque semaine (dernière mise à jour : ${new Date(R.date).toLocaleDateString("fr-FR", { day: "numeric", month: "long" })}). Ils sont déjà dans la page : rien de plus ne part de votre navigateur.</p>`;
     // Un seul graphique à la fois (revue du 13/11/2026) : trois histogrammes empilés se ressemblaient trop.
-    const cartesCmp = [...box.querySelectorAll(".cmp-cartes > .carte")], segs = [...box.querySelectorAll(".cmp-seg button")];
+    const cartesCmp = [...box.querySelectorAll(".cmp-cartes > .carte")], segs = [...box.querySelectorAll(".cmp-seg button[data-vue]")];
     const voir = i => { cmpVue = Math.min(i, cartesCmp.length - 1); cartesCmp.forEach((c, j) => c.hidden = j !== cmpVue); segs.forEach((b, j) => b.setAttribute("aria-pressed", String(j === cmpVue))); };
     segs.forEach((b, j) => b.addEventListener("click", () => { voir(j); if (window.__ga) gtag("event", "comparer_vue", { vue: j }); }));
     voir(cmpVue);
+    box.querySelectorAll("[data-qui]").forEach(b => {
+      b.setAttribute("aria-pressed", String(b.dataset.qui === sujet));
+      b.addEventListener("click", () => { if (b.dataset.qui === sujet) return; cmpQui = b.dataset.qui; renderComparer(r); if (window.__ga) gtag("event", "comparer_personne", { personne: cmpQui === elle ? "elle" : "lui" }); });
+    });
     box.querySelectorAll("[data-par]").forEach(b => b.addEventListener("click", () => { cmpPar = b.dataset.par; renderComparer(r); }));
     const sa = box.querySelector("[data-age-cmp]");
     if (sa) sa.addEventListener("change", () => { cmpAge = sa.value; cmpPar = "age"; renderComparer(r); });

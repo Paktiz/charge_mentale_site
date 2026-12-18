@@ -25,7 +25,10 @@
   "vous${v < 15 ?",
   "${semaine(x.h)}",
   "; try { qui = sessionStorage.getItem(",
-  "age_petit"
+  "age_petit",
+  "[data-qui]",
+  "b.dataset.qui === sujet",
+  "data-qui="
  ],
  "remplacements": [
   [
@@ -1077,8 +1080,8 @@
    "<i style=\"background:var(--c)\"></i>your band</span><span><i style=\"background:#B9AA92\"></i>the middle half of couples</span><span><i style=\"background:#D9CDB9\"></i>the others</span>"
   ],
   [
-   "<p class=\"phrase\">Chez la moitié de ces couples, elle en ${verbe} entre <b>${q1}</b> et <b>${q3}\\u00a0%</b>. Chez vous, <b>${v}\\u00a0%</b>.</p>",
-   "<p class=\"phrase\">In half of these couples, she ${verbe} between <b>${q1}</b> and <b>${q3}%</b>. In yours, <b>${v}%</b>.</p>"
+   "<p class=\"phrase\">Chez la moitié de ces couples, ${pron} en ${verbe} entre <b>${q1}</b> et <b>${q3}\\u00a0%</b>. Chez vous, <b>${v}\\u00a0%</b>.</p>",
+   "<p class=\"phrase\">In half of these couples, ${pron} ${verbe} between <b>${q1}</b> and <b>${q3}%</b>. In yours, <b>${v}%</b>.</p>"
   ],
   [
    "const titreT = \"Part du temps total, travail payé compris, fait par\";",
@@ -1899,6 +1902,14 @@
   [
    "<p class=\"pied-sources\">Le lien de partage contient vos réponses, rien d'autre. Sources : <a href=\"https://www.insee.fr/fr/statistiques/2123967\">INSEE, Emploi du temps 2010</a>, <a href=\"https://www.ined.fr/fr/premiers-resultats-enquete-famemp\">INED, FAMEMP</a>, <a href=\"https://journals.sagepub.com/doi/10.1177/0003122419859007\">Daminger 2019</a>, <a href=\"https://www.fairplaylife.com/the-book\">Fair Play</a>.</p>",
    "<p class=\"pied-sources\">The share link contains your answers, nothing else. Sources: <a href=\"https://www.ons.gov.uk/employmentandlabourmarket/peopleinwork/earningsandworkinghours/articles/womenshouldertheresponsibilityofunpaidwork/2016-11-10\">ONS, unpaid work 2015</a>, <a href=\"https://www.ons.gov.uk/peoplepopulationandcommunity/personalandhouseholdfinances/incomeandwealth/bulletins/timeuseintheuk/march2023\">ONS, Time use in the UK 2023</a>, <a href=\"https://www.insee.fr/fr/statistiques/2123967\">INSEE, time-use survey 2010 (France, default durations)</a>, <a href=\"https://journals.sagepub.com/doi/10.1177/0003122419859007\">Daminger 2019</a>, <a href=\"https://www.fairplaylife.com/the-book\">Fair Play</a>.</p>"
+  ],
+  [
+   "pron = miroir ? \"il\" : \"elle\"",
+   "pron = miroir ? \"he\" : \"she\""
+  ],
+  [
+   "aria-label=\"La part de qui\"><span class=\"small muted\">La part de</span>",
+   "aria-label=\"Whose share\"><span class=\"small muted\">Share of</span>"
   ]
  ]
 }

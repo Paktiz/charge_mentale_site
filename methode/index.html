@@ -25,13 +25,14 @@
 <script src="/mesure.js?v=2026120302" defer></script>
 <style>
   .meta { font-size: .9rem; color: var(--muted); }
+  .relue { font-size: .95rem; color: var(--muted); border-left: 3px solid var(--line); padding-left: .8rem; margin: 0 0 1.2rem; }
   .sommaire ol { columns: 2; column-gap: 2rem; padding-left: 1.2rem; margin: 1rem 0 2rem; }
   @media (max-width: 640px) { .sommaire ol { columns: 1; } }
   h3 small { font-family: var(--sans); font-weight: 400; font-size: .8rem; color: var(--muted); margin-left: .4rem; }
   .tab { overflow-x: auto; margin: .6rem 0 1.6rem; }
   .tab table { border-collapse: collapse; width: 100%; font-size: .88rem; min-width: 600px; table-layout: fixed; }
-  .tab th:nth-child(1) { width: 44%; } .tab th:nth-child(2) { width: 16%; } .tab th:nth-child(3) { width: 11%; }
-  .tab th:nth-child(4) { width: 12%; } .tab th:nth-child(5) { width: 8%; } .tab th:nth-child(6) { width: 9%; }
+  .tab th:nth-child(1) { width: 41%; } .tab th:nth-child(2) { width: 16%; } .tab th:nth-child(3) { width: 11%; }
+  .tab th:nth-child(4) { width: 12%; } .tab th:nth-child(5) { width: 8%; } .tab th:nth-child(6) { width: 12%; }
   .tab th, .tab td { text-align: left; vertical-align: top; padding: .45rem .5rem; border-bottom: 1px solid var(--line); }
   .tab th { font-weight: 600; color: var(--muted); font-size: .78rem; }
   .tab td small { color: var(--muted); }
@@ -67,6 +68,8 @@
   <p class="chapo">Tout ce que fait Qui y pense&nbsp;?, de la question posée au chiffre publié&nbsp;: les tâches, les
     durées, les calculs, l'étude et ses limites. Chaque choix est expliqué, chaque formule est écrite, et le code du
     calcul est public&nbsp;: tout peut être vérifié et discuté.</p>
+  <p class="relue">Méthode relue par <a href="https://scholar.google.com/citations?user=NvyXlTEAAAAJ&amp;hl=fr" target="_blank" rel="noopener">Marta Domínguez-Folgueras</a>,
+    professeure de sociologie à Sciences Po, spécialiste de la division du travail domestique.</p>
 
   <div class="engagements">
     <div><strong>Calcul dans votre navigateur</strong>Aucun serveur ne calcule votre résultat, aucune intelligence artificielle.</div>
@@ -109,8 +112,11 @@
     <tr><td>Pas nous</td><td>Quelqu'un d'autre s'en occupe, ou la tâche n'existe pas chez eux</td><td>Compté pour personne</td></tr>
   </tbody></table></div>
   <p>«&nbsp;Qui y pense&nbsp;» reprend la réponse à «&nbsp;qui s'en occupe&nbsp;» tant qu'on ne la change pas&nbsp;:
-    dans la plupart des foyers, c'est la même personne, et le questionnaire reste court. 21 tâches sont
-    elles-mêmes de la charge mentale (décider, suivre, organiser). Les couples peuvent ajouter leurs propres tâches.</p>
+    dans la plupart des foyers, c'est la même personne, et le questionnaire reste court. Les deux questions sont
+    posées pour toutes les tâches. 21 d'entre elles sont déjà, en elles-mêmes, un travail de pensée (décider,
+    suivre, organiser)&nbsp;: elles sont marquées «&nbsp;tâche de pensée&nbsp;» dans le catalogue. Pour elles,
+    «&nbsp;s'en occuper&nbsp;» donne le temps passé à le faire, et «&nbsp;y penser&nbsp;» dit qui le remarque, y revient
+    et le rappelle. Les couples peuvent ajouter leurs propres tâches.</p>
   <h3>Facultatif</h3>
   <p>Les heures de travail payé de chacun par semaine (trajets compris)&nbsp;; l'âge, la catégorie socioprofessionnelle
     et le département&nbsp;; la part de chacun dans les revenus du foyer (affichée, jamais transmise).</p>
@@ -129,17 +135,17 @@
     (<a href="#calcul-charge">§ 4.2</a>). Les tâches des familles «&nbsp;Enfants&nbsp;» n'apparaissent que s'il y a des
     enfants, celles des animaux que s'il y en a.</p>
 <h3>Courses et provisions<small> · INSEE 351-352, 322</small></h3>
-<div class="tab"><table><thead><tr><th>Tâche et ce qu'elle recouvre</th><th>Fréquence</th><th>Durée</th><th>Par semaine</th><th>Poids</th><th>De tête</th></tr></thead><tbody>
+<div class="tab"><table><thead><tr><th>Tâche et ce qu'elle recouvre</th><th>Fréquence</th><th>Durée</th><th>Par semaine</th><th>Poids</th><th>Tâche de pensée</th></tr></thead><tbody>
 <tr><td><strong>Faire la liste de courses</strong><br><small>remarquer ce qui manque et ce qui périme, prévoir les repas, tenir la liste, sans oublier la maison : lessive, papier toilette, ampoules</small></td><td>2 par semaine</td><td>15 min</td><td>0,5 h</td><td>3</td><td>oui</td></tr>
 <tr><td><strong>Faire les courses</strong><br><small>le magasin, le marché ou le drive, porter, ranger en rentrant, les retours</small></td><td>2 par semaine</td><td>95 min</td><td>3,2 h</td><td>3</td><td></td></tr>
 </tbody></table></div>
 <h3>Repas<small> · INSEE 311-313</small></h3>
-<div class="tab"><table><thead><tr><th>Tâche et ce qu'elle recouvre</th><th>Fréquence</th><th>Durée</th><th>Par semaine</th><th>Poids</th><th>De tête</th></tr></thead><tbody>
+<div class="tab"><table><thead><tr><th>Tâche et ce qu'elle recouvre</th><th>Fréquence</th><th>Durée</th><th>Par semaine</th><th>Poids</th><th>Tâche de pensée</th></tr></thead><tbody>
 <tr><td><strong>S'occuper des repas</strong><br><small>choisir les plats, cuisiner matin, midi et soir</small></td><td>1 par jour</td><td>70 min</td><td>8,2 h</td><td>3</td><td></td></tr>
 <tr><td><strong>Débarrasser et faire la vaisselle</strong><br><small>table, lave-vaisselle ou à la main</small></td><td>1 par jour</td><td>30 min</td><td>3,5 h</td><td>3</td><td></td></tr>
 </tbody></table></div>
 <h3>Ménage et rangement<small> · INSEE 323-324</small></h3>
-<div class="tab"><table><thead><tr><th>Tâche et ce qu'elle recouvre</th><th>Fréquence</th><th>Durée</th><th>Par semaine</th><th>Poids</th><th>De tête</th></tr></thead><tbody>
+<div class="tab"><table><thead><tr><th>Tâche et ce qu'elle recouvre</th><th>Fréquence</th><th>Durée</th><th>Par semaine</th><th>Poids</th><th>Tâche de pensée</th></tr></thead><tbody>
 <tr><td><strong>Ranger ce qui traîne</strong><br><small>jouets, affaires, courrier, plan de travail</small></td><td>1 par jour</td><td>15 min</td><td>1,8 h</td><td>3</td><td></td></tr>
 <tr><td><strong>Faire la poussière</strong><br><small>meubles, étagères, écrans</small></td><td>1 par semaine</td><td>20 min</td><td>0,3 h</td><td>3</td><td></td></tr>
 <tr><td><strong>Faire les sols</strong><br><small>aspirateur, balai, serpillère, robot</small></td><td>1 par semaine</td><td>60 min</td><td>1 h</td><td>3</td><td></td></tr>
@@ -151,7 +157,7 @@
 <tr><td><strong>Trier, ranger, donner ce qui ne sert plus</strong><br><small>vêtements trop petits, jouets, cave, garage, affaires de saison</small></td><td>1 par mois</td><td>90 min</td><td>0,3 h</td><td>2</td><td></td></tr>
 </tbody></table></div>
 <h3>Linge<small> · INSEE 331-335</small></h3>
-<div class="tab"><table><thead><tr><th>Tâche et ce qu'elle recouvre</th><th>Fréquence</th><th>Durée</th><th>Par semaine</th><th>Poids</th><th>De tête</th></tr></thead><tbody>
+<div class="tab"><table><thead><tr><th>Tâche et ce qu'elle recouvre</th><th>Fréquence</th><th>Durée</th><th>Par semaine</th><th>Poids</th><th>Tâche de pensée</th></tr></thead><tbody>
 <tr><td><strong>Lancer les machines</strong><br><small>trier, détacher, lancer, étendre ou sécher</small></td><td>4 par semaine</td><td>20 min</td><td>1,3 h</td><td>3</td><td></td></tr>
 <tr><td><strong>Repasser</strong></td><td>1 par semaine</td><td>45 min</td><td>0,8 h</td><td>3</td><td></td></tr>
 <tr><td><strong>Ranger le linge propre</strong><br><small>plier, ranger dans les armoires</small></td><td>2 par semaine</td><td>20 min</td><td>0,7 h</td><td>3</td><td></td></tr>
@@ -159,7 +165,7 @@
 <tr><td><strong>Entretenir les vêtements</strong><br><small>recoudre, pressing, cordonnerie, retouches</small></td><td>1 par semaine</td><td>10 min</td><td>0,2 h</td><td>3</td><td></td></tr>
 </tbody></table></div>
 <h3>Enfants : le quotidien<small> · INSEE 411-414</small></h3>
-<div class="tab"><table><thead><tr><th>Tâche et ce qu'elle recouvre</th><th>Fréquence</th><th>Durée</th><th>Par semaine</th><th>Poids</th><th>De tête</th></tr></thead><tbody>
+<div class="tab"><table><thead><tr><th>Tâche et ce qu'elle recouvre</th><th>Fréquence</th><th>Durée</th><th>Par semaine</th><th>Poids</th><th>Tâche de pensée</th></tr></thead><tbody>
 <tr><td><strong>Préparer les enfants le matin</strong><br><small>lever, habiller, sacs, cartable</small></td><td>1 par jour</td><td>30 min</td><td>3,5 h</td><td>3</td><td></td></tr>
 <tr><td><strong>Déposer les enfants le matin</strong><br><small>école, crèche, nounou</small></td><td>1 par jour</td><td>15 min</td><td>1,8 h</td><td>3</td><td>oui</td></tr>
 <tr><td><strong>Récupérer les enfants le soir</strong><br><small>école, périscolaire, nounou, activités</small></td><td>1 par jour</td><td>15 min</td><td>1,8 h</td><td>3</td><td>oui</td></tr>
@@ -173,7 +179,7 @@
 <tr><td><strong>S'occuper d'un enfant malade</strong><br><small>rester à la maison, médecin, médicaments</small></td><td>1 par mois</td><td>120 min</td><td>0,5 h</td><td>2</td><td></td></tr>
 </tbody></table></div>
 <h3>Enfants : école, santé, activités<small> · INSEE 421, 413 + Fair Play</small></h3>
-<div class="tab"><table><thead><tr><th>Tâche et ce qu'elle recouvre</th><th>Fréquence</th><th>Durée</th><th>Par semaine</th><th>Poids</th><th>De tête</th></tr></thead><tbody>
+<div class="tab"><table><thead><tr><th>Tâche et ce qu'elle recouvre</th><th>Fréquence</th><th>Durée</th><th>Par semaine</th><th>Poids</th><th>Tâche de pensée</th></tr></thead><tbody>
 <tr><td><strong>Suivre l'administratif de l'école</strong><br><small>cahier de liaison, mails, réunions, sorties, papiers à signer, fournitures</small></td><td>1 par semaine</td><td>30 min</td><td>0,5 h</td><td>3</td><td>oui</td></tr>
 <tr><td><strong>Suivre la santé des enfants</strong><br><small>pédiatre, dentiste, vaccins, ordonnances, lunettes</small></td><td>1 par mois</td><td>60 min</td><td>0,2 h</td><td>2</td><td>oui</td></tr>
 <tr><td><strong>Gérer les activités des enfants</strong><br><small>inscriptions, horaires, équipement, trajets</small></td><td>1 par mois</td><td>60 min</td><td>0,2 h</td><td>2</td><td>oui</td></tr>
@@ -184,14 +190,14 @@
 <tr><td><strong>Garder les souvenirs de la famille</strong><br><small>photos, albums, dessins, carnet de santé</small></td><td>1 par mois</td><td>30 min</td><td>0,1 h</td><td>2</td><td>oui</td></tr>
 </tbody></table></div>
 <h3>Administratif et argent<small> · INSEE 342, 361</small></h3>
-<div class="tab"><table><thead><tr><th>Tâche et ce qu'elle recouvre</th><th>Fréquence</th><th>Durée</th><th>Par semaine</th><th>Poids</th><th>De tête</th></tr></thead><tbody>
+<div class="tab"><table><thead><tr><th>Tâche et ce qu'elle recouvre</th><th>Fréquence</th><th>Durée</th><th>Par semaine</th><th>Poids</th><th>Tâche de pensée</th></tr></thead><tbody>
 <tr><td><strong>Gérer l'argent du foyer</strong><br><small>factures, comptes, budget, épargne</small></td><td>2 par mois</td><td>60 min</td><td>0,5 h</td><td>2</td><td>oui</td></tr>
 <tr><td><strong>Faire les démarches et les papiers</strong><br><small>courrier, contrats, assurances, banque, mutuelle, remboursements, impôts et aides</small></td><td>2 par mois</td><td>90 min</td><td>0,7 h</td><td>2</td><td>oui</td></tr>
 <tr><td><strong>Faire marcher le numérique de la maison</strong><br><small>box, téléphones, mots de passe, imprimante, abonnements vidéo</small></td><td>1 par mois</td><td>45 min</td><td>0,2 h</td><td>2</td><td></td></tr>
 <tr><td><strong>Être l'employeur de la nounou ou de l'aide à domicile</strong><br><small>contrat, déclaration, paie, remplacement</small></td><td>1 par mois</td><td>30 min</td><td>0,1 h</td><td>2</td><td>oui</td></tr>
 </tbody></table></div>
 <h3>Organisation, famille, amis<small> · INSEE Fair Play Out et Magic, 431-439</small></h3>
-<div class="tab"><table><thead><tr><th>Tâche et ce qu'elle recouvre</th><th>Fréquence</th><th>Durée</th><th>Par semaine</th><th>Poids</th><th>De tête</th></tr></thead><tbody>
+<div class="tab"><table><thead><tr><th>Tâche et ce qu'elle recouvre</th><th>Fréquence</th><th>Durée</th><th>Par semaine</th><th>Poids</th><th>Tâche de pensée</th></tr></thead><tbody>
 <tr><td><strong>Tenir l'agenda et prévoir les week-ends</strong><br><small>qui est où, quand, et ce qu'on fait dimanche</small></td><td>1 par semaine</td><td>60 min</td><td>1 h</td><td>3</td><td>oui</td></tr>
 <tr><td><strong>Entretenir les liens avec les amis et la famille</strong><br><small>invitations, appels, visites, nouvelles</small></td><td>4 par mois</td><td>75 min</td><td>1,1 h</td><td>2</td><td>oui</td></tr>
 <tr><td><strong>Penser aux cadeaux et aux fêtes</strong><br><small>anniversaires, Noël, fête des mères, cartes, remerciements</small></td><td>1 par mois</td><td>45 min</td><td>0,2 h</td><td>2</td><td>oui</td></tr>
@@ -199,7 +205,7 @@
 <tr><td><strong>Aider un proche âgé, malade ou handicapé</strong><br><small>rendez-vous, courses, démarches, visites, garde des petits-enfants</small></td><td>2 par mois</td><td>120 min</td><td>0,9 h</td><td>2</td><td></td></tr>
 </tbody></table></div>
 <h3>Maison, extérieur, véhicules<small> · INSEE 371-374, 382</small></h3>
-<div class="tab"><table><thead><tr><th>Tâche et ce qu'elle recouvre</th><th>Fréquence</th><th>Durée</th><th>Par semaine</th><th>Poids</th><th>De tête</th></tr></thead><tbody>
+<div class="tab"><table><thead><tr><th>Tâche et ce qu'elle recouvre</th><th>Fréquence</th><th>Durée</th><th>Par semaine</th><th>Poids</th><th>Tâche de pensée</th></tr></thead><tbody>
 <tr><td><strong>Réparer, bricoler, piloter les travaux</strong><br><small>ampoule, fuite, meubles, peinture, artisans</small></td><td>2 par mois</td><td>120 min</td><td>0,9 h</td><td>2</td><td></td></tr>
 <tr><td><strong>S'occuper des plantes, du jardin ou du balcon</strong><br><small>arroser, tondre, tailler, désherber</small></td><td>1 par semaine</td><td>150 min</td><td>2,5 h</td><td>3</td><td></td></tr>
 <tr><td><strong>S'occuper des véhicules</strong><br><small>essence, contrôle technique, révision, pneus, lavage, assurance, PV</small></td><td>3 par mois</td><td>45 min</td><td>0,5 h</td><td>2</td><td></td></tr>
@@ -207,7 +213,7 @@
 <tr><td><strong>Gérer une résidence secondaire ou un logement loué</strong><br><small>ouvrir et fermer la maison, entretien, charges, locataires et état des lieux ; « pas nous » si vous n'en avez pas</small></td><td>2 par mois</td><td>60 min</td><td>0,5 h</td><td>2</td><td>oui</td></tr>
 </tbody></table></div>
 <h3>Animaux<small> · INSEE 384-385</small></h3>
-<div class="tab"><table><thead><tr><th>Tâche et ce qu'elle recouvre</th><th>Fréquence</th><th>Durée</th><th>Par semaine</th><th>Poids</th><th>De tête</th></tr></thead><tbody>
+<div class="tab"><table><thead><tr><th>Tâche et ce qu'elle recouvre</th><th>Fréquence</th><th>Durée</th><th>Par semaine</th><th>Poids</th><th>Tâche de pensée</th></tr></thead><tbody>
 <tr><td><strong>Nourrir et sortir les animaux</strong><br><small>gamelles, litière, promenade</small></td><td>2 par jour</td><td>15 min</td><td>3,5 h</td><td>3</td><td></td></tr>
 <tr><td><strong>Suivre la santé des animaux</strong><br><small>vétérinaire, vaccins, traitements, garde pendant les vacances</small></td><td>1 par mois</td><td>45 min</td><td>0,2 h</td><td>2</td><td>oui</td></tr>
 </tbody></table></div>
@@ -325,6 +331,12 @@ temps d'une tâche « Enfants » = temps × présence</pre>
       surtout la répartition des tâches, moins leur durée réelle.</li>
     <li><strong>Doublons.</strong> Un foyer peut répondre plusieurs fois&nbsp;; les repères n'en gardent qu'une ligne
       par foyer, les moyennes publiées comptent chaque réponse.</li>
+    <li><strong>Tâches de pensée.</strong> Pour les 21 tâches qui sont déjà un travail de pensée,
+      «&nbsp;s'en occuper&nbsp;» et «&nbsp;y penser&nbsp;» se recouvrent en partie. Les chiffres publiés donnent aussi la
+      part de charge mentale calculée sur les seules tâches d'exécution, où les deux se distinguent nettement.</li>
+    <li><strong>Intensité vécue.</strong> L'outil mesure qui pense à quoi, et à quelle fréquence, pas le poids ressenti.
+      Une même tâche peut peser très différemment d'un foyer à l'autre&nbsp;: faire les courses avec un budget serré
+      n'est pas vécu comme avec un budget confortable. Nous parlons donc de charge mentale mesurée, pas ressentie.</li>
     <li><strong>Choix de modélisation.</strong> Les poids de la charge mentale, la garde avec attention, «&nbsp;les
       deux&nbsp;» à 50/50 par défaut sont des choix raisonnés, pas des mesures. Nous les soumettons à la discussion.</li>
     <li><strong>Un outil pour en parler.</strong> Le résultat éclaire une conversation de couple&nbsp;; il ne remplace ni

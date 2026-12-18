@@ -1910,6 +1910,10 @@
   [
    "aria-label=\"La part de qui\"><span class=\"small muted\">La part de</span>",
    "aria-label=\"Whose share\"><span class=\"small muted\">Share of</span>"
+  ],
+  [
+   "<p class=\"relue\">Méthode relue par <a href=\"https://scholar.google.com/citations?user=NvyXlTEAAAAJ&amp;hl=fr\" target=\"_blank\" rel=\"noopener\" data-lien=\"relue-nom\">Marta Domínguez-Folgueras</a>, professeure de sociologie à Sciences Po. <a href=\"methode/\" data-lien=\"relue-methode\">Voir la méthode</a></p>",
+   "<p class=\"relue\">Method reviewed by <a href=\"https://scholar.google.com/citations?user=NvyXlTEAAAAJ&amp;hl=en\" target=\"_blank\" rel=\"noopener\" data-lien=\"relue-nom\">Marta Domínguez-Folgueras</a>, professor of sociology at Sciences Po. <a href=\"../methode/\" data-lien=\"relue-methode\" hreflang=\"fr\">See the method (in French)</a></p>"
   ]
  ]
 }

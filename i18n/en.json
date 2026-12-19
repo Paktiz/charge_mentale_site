@@ -1540,8 +1540,8 @@
    "\"translationOfWork\": { \"@id\": \"https://quiypense.org/#app\" },"
   ],
   [
-   "<h2>On commence <span class=\"dem-n\" id=\"dem-n\">1 sur 2</span></h2>",
-   "<h2>Let's start <span class=\"dem-n\" id=\"dem-n\">1 of 2</span></h2>"
+   "<h2>On commence <span class=\"dem-n\" id=\"dem-n\">1 sur 3</span></h2>",
+   "<h2>Let's start <span class=\"dem-n\" id=\"dem-n\">1 of 3</span></h2>"
   ],
   [
    "<p class=\"dem-titre\">Et chez vous ?</p>",
@@ -1552,12 +1552,12 @@
    "id=\"dem-retour\" hidden>Back</button><button class=\"btn\" id=\"go2\">Continue</button><span class=\"small muted\" id=\"hint1\">Free, no sign-up. Everything is calculated in your browser.</span>"
   ],
   [
-   "document.getElementById(\"go2\").textContent = n === 1 ? \"Continuer\" : \"Commencer\";",
-   "document.getElementById(\"go2\").textContent = n === 1 ? \"Continue\" : \"Start\";"
+   "document.getElementById(\"go2\").textContent = n < 3 ? \"Continuer\" : \"Commencer\";",
+   "document.getElementById(\"go2\").textContent = n < 3 ? \"Continue\" : \"Start\";"
   ],
   [
-   "document.getElementById(\"dem-n\").textContent = n + \" sur 2\";",
-   "document.getElementById(\"dem-n\").textContent = n + \" of 2\";"
+   "document.getElementById(\"dem-n\").textContent = n + \" sur 3\";",
+   "document.getElementById(\"dem-n\").textContent = n + \" of 3\";"
   ],
   [
    "m.setAttribute(\"aria-label\", \"Affichage des tâches\");",

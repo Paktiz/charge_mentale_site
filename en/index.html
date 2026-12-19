@@ -490,6 +490,7 @@ try { if (location.hash.length < 2 && (/[?&]app=1/.test(location.search) || matc
   .comparer .genres-cmp select { font: inherit; font-size: .95rem; padding: .35rem .5rem; width: auto; }
   /* travail rémunéré (13/10/2026) : facultatif, affiché à côté du compte sans le changer */
   .pro-saisie { margin-top: 2rem; padding: 1rem 1.2rem; background: var(--bg-2); border-radius: 12px; }
+  #dem3 .pro-saisie { margin-top: .8rem; padding: 0; background: none; }   /* étape à part (19/12/2026) : plus d'encadré dans la carte */
   .pro-saisie h3, .pro h3 { font-family: var(--serif); font-size: 1.3rem; margin: 0 0 .3rem; }
   .pro { margin-top: 2.4rem; padding: 1.1rem 1.2rem 1.2rem; background: var(--paper); border: 1.5px solid var(--line); border-radius: var(--r); }   /* même cadre que les questions de l'étude (10/11/2026) */
   .pro-champs { display: flex; flex-wrap: wrap; gap: .6rem 1.4rem; margin-top: .7rem; align-items: end; }
@@ -1075,7 +1076,7 @@ try { if (location.hash.length < 2 && (/[?&]app=1/.test(location.search) || matc
     .m-defil .m-rev.m-vu { opacity: 1; transform: none; }
 
     /* 3. Changement d'étape : l'écran arrive en montant, la pastille de l'étape bat une fois, les barres du bas se lèvent */
-    .m-ecran .ecran.m-entre, .m-ecran #dem2, .m-ecran #dem1.m-entre { animation: m-monte var(--t2) var(--e); }
+    .m-ecran .ecran.m-entre, .m-ecran #dem2, .m-ecran #dem3, .m-ecran #dem1.m-entre { animation: m-monte var(--t2) var(--e); }
     .m-ecran .fil span::before { transition: background-color var(--t2), color var(--t2), border-color var(--t2); }
     .m-ecran .fil span.on::before { animation: m-bat var(--t2) var(--e) .1s; }
     .m-ecran .suivi.on, .m-ecran .barre-partage.on { animation: m-leve var(--t2) var(--e); }
@@ -1233,7 +1234,7 @@ try { if (location.hash.length < 2 && (/[?&]app=1/.test(location.search) || matc
     </header>
 
     <div class="demarrer">
-      <h2>Let's start <span class="dem-n" id="dem-n">1 of 2</span></h2>
+      <h2>Let's start <span class="dem-n" id="dem-n">1 of 3</span></h2>
       <div class="dem" id="dem1">
       <div class="prenoms">
         <div class="a"><label for="nomA">Name 1</label><input id="nomA" placeholder="First name">
@@ -1294,6 +1295,9 @@ try { if (location.hash.length < 2 && (/[?&]app=1/.test(location.search) || matc
       <label class="suivi-med" id="suiviMedBox" hidden><input type="checkbox" id="suiviMed">
         <span>A child needs medical follow-up or particular support (disability, chronic illness)
         <small>The time set aside for their health care goes up to 6h a week, which you can adjust afterwards. This box stays in your browser: it is not sent to the study.</small></span></label>
+      </div>
+      <!-- Travail rémunéré : étape à part depuis le 19/12/2026 (l’étape du foyer était trop longue) -->
+      <div class="dem" id="dem3" hidden>
       <div class="pro-saisie" id="pro-saisie">
         <h3>And paid work?</h3>
         <p class="small muted">Paid working hours for each of you per week, commuting included (0 if not in work). They are used for the study and shown next to your result, without changing it.</p>
@@ -3012,18 +3016,23 @@ try { if (location.hash.length < 2 && (/[?&]app=1/.test(location.search) || matc
     if (!saisie) { remplit.classList.add("manque"); return bloque("saisie", "And who is filling in: one of you, the other, or both together."); }
     hint.textContent = hint.dataset.defaut;
     // Étape 1 en deux temps (retour du 11/11/2026) : vous deux, puis le foyer.
-    if (document.getElementById("dem2").hidden) { demPartie(2); renderPro(null); document.getElementById("enfants").focus(); return; }
+    if (demN === 1) { demPartie(2); document.getElementById("enfants").focus(); return; }
+    if (demN === 2) { demPartie(3); renderPro(null); document.getElementById("pro-a").focus(); return; }
     if (S.proA === null && S.proB === null && !S.proNR) {
       const ps = document.getElementById("pro-saisie"); ps.classList.add("manque"); ps.scrollIntoView({ block: "center", behavior: "smooth" });
       return bloque("travail", "Your paid working hours, or tick “We’d rather not say”.");
     }
     show(2);
   });
+  // Étape 1 en trois temps (19/12/2026) : vous deux, le foyer, le travail rémunéré.
+  let demN = 1;
   function demPartie(n) {
-    document.getElementById("dem1").hidden = n === 2; document.getElementById("dem2").hidden = n === 1;
+    demN = n;
+    [1, 2, 3].forEach(i => { document.getElementById("dem" + i).hidden = i !== n; });
     document.getElementById("dem-retour").hidden = n === 1;
-    document.getElementById("go2").textContent = n === 1 ? "Continue" : "Start";
-    document.getElementById("dem-n").textContent = n + " of 2";
+    document.getElementById("go2").textContent = n < 3 ? "Continue" : "Start";
+    document.getElementById("dem-n").textContent = n + " of 3";
+    if (window.__ga && n > 1) gtag("event", "etape_depart", { partie: n });   // décrochage entre les trois temps (19/12/2026)
   }
   // Navigation de section du résultat (revue du 13/11/2026) : des boutons, pas des ancres, car l'adresse porte les réponses.
   (function () {
@@ -3064,7 +3073,7 @@ try { if (location.hash.length < 2 && (/[?&]app=1/.test(location.search) || matc
     document.getElementById("nomA").focus({ preventScroll: true });
     if (window.__ga) gtag("event", "accroche_clic");
   });
-  document.getElementById("dem-retour").addEventListener("click", () => { demPartie(1); document.getElementById("nomA").focus(); });
+  document.getElementById("dem-retour").addEventListener("click", () => { const n = demN - 1; demPartie(n); document.getElementById(n === 1 ? "nomA" : "enfants").focus(); });
   document.getElementById("back1").addEventListener("click", () => show(1));
   document.getElementById("fil-vous").addEventListener("click", e => {
     e.preventDefault();

@@ -166,6 +166,7 @@ try { if (location.hash.length < 2 && (/[?&]app=1/.test(location.search) || matc
   /* fil d'étapes */
   .fil { display: flex; gap: 1.2rem; padding: 18px 0; font-size: .85rem; color: var(--muted); border-bottom: 1px solid var(--line); }
   .fil span { display: flex; align-items: center; gap: .4rem; }
+  .fil span[hidden], .fil.pf span[data-n="1"], .fil.pf span[data-n="2"] { display: none; }
   .fil span::before { content: attr(data-n); display: inline-grid; place-items: center; width: 22px; height: 22px; border-radius: 50%; border: 1.5px solid var(--line); font-size: .75rem; }
   .fil span.on { color: var(--ink); font-weight: 600; }
   /* « Vous » mène au formulaire, comme « Faire le point » (demande du 12/12/2026). */
@@ -1037,46 +1038,97 @@ try { if (location.hash.length < 2 && (/[?&]app=1/.test(location.search) || matc
   .reeq-effet .v s { color: var(--muted); margin-right: .3rem; }
   .reeq small.note { display: block; margin-top: 1rem; color: var(--muted); font-size: .85rem; }
   /* « Qui préfère quoi ? » (proposition du 20/12/2026, docs/propositions/qui-prefere-quoi.md du dépôt privé) */
-  .prefs { margin: 28px 0; padding: 24px 28px; background: var(--bg-2); border-radius: var(--r); }
-  .prefs h3 { margin: 0 0 .3rem; font-family: var(--serif); font-weight: 500; font-size: 1.35rem; }
-  .prefs > p, .prefs .pf-intro { margin: 0 0 1rem; color: var(--muted); }
+  /* Parcours « répartir autrement » : un écran à lui, une famille de tâches à la fois */
+  #e4 > section { max-width: 44rem; margin: 0 auto; }
+  .prefs { margin: 0 0 28px; }
+  .prefs h2 { margin: 0 0 .4rem; font-family: var(--serif); font-weight: 500; font-size: 1.6rem; line-height: 1.2; }
+  .prefs h3 { margin: 0 0 .1rem; font-size: 1rem; font-family: var(--sans); font-weight: 600; }
+  .prefs .pf-intro { margin: 0 0 1rem; color: var(--muted); }
   .prefs .pf-actions { display: flex; flex-wrap: wrap; gap: .6rem; margin-top: 1rem; }
   .prefs .pf-qui { font-weight: 600; }
   .prefs .pf-qui.pa { color: var(--a); } .prefs .pf-qui.pb { color: var(--b); }
-  .pf-fam { margin: 1.1rem 0 0; background: var(--paper); border-radius: var(--r); padding: .4rem 1rem .6rem; }
-  .pf-fam-t { display: flex; flex-wrap: wrap; gap: .4rem .8rem; align-items: center; justify-content: space-between; padding: .5rem 0; border-bottom: 1px solid var(--line); }
-  .pf-fam-t h4 { margin: 0; font-size: 1rem; }
-  .pf-fam-t .pf-tout { font-size: .82rem; color: var(--muted); display: flex; gap: .3rem; align-items: center; flex-wrap: wrap; }
-  .pf-ligne { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: .4rem 1rem; align-items: center; padding: .45rem 0; border-bottom: 1px solid var(--line); }
+  .pf-tete { display: flex; justify-content: space-between; align-items: center; margin: 0 0 .6rem; }
+  .pf-retour, .pf-lien { font: inherit; color: var(--muted); background: none; border: 0; padding: .3rem 0; cursor: pointer; text-decoration: underline; text-underline-offset: 3px; }
+  .pf-retour::before { content: "‹ "; }
+  .pf-prog { height: 4px; background: var(--line); border-radius: 999px; overflow: hidden; margin: 0 0 1.6rem; }
+  .pf-prog i { display: block; height: 100%; background: var(--ink); border-radius: 999px; transition: width .25s; }
+  .pf-plan { margin: 1rem 0 1.6rem; padding: 0; list-style: none; counter-reset: pf; display: grid; gap: .9rem; }
+  .pf-plan li { counter-increment: pf; position: relative; padding-left: 2.4rem; color: var(--muted); }
+  .pf-plan li strong { display: block; color: var(--ink); }
+  .pf-plan li::before { content: counter(pf); position: absolute; left: 0; top: .1rem; width: 1.6rem; height: 1.6rem; border-radius: 50%; border: 1px solid var(--ink); display: grid; place-items: center; font-size: .85rem; font-weight: 600; color: var(--ink); }
+  .pf-q { font-family: var(--serif); font-size: 1.25rem; margin: 0; }
+  .pf-tour { display: flex; justify-content: space-between; align-items: baseline; margin: 0 0 .2rem; font-size: .95rem; }
+  .pf-pas { color: var(--muted); font-size: .85rem; font-variant-numeric: tabular-nums; }
+  .pf-fam { background: var(--paper); border-radius: var(--r); padding: .3rem 1rem; }
+  .pf-ligne { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: .4rem 1rem; align-items: center; padding: .7rem 0; border-bottom: 1px solid var(--line); }
   .pf-ligne:last-child { border-bottom: 0; }
+  .pf-ligne.pf-tout { color: var(--muted); font-size: .88rem; }
   .pf-choix { display: inline-flex; gap: .3rem; }
-  .pf-choix button { font: 500 .84rem var(--sans); color: var(--ink); background: var(--paper); border: 1px solid var(--line); border-radius: 999px; padding: .4rem .7rem; min-height: 36px; cursor: pointer; white-space: nowrap; }
+  .pf-choix button { font: 500 .84rem var(--sans); color: var(--ink); background: var(--paper); border: 1px solid var(--line); border-radius: 999px; padding: .4rem .7rem; min-height: 40px; cursor: pointer; white-space: nowrap; }
   .pf-choix button[aria-pressed="true"][data-v="0"] { background: #DCEBDD; border-color: #5E8F63; }
   .pf-choix button[aria-pressed="true"][data-v="1"] { background: #F3E4C4; border-color: #A9844A; }
   .pf-choix button[aria-pressed="true"][data-v="3"] { background: #F2D5D0; border-color: #A85B4F; }
   .pf-choix button:focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; }
-  .pf-tout .pf-choix button { padding: .25rem .55rem; min-height: 30px; font-size: .78rem; }
-  .pf-suivi { position: sticky; bottom: 0; margin: 1rem -28px -24px; padding: .8rem 28px; background: var(--bg-2); border-top: 1px solid var(--line); display: flex; flex-wrap: wrap; gap: .6rem 1rem; align-items: center; justify-content: space-between; border-radius: 0 0 var(--r) var(--r); }
-  .pf-suivi .small { color: var(--muted); }
-  .pf-passe { text-align: center; padding: 2rem 1rem; background: var(--paper); border-radius: var(--r); }
-  .pf-passe .pf-gros { font-family: var(--serif); font-size: 1.6rem; margin: 0 0 .5rem; }
-  .pf-cols { display: grid; grid-template-columns: repeat(auto-fit, minmax(15rem, 1fr)); gap: .8rem; margin: 1rem 0; align-items: start; }
+  .pf-tout .pf-choix button { min-height: 32px; padding: .25rem .6rem; font-size: .78rem; }
+  .pf-suivi { position: sticky; bottom: 0; z-index: 4; margin: 1rem -16px 0; padding: .7rem 16px calc(.7rem + env(safe-area-inset-bottom)); background: var(--bg); border-top: 1px solid var(--line); display: flex; gap: .6rem; align-items: center; justify-content: space-between; }
+  .pf-bof { margin: .6rem 0 0; }
+  .pf-passe { text-align: center; padding: 3rem 1rem; background: var(--bg-2); border-radius: var(--r); }
+  .pf-passe .pf-gros { font-family: var(--serif); font-size: 1.7rem; margin: 0 0 .5rem; }
+  .pf-aide { margin: 1.4rem 0 0; }
+  .pf-cols { display: grid; grid-template-columns: repeat(auto-fit, minmax(15rem, 1fr)); gap: .8rem; margin: .5rem 0 1rem; align-items: start; }
   .pf-col { background: var(--paper); border-radius: var(--r); padding: .8rem .9rem; border-top: 5px solid var(--line); }
   .pf-col.ca { border-top-color: var(--a); } .pf-col.cb { border-top-color: var(--b); } .pf-col.ct { border-top-color: var(--both, #9A8F80); }
-  .pf-col h4 { margin: 0 0 .1rem; font-size: 1rem; }
   .pf-col .pf-tot { margin: 0 0 .5rem; color: var(--muted); font-size: .85rem; }
   .pf-col ul { list-style: none; margin: 0; padding: 0; }
-  .pf-col li button { width: 100%; display: flex; gap: .5rem; justify-content: space-between; align-items: baseline; text-align: left; font: .9rem var(--sans); color: var(--ink); background: none; border: 0; border-bottom: 1px solid var(--line); padding: .45rem .1rem; cursor: pointer; }
+  .pf-col li button { width: 100%; display: flex; gap: .5rem; justify-content: space-between; align-items: baseline; text-align: left; font: .9rem var(--sans); color: var(--ink); background: none; border: 0; border-bottom: 1px solid var(--line); padding: .55rem .1rem; cursor: pointer; }
   .pf-col li button:hover { background: var(--bg-2); }
   .pf-col li .h { color: var(--muted); font-size: .8rem; white-space: nowrap; font-variant-numeric: tabular-nums; }
   .pf-col li .nv { font-size: .7rem; font-weight: 600; color: var(--ink); background: #F3E4C4; border-radius: 999px; padding: .05rem .4rem; margin-left: .3rem; }
+  .pf-col .pf-sous { margin: .4rem 0 0; font-size: .75rem; font-weight: 600; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); }
+  .pf-col details { margin-top: .5rem; } .pf-col summary { cursor: pointer; padding: .5rem 0; font-size: .9rem; color: var(--muted); }
   .pf-col .vide { color: var(--muted); font-size: .88rem; }
-  .pf-confier { margin: 1rem 0 0; padding: 1rem 1.1rem; background: var(--paper); border-radius: var(--r); border-left: 5px solid var(--both, #9A8F80); }
-  .pf-confier h4 { margin: 0 0 .3rem; font-size: 1rem; }
+  .pf-confier { margin: 1rem 0 0; padding: 1rem 1.1rem; background: var(--bg-2); border-radius: var(--r); border-left: 5px solid var(--both, #9A8F80); }
   .pf-confier p { margin: .3rem 0; }
   .pf-partenaire { margin-top: .8rem; padding: .8rem; border: 2px dashed var(--line); border-radius: var(--r); color: var(--muted); font-size: .88rem; }
-  .prefs .reeq-effet { margin-top: 1rem; }
-  @media (max-width: 640px) { .prefs { padding: 20px 16px; } .pf-suivi { margin: 1rem -16px -20px; padding: .8rem 16px; } .pf-ligne { grid-template-columns: minmax(0, 1fr); } }
+  .pf-liens { margin: 1rem 0; color: var(--muted); }
+  .pf-liens .pf-lien { padding: 0; }
+  .prefs .reeq-effet { margin: 1rem 0 0; }
+  .prefs > .note { display: block; margin-top: 1.4rem; color: var(--muted); }
+  @media (max-width: 640px) { .pf-ligne { grid-template-columns: minmax(0, 1fr); } .pf-suivi .btn { flex: 1; } }
+  /* « Et maintenant ? » : la suite en trois temps, un seul bouton à la fois */
+  .suite { margin: 32px 0; }
+  .suite .st { list-style: none; margin: 1rem 0 0; padding: 0; }
+  .suite .st > li { display: grid; grid-template-columns: 2rem minmax(0, 1fr); gap: .8rem; padding: .9rem 0; border-top: 1px solid var(--line); }
+  .suite .st > li:last-child { border-bottom: 1px solid var(--line); }
+  .suite .st-n { width: 1.8rem; height: 1.8rem; border-radius: 50%; border: 1px solid var(--line); display: grid; place-items: center; font-size: .85rem; font-weight: 600; color: var(--muted); }
+  .suite .st p { margin: .2rem 0 0; color: var(--muted); font-size: .92rem; }
+  .suite .st .fait strong, .suite .st .avenir strong { font-weight: 500; }
+  .suite .st .fait { color: var(--muted); } .suite .st .fait .st-n { background: var(--bg-2); border-color: var(--bg-2); color: var(--ink); }
+  .suite .st .courant { margin: 0 -16px; padding: 1.2rem 16px; background: var(--bg-2); border-radius: var(--r); border-top-color: transparent; }
+  .suite .st .courant + li { border-top-color: transparent; }
+  .suite .st .courant .st-n { background: var(--ink); border-color: var(--ink); color: var(--bg); }
+  .suite .st .courant strong { font-family: var(--serif); font-weight: 500; font-size: 1.3rem; line-height: 1.25; }
+  .suite .st .courant p { font-size: 1rem; }
+  .suite .st .courant .btn { margin-top: .9rem; }
+  .suite .st .ok { color: var(--ink); font-size: .88rem; }
+  .suite .st-alt { font-size: .88rem !important; margin-top: .8rem !important; }
+  .suite .st-alt button { font: inherit; color: var(--ink); background: none; border: 0; padding: 0; cursor: pointer; text-decoration: underline; text-underline-offset: 3px; }
+  #suite ~ #sec-parler, #suite ~ .cmp-invite { display: none; }
+  .creuser { margin: 32px 0; }
+  .creuser .cr { border-top: 1px solid var(--line); }
+  .creuser .cr:last-child { border-bottom: 1px solid var(--line); }
+  .creuser .cr:not(:has(.cr-corps > :not([hidden]))) { display: none; }   /* volet dont le contenu est masqué */
+  .creuser summary { list-style: none; cursor: pointer; padding: .9rem 0; display: flex; justify-content: space-between; align-items: center; gap: 1rem; }
+  .creuser summary::-webkit-details-marker { display: none; }
+  .creuser summary::after { content: ""; flex: none; width: .55rem; height: .55rem; border-right: 2px solid var(--muted); border-bottom: 2px solid var(--muted); transform: rotate(45deg); margin-right: .3rem; transition: transform .2s; }
+  .creuser .cr[open] > summary::after { transform: rotate(-135deg); }
+  .creuser summary strong { display: block; font-weight: 600; }
+  .creuser summary small { display: block; color: var(--muted); font-size: .85rem; }
+  .creuser summary:focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; }
+  .creuser .cr-corps { padding: 0 0 1.2rem; }
+  .creuser .cr-corps > * { margin-top: 0; }
+  .creuser .cr-corps > div > h2:first-child, .creuser .cr-corps > div > h3:first-child { display: none; }
+  @media print { .creuser .cr > .cr-corps { display: block; } }
   @media (max-width: 640px) { .reeq { padding: 20px 18px; } .reeq-effet .ligne { grid-template-columns: 1fr auto; } .reeq-effet .bar { grid-column: 1 / -1; grid-row: 2; } }
   /* ===== Mouvement (25/11/2026) =====
      Sept lots, chacun sous une classe posée sur <html> par le script d'en-tête : m-hero, m-defil, m-ecran, m-quest, m-res,
@@ -1201,7 +1253,7 @@ try { if (location.hash.length < 2 && (/[?&]app=1/.test(location.search) || matc
     <button type="button" class="burger" aria-expanded="false" aria-controls="menu"><span class="sr">Menu</span><i aria-hidden="true"></i></button>
     <nav class="menu" id="menu" aria-label="Site"><div class="menu-appel"><a class="btn" href="#nomA" data-go>Faire le point</a><span>Gratuit et sans inscription</span></div><div class="menu-g menu-foyer"><p class="menu-titre">Pour votre foyer</p><div class="sous"><button type="button" class="sous-btn" aria-expanded="false" aria-controls="menu-guides">Guides</button><div class="sous-liste" id="menu-guides"><a href="guides/#garde">Faire garder les enfants</a><a href="guides/#maison">Se faire aider à la maison</a><a href="guides/#proches">Aider un proche</a><a href="guides/#sante">Santé du foyer</a><a href="guides/#papiers">Papiers et budget</a><a href="guides/#quotidien">Organiser le quotidien</a><a class="tous" href="guides/" data-lien="guides-menu"><span class="l-b">Tous les guides</span><span class="l-m">Guides pratiques</span></a></div></div><a href="blog/">Articles</a><a href="chiffres/">Chiffres</a></div><div class="menu-g menu-pros"><p class="menu-titre">Pour les pros</p><div class="sous"><button type="button" class="sous-btn" aria-expanded="false" aria-controls="menu-pros">Pour les pros</button><div class="sous-liste large" id="menu-pros"><a href="professionnels/" data-lien="pro-menu">Professionnels<small>Du couple et de la famille&nbsp;: affiche et cartes à remettre</small></a><a href="entreprises/">Entreprises<small>Parler de la charge mentale au travail</small></a><a href="partenaires/">Partenaires<small>Soutenir le baromètre 2027</small></a><a href="presse/">Presse<small>Dossier et chiffres</small></a></div></div></div><div class="menu-g menu-projet"><p class="menu-titre">Le projet</p><div class="sous"><button type="button" class="sous-btn" aria-expanded="false" aria-controls="menu-projet">À propos</button><div class="sous-liste" id="menu-projet"><a href="methode/">Méthode</a><a href="charte/">Charte</a><a href="soutenir/" data-lien="soutenir-menu" data-soutenir="menu">Soutenir</a><a href="mailto:contact@quiypense.org">Contact</a></div></div></div><a class="btn petit menu-go" href="#nomA" id="menu-go" data-go>Faire le point</a><div class="menu-bas"><span class="menu-reseaux"><a href="https://www.instagram.com/quiypense/" aria-label="Instagram" target="_blank" rel="noopener me"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill-rule="evenodd" d="M7 2h10a5 5 0 0 1 5 5v10a5 5 0 0 1-5 5H7a5 5 0 0 1-5-5V7a5 5 0 0 1 5-5zm0 2a3 3 0 0 0-3 3v10a3 3 0 0 0 3 3h10a3 3 0 0 0 3-3V7a3 3 0 0 0-3-3H7zm5 3.5a4.5 4.5 0 1 1 0 9 4.5 4.5 0 0 1 0-9zm0 2a2.5 2.5 0 1 0 0 5 2.5 2.5 0 0 0 0-5zM17.5 5.3a1.2 1.2 0 1 1 0 2.4 1.2 1.2 0 0 1 0-2.4z"/></svg></a><a href="https://www.facebook.com/profile.php?id=61596506253068" aria-label="Facebook" target="_blank" rel="noopener me"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/></svg></a></span><a class="langue" href="en/" hreflang="en" lang="en">English</a></div></nav>
   </header>
-  <nav class="fil" id="fil" aria-label="Étapes"><span data-n="1"><a href="#nomA" id="fil-vous">Vous</a></span><span data-n="2">Qui y pense</span><span data-n="3">Le résultat</span></nav>
+  <nav class="fil" id="fil" aria-label="Étapes"><span data-n="1"><a href="#nomA" id="fil-vous">Vous</a></span><span data-n="2">Qui y pense</span><span data-n="3">Le résultat</span><!-- en:retirer --><span data-n="4" hidden>Répartir</span><!-- /en:retirer --></nav>
 
   <!-- ÉCRAN 1 : accueil -->
   <div class="ecran" id="e1">
@@ -1427,7 +1479,7 @@ try { if (location.hash.length < 2 && (/[?&]app=1/.test(location.search) || matc
   <!-- ÉCRAN 3 : le compte -->
   <div class="ecran" id="e3">
     <section>
-      <nav class="sec-nav" id="sec-nav" aria-label="Sections du résultat"><button type="button" data-vers="sec-resultat" aria-current="true">Résultat</button><button type="button" data-vers="parcat">Détail</button><!-- en:retirer --><button type="button" data-vers="prefs">Répartir</button><!-- /en:retirer --><button type="button" data-vers="sec-parler">En parler</button><button type="button" data-vers="comparer">Comparer</button><button type="button" data-vers="affiner">Affiner</button></nav>
+      <nav class="sec-nav" id="sec-nav" aria-label="Sections du résultat"><button type="button" data-vers="sec-resultat" aria-current="true">Résultat</button><button type="button" data-vers="parcat">Détail</button><!-- en:retirer --><button type="button" data-vers="suite">La suite</button><button type="button" data-vers="creuser">Pour creuser</button><!-- /en:retirer --><button type="button" data-vers="sec-parler">En parler</button><button type="button" data-vers="comparer">Comparer</button><button type="button" data-vers="affiner">Affiner</button></nav>
       <div class="res-tete">
       <h2 id="sec-resultat">Votre répartition</h2>
       <div class="vue-recompo" id="vueRecompo" hidden></div>
@@ -1448,7 +1500,8 @@ try { if (location.hash.length < 2 && (/[?&]app=1/.test(location.search) || matc
         <div class="pro-txt" id="pro-txt"></div>
       </div>
       <div class="reeq" id="reeq" hidden></div>
-<!-- en:retirer -->      <div class="prefs" id="prefs" aria-labelledby="prefs-titre" hidden></div><!-- /en:retirer -->
+<!-- en:retirer -->      <div class="suite" id="suite" aria-labelledby="suite-titre" hidden></div>
+      <div class="creuser" id="creuser"></div><!-- /en:retirer -->
       <h2 class="sec-titre" id="sec-parler">En parler à deux</h2>
       <div class="cmp-invite" id="cmp-invite" hidden></div>
       <div class="envoi" id="envoi-bloc">
@@ -1520,6 +1573,12 @@ try { if (location.hash.length < 2 && (/[?&]app=1/.test(location.search) || matc
       </div>
     </section>
   </div>
+<!-- en:retirer -->
+  <!-- ÉCRAN 4 : répartir autrement, un parcours à part (20/12/2026) -->
+  <div class="ecran" id="e4">
+    <section><div class="prefs" id="prefs" aria-labelledby="prefs-titre"></div></section>
+  </div>
+<!-- /en:retirer -->
 
   <footer>
     <div class="pied-cols c4"><div class="pied-marque"><a class="marque" href="./">Qui y pense&nbsp;?</a><p>Né d'un tableur tenu à deux, à la maison. Un projet indépendant, gratuit et sans inscription.</p><p class="pied-reseaux"><a href="https://www.instagram.com/quiypense/" target="_blank" rel="noopener me"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill-rule="evenodd" d="M7 2h10a5 5 0 0 1 5 5v10a5 5 0 0 1-5 5H7a5 5 0 0 1-5-5V7a5 5 0 0 1 5-5zm0 2a3 3 0 0 0-3 3v10a3 3 0 0 0 3 3h10a3 3 0 0 0 3-3V7a3 3 0 0 0-3-3H7zm5 3.5a4.5 4.5 0 1 1 0 9 4.5 4.5 0 0 1 0-9zm0 2a2.5 2.5 0 1 0 0 5 2.5 2.5 0 0 0 0-5zM17.5 5.3a1.2 1.2 0 1 1 0 2.4 1.2 1.2 0 0 1 0-2.4z"/></svg>Instagram</a><a href="https://www.facebook.com/profile.php?id=61596506253068" target="_blank" rel="noopener me"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/></svg>Facebook</a></p></div><div><p class="pied-titre">Pour votre foyer</p><a href="guides/" data-lien="guides-pied">Guides pratiques</a><a href="blog/">Articles</a><a href="chiffres/">Chiffres</a><a href="methode/">Méthode</a></div><div><p class="pied-titre">Pour les pros</p><a href="professionnels/" data-lien="pro-pied">Professionnels</a><a href="entreprises/">Entreprises</a><a href="partenaires/">Partenaires</a><a href="presse/">Presse</a></div><div><p class="pied-titre">Le projet</p><a href="charte/">Charte</a><a href="soutenir/" data-lien="soutenir-pied" data-soutenir="pied">Soutenir</a><a href="mailto:contact@quiypense.org">Contact</a><button type="button" id="pied-partager" aria-expanded="false" aria-controls="pied-partage"><svg aria-hidden="true"><use href="#i-partager"/></svg>Partager le site</button></div></div>
@@ -2396,7 +2455,7 @@ try { if (location.hash.length < 2 && (/[?&]app=1/.test(location.search) || matc
   // indiqué) et de la charge mentale. Une tâche se donne entière, la faire et y penser. Ce que les deux n'aiment pas se
   // fait chacun son tour. Les notes restent dans cette page : ni dans le lien, ni dans la copie de l'étude (maquette V1).
   // Détail : docs/propositions/qui-prefere-quoi.md du dépôt privé.
-  const PF = { etape: "intro", qui: "a", premier: "a", notes: { a: {}, b: {} }, place: null, auto: null };
+  const PF = { etape: "intro", qui: "a", premier: "a", fam: 0, ensemble: false, ouv: {}, notes: { a: {}, b: {} }, place: null, auto: null };
   const PF_VAL = [[0, "Ça me va"], [1, "Bof"], [3, "Je n'aime pas"]];
   const PF_DOMICILE = new Set(["menage", "linge", "maison", "enfants-quotidien"]);   // ce qu'un service à la personne reprend
   function pfNom(k) { return k === "a" ? nomA() : nomB(); }
@@ -2452,27 +2511,47 @@ try { if (location.hash.length < 2 && (/[?&]app=1/.test(location.search) || matc
     }
     return place;
   }
+  function pfCats(ts) { const cats = []; for (const x of ts) { let c = cats.find(c => c.id === x.t.cat); if (!c) cats.push(c = { id: x.t.cat, nom: x.t.catNom, ts: [] }); c.ts.push(x); } return cats; }
+  // Le parcours a son écran à lui (retour de Charles du 20/12/2026 : la page de résultats ne peut pas tout porter). Une
+  // famille de tâches par écran, comme le questionnaire. L'adresse ne change pas : fermer ramène au résultat.
+  function pfOuvert() { const e = document.getElementById("e4"); return !!e && e.classList.contains("actif"); }
+  function pfEcran(ouvert) {
+    const e3 = document.getElementById("e3"), e4 = document.getElementById("e4"); if (!e4) return;
+    e3.classList.toggle("actif", !ouvert); e4.classList.toggle("actif", ouvert);
+    document.getElementById("barre-partage").classList.toggle("on", !ouvert);
+    const f4 = document.querySelector('#fil span[data-n="4"]'), f3 = document.querySelector('#fil span[data-n="3"]');
+    if (f4) { document.getElementById("fil").classList.toggle("pf", ouvert); f4.hidden = !ouvert; f4.classList.toggle("on", ouvert); f3.classList.toggle("on", !ouvert); f3.classList.toggle("fait", ouvert); }
+    if (ouvert) { renderPrefs(); scrollTo(0, 0); } else { renderSuite(); const s = document.getElementById("suite"); if (s) s.scrollIntoView({ block: "start" }); }
+  }
+  function pfOuvrir() { if (pfOuvert()) return; try { history.pushState({ pf: 1 }, "", location.href); } catch (e) {} pfEcran(true); }
+  function pfFermer() { if (!pfOuvert()) return; if (history.state && history.state.pf) history.back(); else pfEcran(false); }
+  addEventListener("popstate", () => { if (pfOuvert()) pfEcran(false); });
   function renderPrefs() {
+    renderSuite();
     const r = compute({ tous: true });
-    const box = document.getElementById("prefs"); if (!box) return;
-    const ts = pfTaches();
-    if (ts.length < 4 || !(r.a.h + r.b.h)) { box.hidden = true; return; }
-    box.hidden = false;
+    const box = document.getElementById("prefs"); if (!box || !pfOuvert()) return;
+    const ts = pfTaches(), cats = pfCats(ts), n = cats.length;
     const A = `<span class="pf-qui pa">${nomA()}</span>`, B = `<span class="pf-qui pb">${nomB()}</span>`, Q = k => k === "a" ? A : B;
-    let html = `<h3 id="prefs-titre">Et si vous répartissiez autrement&nbsp;?</h3>`;
+    const second = PF.qui !== PF.premier;
+    const pos = PF.etape === "intro" ? 0 : PF.etape === "note" ? 1 + (second ? n : 0) + PF.fam : PF.etape === "passe" ? 1 + n : 2 * n + 1;
+    let html = `<div class="pf-tete"><button class="pf-retour" type="button" data-pf="fermer">Retour au résultat</button></div><div class="pf-prog" role="progressbar" aria-label="Avancement" aria-valuemin="0" aria-valuemax="100" aria-valuenow="${Math.round(100 * pos / (2 * n + 1))}"><i style="width:${100 * pos / (2 * n + 1)}%"></i></div>`;
     if (PF.etape === "intro") {
-      html += `<p>Chacun dit ce qui lui pèse, sans que l'autre le voie. Le site propose ensuite une répartition où personne ne récupère ce qu'il n'aime pas, en gardant l'équilibre du temps${proRetenu() ? ", travail payé compris," : ""} et de la charge mentale. Deux minutes chacun, sur ce téléphone.</p>
-        <div class="pf-actions"><button class="btn" type="button" data-pf="debut" data-k="a">${nomA()} commence</button><button class="btn secondary" type="button" data-pf="debut" data-k="b">${nomB()} commence</button></div>`;
+      html += `<h2 id="prefs-titre">Et si vous répartissiez autrement&nbsp;?</h2>
+        <ol class="pf-plan"><li><strong>Chacun dit ce qui lui pèse.</strong> Tâche par tâche, sans que l'autre le voie. Deux minutes chacun, sur ce téléphone.</li>
+        <li><strong>Le site propose un partage.</strong> Personne ne récupère ce qu'il n'aime pas, et le temps${proRetenu() ? ", travail payé compris," : ""} comme la charge mentale restent équilibrés.</li>
+        <li><strong>Vous ajustez à deux.</strong> Une piste à discuter, rien d'obligatoire.</li></ol>
+        <p class="pf-q">Qui commence&nbsp;?</p>
+        <div class="pf-actions"><button class="btn" type="button" data-pf="debut" data-k="a">${nomA()}</button><button class="btn" type="button" data-pf="debut" data-k="b">${nomB()}</button></div>`;
     } else if (PF.etape === "note") {
-      const k = PF.qui, cats = [];
-      for (const x of ts) { let c = cats.find(c => c.id === x.t.cat); if (!c) cats.push(c = { id: x.t.cat, nom: x.t.catNom, ts: [] }); c.ts.push(x); }
-      const faits = ts.filter(x => PF.notes[k][x.t.id] !== undefined).length;
+      const k = PF.qui, c = cats[Math.min(PF.fam, n - 1)], dern = PF.fam >= n - 1;
       const btns = (sel, attrs) => `<span class="pf-choix" role="group">${PF_VAL.map(([v, l]) => `<button type="button" ${attrs} data-v="${v}" aria-pressed="${sel === v}">${l}</button>`).join("")}</span>`;
-      html += `<p class="pf-intro">C'est au tour de ${Q(k)}. Pour chaque tâche, ce qu'elle vous coûte, que vous la fassiez aujourd'hui ou non. ${pfNom(pfAutre(k))} ne verra jamais vos réponses, seulement la répartition proposée.</p>`
-        + cats.map(c => { const vs = c.ts.map(x => PF.notes[k][x.t.id]), commun = vs.every(v => v !== undefined && v === vs[0]) ? vs[0] : null;
-          return `<div class="pf-fam"><div class="pf-fam-t"><h4>${c.nom}</h4>${c.ts.length > 1 ? `<span class="pf-tout">Toute la famille&nbsp;: ${btns(commun, `data-pf="fam" data-cat="${c.id}"`)}</span>` : ""}</div>`
-            + c.ts.map(x => `<div class="pf-ligne"><span>${x.t.nom}</span>${btns(PF.notes[k][x.t.id], `data-pf="note" data-id="${x.t.id}"`)}</div>`).join("") + `</div>`; }).join("")
-        + `<div class="pf-suivi"><span class="small">${faits} sur ${ts.length}${faits < ts.length ? " (sans réponse, on compte « Bof »)" : ""}</span><button class="btn" type="button" data-pf="fini">${k === PF.premier ? `J'ai fini, au tour de ${pfNom(pfAutre(k))}` : "Voir la répartition proposée"}</button></div>`;
+      const vs = c.ts.map(x => PF.notes[k][x.t.id]), commun = vs.every(v => v !== undefined && v === vs[0]) ? vs[0] : null;
+      html += `<p class="pf-tour"><span>Au tour de ${Q(k)}</span><span class="pf-pas">${PF.fam + 1} sur ${n}</span></p><h2 id="prefs-titre">${c.nom}</h2>
+        <p class="pf-intro">${PF.fam === 0 ? `Ce que chaque tâche vous coûte, que vous la fassiez aujourd'hui ou non. ${pfNom(pfAutre(k))} ne verra jamais vos réponses, seulement le partage proposé.` : `${pfNom(pfAutre(k))} ne verra pas vos réponses.`}</p>
+        <div class="pf-fam">${c.ts.length > 1 ? `<div class="pf-ligne pf-tout"><span>Même avis pour tout</span>${btns(commun, `data-pf="fam" data-cat="${c.id}"`)}</div>` : ""}`
+        + c.ts.map(x => `<div class="pf-ligne"><span>${x.t.nom}</span>${btns(PF.notes[k][x.t.id], `data-pf="note" data-id="${x.t.id}"`)}</div>`).join("") + `</div>
+        <div class="pf-suivi">${PF.fam > 0 || !second ? `<button class="btn secondary" type="button" data-pf="prec">Précédent</button>` : `<span></span>`}<button class="btn" type="button" data-pf="suiv">${!dern ? "Suivant" : second ? "Voir le partage proposé" : `J'ai fini, au tour de ${pfNom(pfAutre(k))}`}</button></div>
+        <p class="small muted pf-bof">Sans réponse, on retient «&nbsp;Bof&nbsp;».</p>`;
     } else if (PF.etape === "passe") {
       const k = PF.qui;
       html += `<div class="pf-passe"><p class="pf-gros">Passez le téléphone à ${Q(k)}</p><p class="muted">Les réponses de ${pfNom(pfAutre(k))} sont cachées.</p><button class="btn" type="button" data-pf="go">Je suis ${pfNom(k)}, je commence</button></div>`;
@@ -2483,13 +2562,7 @@ try { if (location.hash.length < 2 && (/[?&]app=1/.test(location.search) || matc
       const subis = ts.filter(x => { const p = PF.place[x.t.id]; return p !== "tour" && pfNote(p, x.t.id) === 3; });
       const tour = ts.filter(x => PF.place[x.t.id] === "tour");
       const sem = h => hm(h * 7, h * 7 >= 10) + " par semaine";
-      html += `<p>${subis.length ? `Pour garder l'équilibre, ${subis.length === 1 ? "une tâche reste" : subis.length + " tâches restent"} chez quelqu'un qui ne l'aime pas. Le reste évite à chacun ce qui lui pèse.` : "Personne ne récupère une tâche qu'il n'aime pas."}${tour.length ? " Ce que vous n'aimez ni l'un ni l'autre se fait chacun son tour." : ""} Une piste à discuter, rien d'obligatoire&nbsp;: touchez une tâche pour la déplacer.</p>`;
-      const col = (cls, titre, k) => { const xs = ts.filter(x => PF.place[x.t.id] === k).sort((u, v) => v.h - u.h);
-        const tot = xs.reduce((s, x) => s + (k === "tour" ? x.h / 2 : x.h), 0);
-        return `<div class="pf-col ${cls}"><h4>${titre}</h4><p class="pf-tot">${xs.length} ${xs.length > 1 ? "tâches" : "tâche"}, ${sem(tot)}${k === "tour" ? " chacun" : ""}</p>`
-          + (xs.length ? `<ul>${xs.map(x => { const nv = k === "tour" ? x.st.fait !== "both" : x.st.fait !== "both" && x.st.fait !== k;
-            return `<li><button type="button" data-pf="bouge" data-id="${x.t.id}" title="Déplacer"><span>${x.t.nom}${nv ? `<span class="nv">change</span>` : ""}</span><span class="h">${hm5(x.h)}/j</span></button></li>`; }).join("")}</ul>` : `<p class="vide">Rien ici.</p>`) + `</div>`; };
-      html += `<div class="pf-cols">${col("ca", "Plutôt pour " + nomA(), "a")}${col("cb", "Plutôt pour " + nomB(), "b")}${col("ct", "Chacun son tour", "tour")}</div>`;
+      html += `<h2 id="prefs-titre">Un partage à discuter</h2><p class="pf-intro">${subis.length ? `Pour garder l'équilibre, ${subis.length === 1 ? "une tâche reste" : subis.length + " tâches restent"} chez quelqu'un qui ne l'aime pas. Le reste évite à chacun ce qui lui pèse.` : "Personne ne récupère une tâche qu'il n'aime pas."}${tour.length ? " Ce que vous n'aimez ni l'un ni l'autre se fait chacun son tour." : ""}</p>`;
       const pa0 = Math.round(100 * r.a.h / h0), pa1 = Math.round(100 * t1.a.h / (t1.a.h + t1.b.h)),
         ma0 = m0 ? Math.round(100 * r.a.m / m0) : 50, ma1 = Math.round(100 * t1.a.m / (t1.a.m + t1.b.m || 1));
       const bar = v => `<i class="ia" style="width:${v}%"></i><i class="ib" style="width:${100 - v}%"></i>`;
@@ -2497,28 +2570,44 @@ try { if (location.hash.length < 2 && (/[?&]app=1/.test(location.search) || matc
       let lignes = ligne("Temps à faire", pa0, pa1) + ligne("Charge mentale", ma0, ma1);
       if (pr) { const w0 = r.a.h * 7 + pr.a, w1 = t1.a.h * 7 + pr.a, wt0 = (r.a.h + r.b.h) * 7 + pr.a + pr.b, wt1 = (t1.a.h + t1.b.h) * 7 + pr.a + pr.b;
         lignes += ligne("Temps total, travail payé compris", Math.round(100 * w0 / wt0), Math.round(100 * w1 / wt1)); }
-      html += `<div class="reeq-effet" aria-live="polite"><strong>Part de ${nomA()}, aujourd'hui et avec cette répartition</strong>${lignes}</div>`;
+      html += `<div class="reeq-effet" aria-live="polite"><strong>Part de ${nomA()}, aujourd'hui et avec ce partage</strong>${lignes}</div>`;
+      const col = (cls, titre, k) => { const xs = ts.filter(x => PF.place[x.t.id] === k).sort((u, v) => v.h - u.h);
+        const tot = xs.reduce((s, x) => s + (k === "tour" ? x.h / 2 : x.h), 0);
+        const item = x => `<li><button type="button" data-pf="bouge" data-id="${x.t.id}" title="Déplacer"><span>${x.t.nom}</span><span class="h">${hm5(x.h)}/j</span></button></li>`;
+        const nv = x => k === "tour" ? x.st.fait !== "both" : x.st.fait !== "both" && x.st.fait !== k, ch = xs.filter(nv), meme = xs.filter(x => !nv(x));
+        return `<div class="pf-col ${cls}"><h3>${titre}</h3><p class="pf-tot">${xs.length} ${xs.length > 1 ? "tâches" : "tâche"}, ${sem(tot)}${k === "tour" ? " chacun" : ""}</p>`
+          + (ch.length ? `<p class="pf-sous">Ce qui change</p><ul>${ch.map(item).join("")}</ul>` : xs.length ? `<p class="vide">Rien ne change ici.</p>` : `<p class="vide">Rien ici.</p>`)
+          + (meme.length ? `<details data-col="${k}"${PF.ouv[k] ? " open" : ""}><summary>${meme.length > 1 ? `${meme.length} tâches qui ne changent pas` : "1 tâche qui ne change pas"}</summary><ul>${meme.map(item).join("")}</ul></details>` : "") + `</div>`; };
+      html += `<p class="small muted pf-aide">Touchez une tâche pour la déplacer, les parts se recalculent.</p><div class="pf-cols">${col("ca", "Plutôt pour " + nomA(), "a")}${col("cb", "Plutôt pour " + nomB(), "b")}${col("ct", "Chacun son tour", "tour")}</div>`;
       const confier = tour.filter(x => PF_DOMICILE.has(x.t.cat));
       if (confier.length) {
         const noms = confier.map(x => x.t.nom.charAt(0).toLowerCase() + x.t.nom.slice(1)), liste = noms.length > 4 ? noms.slice(0, 3).join(", ") + " et " + (noms.length - 3) + " autres tâches" : noms.length > 1 ? noms.slice(0, -1).join(", ") + " et " + noms[noms.length - 1] : noms[0];
         const hs = confier.reduce((s, x) => s + x.h, 0) * 7;
-        html += `<div class="pf-confier"><h4>Ou les confier à quelqu'un</h4><p>Ni l'un ni l'autre n'aime ${liste}&nbsp;: ${hm(hs, hs >= 10)} par semaine en tout. Une aide à domicile peut les reprendre, et la moitié du coût revient en crédit d'impôt.</p><p><a href="guides/cout-heure-aide-a-domicile/" data-lien="prefs-aide" target="_blank" rel="noopener">Ce que coûte vraiment une heure d'aide à domicile</a> · <a href="guides/cesu-prefinance/" data-lien="prefs-cesu" target="_blank" rel="noopener">le CESU préfinancé</a></p>`
+        html += `<div class="pf-confier"><h3>Ou les confier à quelqu'un</h3><p>Ni l'un ni l'autre n'aime ${liste}&nbsp;: ${hm(hs, hs >= 10)} par semaine en tout. Une aide à domicile peut les reprendre, et la moitié du coût revient en crédit d'impôt.</p><p><a href="guides/cout-heure-aide-a-domicile/" data-lien="prefs-aide" target="_blank" rel="noopener">Ce que coûte vraiment une heure d'aide à domicile</a> · <a href="guides/cesu-prefinance/" data-lien="prefs-cesu" target="_blank" rel="noopener">le CESU préfinancé</a></p>`
           + (window.PREPROD ? `<div class="pf-partenaire">Préprod : emplacement prévu pour l'offre d'un partenaire (parcours service à domicile), affiché seulement ici, avec la mention « partenaire », et seulement quand une tâche de son périmètre n'est voulue par personne.</div>` : "") + `</div>`;
       }
-      html += `<div class="pf-actions"><button class="btn" type="button" data-pf="copier">Copier la répartition</button><button class="btn secondary" type="button" data-pf="auto">Revenir à la proposition</button><button class="btn secondary" type="button" data-pf="refaire">Refaire les préférences</button></div><p class="small muted" id="pf-copie" hidden>Copiée. Collez-la dans votre conversation ou une note.</p>`;
+      html += `<div class="pf-actions"><button class="btn" type="button" data-pf="copier">Copier ce partage</button><button class="btn secondary" type="button" data-pf="fermer">Revenir au résultat</button></div><p class="small muted" id="pf-copie" hidden>Copié. Collez-le dans votre conversation ou une note.</p>
+        <p class="small pf-liens"><button class="pf-lien" type="button" data-pf="auto">Revenir à la proposition</button> · <button class="pf-lien" type="button" data-pf="refaire">Refaire les préférences</button> · <a href="blog/parler-repartition-couple.html" data-lien="parler-prefs" target="_blank" rel="noopener">En parler sans dispute</a></p>`;
     }
     html += `<small class="note">Vos réponses restent sur cette page&nbsp;: elles ne partent ni dans le lien du résultat, ni dans l'étude.</small>`;
     box.innerHTML = html;
   }
   if (document.getElementById("prefs")) document.getElementById("prefs").addEventListener("click", e => {
     const b = e.target.closest("[data-pf]"); if (!b) return;
-    const act = b.dataset.pf, haut = () => document.getElementById("prefs").scrollIntoView({ behavior: "smooth", block: "start" });
+    const act = b.dataset.pf, haut = () => scrollTo(0, 0);
+    document.querySelectorAll("#prefs details[data-col]").forEach(d => { PF.ouv[d.dataset.col] = d.open; });
     const redessine = () => renderPrefs();
-    if (act === "debut") { PF.premier = PF.qui = b.dataset.k; PF.notes = { a: {}, b: {} }; PF.place = null; PF.etape = "note"; pfGa("preferences_ouvert"); redessine(); haut(); }
+    if (act === "fermer") pfFermer();
+    else if (act === "debut") { PF.premier = PF.qui = b.dataset.k; PF.notes = { a: {}, b: {} }; PF.place = null; PF.fam = 0; PF.etape = "note"; redessine(); haut(); }
     else if (act === "note") { PF.notes[PF.qui][b.dataset.id] = +b.dataset.v; redessine(); }
     else if (act === "fam") { pfTaches().filter(x => x.t.cat === b.dataset.cat).forEach(x => { PF.notes[PF.qui][x.t.id] = +b.dataset.v; }); redessine(); }
-    else if (act === "fini") { if (PF.qui === PF.premier) { PF.qui = pfAutre(PF.qui); PF.etape = "passe"; } else { PF.etape = "prop"; PF.place = null; } redessine(); haut(); }
-    else if (act === "go") { PF.etape = "note"; pfGa("preferences_personne2"); redessine(); haut(); }
+    else if (act === "prec") { if (PF.fam > 0) PF.fam--; else PF.etape = "intro"; redessine(); haut(); }
+    else if (act === "suiv") {
+      if (PF.fam < pfCats(pfTaches()).length - 1) PF.fam++;
+      else if (PF.qui === PF.premier) { PF.qui = pfAutre(PF.qui); PF.etape = "passe"; }
+      else { PF.etape = "prop"; PF.place = null; }
+      redessine(); haut(); }
+    else if (act === "go") { PF.etape = "note"; PF.fam = 0; pfGa("preferences_personne2"); redessine(); haut(); }
     else if (act === "bouge") { const id = b.dataset.id, p = PF.place[id]; PF.place[id] = p === "a" ? "b" : p === "b" ? "tour" : "a"; redessine(); }
     else if (act === "auto") { PF.place = { ...PF.auto }; redessine(); }
     else if (act === "refaire") { PF.etape = "intro"; PF.notes = { a: {}, b: {} }; PF.place = null; redessine(); haut(); }
@@ -2529,6 +2618,82 @@ try { if (location.hash.length < 2 && (/[?&]app=1/.test(location.search) || matc
       pfGa("preferences_copie");
     }
   });
+
+  /* ---------- « Et maintenant ? » : une seule suite proposée à la fois (20/12/2026) ---------- */
+  // Après le résultat, trois temps dans l'ordre : le regard de l'autre, répartir autrement, garder le résultat. Un seul
+  // porte un bouton ; la barre du bas reprend la même action. Le reste de la page se range dans des volets fermés.
+  function suiteEtat() {
+    let qui = ""; try { qui = sessionStorage.getItem("saisie") || ""; } catch (e) {}
+    const moi = qui === "b" ? "b" : "a", deux = !!S.cmp || qui === "2" || !!PF.ensemble, reparti = PF.etape === "prop" && !!PF.place;
+    return { moi, autre: moi === "a" ? nomB() : nomA(), deux, reparti, possible: pfTaches().length >= 4, pas: !deux ? 2 : !reparti ? 3 : 4 };
+  }
+  async function suiteInviter(e) {
+    const ok = document.getElementById("suite-ok"), url = location.origin + location.pathname + "?comparer=" + e.moi + "#" + encode();
+    if (window.__ga) gtag("event", "comparer_invite");
+    try { if (navigator.share) { await navigator.share({ title: "Qui y pense ?", text: "À ton tour de répondre, de ton côté. On compare après.", url }); return; } } catch (x) { if (x && x.name === "AbortError") return; }
+    try { await navigator.clipboard.writeText(url); ok.textContent = `Lien copié : envoyez-le à ${e.autre}.`; } catch (x) { ok.textContent = url; }
+    ok.hidden = false;
+  }
+  function suiteAction() {
+    const e = suiteEtat(), pas = e.pas === 3 && !e.possible ? 4 : e.pas;
+    if (pas === 2) suiteInviter(e); else if (pas === 3) { pfGa("preferences_ouvert"); pfOuvrir(); } else document.getElementById("sauver").click();
+  }
+  function renderSuite() {
+    const box = document.getElementById("suite"); if (!box) return;
+    suiteRanger();
+    const e = suiteEtat(), pas = e.pas === 3 && !e.possible ? 4 : e.pas;
+    const coche = `<svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="M3 8.5l3.2 3.2L13 5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
+    const li = (n, titre, corps) => `<li class="${n < pas ? "fait" : n === pas ? "courant" : "avenir"}"${n === pas ? ' aria-current="step"' : ""}><span class="st-n">${n < pas ? coche : n}</span><div><strong>${titre}</strong>${corps}</div></li>`;
+    let html = `<h2 class="sec-titre" id="suite-titre">Et maintenant&nbsp;?</h2><ol class="st">` + li(1, "Vous avez fait le point", "");
+    html += pas === 2
+      ? li(2, `Le regard de ${e.autre}`, `<p>Chacun voit d'abord ce qu'il fait. ${e.autre} répond de son côté, sans voir vos réponses, et vous comparez vos deux regards.</p><button class="btn" type="button" data-suite="action">Inviter ${e.autre} à répondre</button><p class="ok" id="suite-ok" hidden></p><p class="st-alt">${e.autre} est à côté de vous&nbsp;? <button type="button" data-suite="ensemble">Passez à la suite</button></p>`)
+      : li(2, S.cmp ? "Vos deux regards sont réunis" : "Vous avez répondu à deux", "");
+    if (e.possible) html += pas === 3
+      ? li(3, "Répartir autrement", `<p>Chacun dit ce qui lui pèse, sans que l'autre le voie. Le site propose un partage où personne ne récupère ce qu'il n'aime pas. Deux minutes chacun.</p><button class="btn" type="button" data-suite="action">Commencer</button>`)
+      : pas > 3 ? li(3, "Votre nouveau partage est prêt", `<p class="st-alt"><button type="button" data-suite="revoir">Le revoir</button></p>`)
+      : li(3, "Répartir autrement", `<p>Chacun dit ce qui lui pèse, le site propose un partage.</p>`);
+    html += li(e.possible ? 4 : 3, "Garder ce résultat", pas === 4 ? `<p>Il n'est gardé nulle part. Sauvegardez son lien, et refaites le point dans trois mois pour voir ce qui a bougé.</p><button class="btn" type="button" data-suite="action">Sauvegarder</button>` : `<p>Et refaire le point dans trois mois.</p>`);
+    box.innerHTML = html + `</ol>`; box.hidden = false;
+    if (!e.possible) box.querySelectorAll(".st > li").forEach((l, i) => { const s = l.querySelector(".st-n"); if (i === 2 && !l.classList.contains("fait")) s.textContent = 3; });
+    const barre = document.getElementById("barre-envoyer"), txt = document.querySelector("#barre-partage .texte");
+    barre.dataset.mode = "suite";
+    barre.textContent = pas === 2 ? `Inviter ${e.autre}` : pas === 3 ? "Commencer" : "Sauvegarder";
+    txt.textContent = pas === 2 ? `Et selon ${e.autre} ?` : pas === 3 ? "Et si vous répartissiez autrement ?" : "Gardez ce résultat.";
+  }
+  // Tout ce qui n'est pas la suite se replie : la page ne montre que le résultat, la suite, puis des volets fermés.
+  function suiteRanger() {
+    const c = document.getElementById("creuser"); if (!c) return;
+    if (!c.dataset.pret) {
+      c.dataset.pret = "1";
+      c.innerHTML = `<h2 class="sec-titre">Pour creuser</h2>`;
+      const volet = (titre, sous, els) => { const d = document.createElement("details"); d.className = "cr";
+        d.innerHTML = `<summary><span><strong>${titre}</strong><small>${sous}</small></span></summary><div class="cr-corps"></div>`;
+        els.forEach(x => { const el = typeof x === "string" ? document.getElementById(x) : x; if (el) d.lastChild.appendChild(el); });
+        d.addEventListener("toggle", () => { if (d.open && window.__ga) gtag("event", "volet_resultat", { volet: titre }); });
+        c.appendChild(d); };
+      volet("Le détail, famille par famille", "Qui fait quoi, des courses aux papiers", ["parcat"]);
+      volet("Avec le travail rémunéré", "La charge totale de chacun", ["pro"]);
+      volet("Des pistes pour rééquilibrer", "Tirées de vos réponses", ["reeq"]);
+      volet("Et les autres couples ?", "Votre résultat à côté des foyers qui vous ressemblent", ["comparer"]);
+      volet("Affiner le résultat", "Corriger une réponse ou une durée", ["affiner"]);
+      volet("Garder ou envoyer ce résultat", "Lien, Excel, image", ["fin", "envoi-bloc"]);
+      volet("Conseils et guides", "En parler à deux, se faire aider", [document.querySelector("#e3 .pistes")]);
+      volet("Et au travail ?", "Le proposer à son employeur ou à son CSE", ["plan-offre"]);
+      volet("Faire connaître le site", "Sur vos réseaux", ["connaitre"]);
+    }
+  }
+  if (document.getElementById("suite")) {
+    document.querySelectorAll('#sec-nav button').forEach(b => { if (["parcat", "sec-parler", "comparer", "affiner"].includes(b.dataset.vers)) b.remove(); });
+    document.getElementById("suite").addEventListener("click", e => {
+      const b = e.target.closest("[data-suite]"); if (!b) return;
+      if (b.dataset.suite === "action") suiteAction();
+      else if (b.dataset.suite === "ensemble") { PF.ensemble = true; renderSuite(); }
+      else if (b.dataset.suite === "revoir") pfOuvrir();
+    });
+    document.getElementById("barre-envoyer").addEventListener("click", e => { if (e.currentTarget.dataset.mode === "suite") { e.stopImmediatePropagation(); suiteAction(); } }, true);
+    // Un bouton de section qui vise un volet fermé l'ouvre d'abord.
+    document.getElementById("sec-nav").addEventListener("click", e => { const b = e.target.closest("button[data-vers]"), c = b && document.getElementById(b.dataset.vers), d = c && c.closest("details"); if (d) d.open = true; }, true);
+  }
   // <!-- /en:retirer -->
 
   /* ---------- chacun de son côté, puis on compare (11/11/2026) ---------- */

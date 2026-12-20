@@ -2499,9 +2499,9 @@ try { if (location.hash.length < 2 && (/[?&]app=1/.test(location.search) || matc
       barre.dataset.mode = "inviter"; barre.textContent = `Invite ${autre}`; barreTxt.textContent = `And according to ${autre}?`;
       inv.querySelector("#cmp-inviter").addEventListener("click", async () => {
         const url = location.origin + location.pathname + "?comparer=" + moi + "#" + encode(), ok = inv.querySelector("#cmp-ok");
-        if (window.__ga) gtag("event", "comparer_invite");
-        try { if (navigator.share) { await navigator.share({ title: "Qui y pense ?", text: "Your turn to answer, on your own. We compare afterwards.", url }); return; } } catch (e) { if (e && e.name === "AbortError") return; }
-        try { await navigator.clipboard.writeText(url); ok.textContent = `Link copied: send it to ${autre}.`; } catch (e) { ok.textContent = url; }
+        if (window.__ga) gtag("event", "comparer_invite", { origine: "bloc" });
+        try { if (navigator.share) { await navigator.share({ title: "Qui y pense ?", text: "Your turn to answer, on your own. We compare afterwards.", url }); if (window.__ga) gtag("event", "comparer_envoye", { canal: "natif", origine: "bloc" }); return; } } catch (e) { if (e && e.name === "AbortError") return; }
+        try { await navigator.clipboard.writeText(url); ok.textContent = `Link copied: send it to ${autre}.`; if (window.__ga) gtag("event", "comparer_envoye", { canal: "copie", origine: "bloc" }); } catch (e) { ok.textContent = url; }
         ok.hidden = false;
       });
       return;

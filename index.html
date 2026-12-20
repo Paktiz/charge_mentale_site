@@ -1036,6 +1036,47 @@ try { if (location.hash.length < 2 && (/[?&]app=1/.test(location.search) || matc
   .reeq-effet .v { text-align: right; font-variant-numeric: tabular-nums; }
   .reeq-effet .v s { color: var(--muted); margin-right: .3rem; }
   .reeq small.note { display: block; margin-top: 1rem; color: var(--muted); font-size: .85rem; }
+  /* « Qui préfère quoi ? » (proposition du 20/12/2026, docs/propositions/qui-prefere-quoi.md du dépôt privé) */
+  .prefs { margin: 28px 0; padding: 24px 28px; background: var(--bg-2); border-radius: var(--r); }
+  .prefs h3 { margin: 0 0 .3rem; font-family: var(--serif); font-weight: 500; font-size: 1.35rem; }
+  .prefs > p, .prefs .pf-intro { margin: 0 0 1rem; color: var(--muted); }
+  .prefs .pf-actions { display: flex; flex-wrap: wrap; gap: .6rem; margin-top: 1rem; }
+  .prefs .pf-qui { font-weight: 600; }
+  .prefs .pf-qui.pa { color: var(--a); } .prefs .pf-qui.pb { color: var(--b); }
+  .pf-fam { margin: 1.1rem 0 0; background: var(--paper); border-radius: var(--r); padding: .4rem 1rem .6rem; }
+  .pf-fam-t { display: flex; flex-wrap: wrap; gap: .4rem .8rem; align-items: center; justify-content: space-between; padding: .5rem 0; border-bottom: 1px solid var(--line); }
+  .pf-fam-t h4 { margin: 0; font-size: 1rem; }
+  .pf-fam-t .pf-tout { font-size: .82rem; color: var(--muted); display: flex; gap: .3rem; align-items: center; flex-wrap: wrap; }
+  .pf-ligne { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: .4rem 1rem; align-items: center; padding: .45rem 0; border-bottom: 1px solid var(--line); }
+  .pf-ligne:last-child { border-bottom: 0; }
+  .pf-choix { display: inline-flex; gap: .3rem; }
+  .pf-choix button { font: 500 .84rem var(--sans); color: var(--ink); background: var(--paper); border: 1px solid var(--line); border-radius: 999px; padding: .4rem .7rem; min-height: 36px; cursor: pointer; white-space: nowrap; }
+  .pf-choix button[aria-pressed="true"][data-v="0"] { background: #DCEBDD; border-color: #5E8F63; }
+  .pf-choix button[aria-pressed="true"][data-v="1"] { background: #F3E4C4; border-color: #A9844A; }
+  .pf-choix button[aria-pressed="true"][data-v="3"] { background: #F2D5D0; border-color: #A85B4F; }
+  .pf-choix button:focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; }
+  .pf-tout .pf-choix button { padding: .25rem .55rem; min-height: 30px; font-size: .78rem; }
+  .pf-suivi { position: sticky; bottom: 0; margin: 1rem -28px -24px; padding: .8rem 28px; background: var(--bg-2); border-top: 1px solid var(--line); display: flex; flex-wrap: wrap; gap: .6rem 1rem; align-items: center; justify-content: space-between; border-radius: 0 0 var(--r) var(--r); }
+  .pf-suivi .small { color: var(--muted); }
+  .pf-passe { text-align: center; padding: 2rem 1rem; background: var(--paper); border-radius: var(--r); }
+  .pf-passe .pf-gros { font-family: var(--serif); font-size: 1.6rem; margin: 0 0 .5rem; }
+  .pf-cols { display: grid; grid-template-columns: repeat(auto-fit, minmax(15rem, 1fr)); gap: .8rem; margin: 1rem 0; align-items: start; }
+  .pf-col { background: var(--paper); border-radius: var(--r); padding: .8rem .9rem; border-top: 5px solid var(--line); }
+  .pf-col.ca { border-top-color: var(--a); } .pf-col.cb { border-top-color: var(--b); } .pf-col.ct { border-top-color: var(--both, #9A8F80); }
+  .pf-col h4 { margin: 0 0 .1rem; font-size: 1rem; }
+  .pf-col .pf-tot { margin: 0 0 .5rem; color: var(--muted); font-size: .85rem; }
+  .pf-col ul { list-style: none; margin: 0; padding: 0; }
+  .pf-col li button { width: 100%; display: flex; gap: .5rem; justify-content: space-between; align-items: baseline; text-align: left; font: .9rem var(--sans); color: var(--ink); background: none; border: 0; border-bottom: 1px solid var(--line); padding: .45rem .1rem; cursor: pointer; }
+  .pf-col li button:hover { background: var(--bg-2); }
+  .pf-col li .h { color: var(--muted); font-size: .8rem; white-space: nowrap; font-variant-numeric: tabular-nums; }
+  .pf-col li .nv { font-size: .7rem; font-weight: 600; color: var(--ink); background: #F3E4C4; border-radius: 999px; padding: .05rem .4rem; margin-left: .3rem; }
+  .pf-col .vide { color: var(--muted); font-size: .88rem; }
+  .pf-confier { margin: 1rem 0 0; padding: 1rem 1.1rem; background: var(--paper); border-radius: var(--r); border-left: 5px solid var(--both, #9A8F80); }
+  .pf-confier h4 { margin: 0 0 .3rem; font-size: 1rem; }
+  .pf-confier p { margin: .3rem 0; }
+  .pf-partenaire { margin-top: .8rem; padding: .8rem; border: 2px dashed var(--line); border-radius: var(--r); color: var(--muted); font-size: .88rem; }
+  .prefs .reeq-effet { margin-top: 1rem; }
+  @media (max-width: 640px) { .prefs { padding: 20px 16px; } .pf-suivi { margin: 1rem -16px -20px; padding: .8rem 16px; } .pf-ligne { grid-template-columns: minmax(0, 1fr); } }
   @media (max-width: 640px) { .reeq { padding: 20px 18px; } .reeq-effet .ligne { grid-template-columns: 1fr auto; } .reeq-effet .bar { grid-column: 1 / -1; grid-row: 2; } }
   /* ===== Mouvement (25/11/2026) =====
      Sept lots, chacun sous une classe posée sur <html> par le script d'en-tête : m-hero, m-defil, m-ecran, m-quest, m-res,
@@ -1386,7 +1427,7 @@ try { if (location.hash.length < 2 && (/[?&]app=1/.test(location.search) || matc
   <!-- ÉCRAN 3 : le compte -->
   <div class="ecran" id="e3">
     <section>
-      <nav class="sec-nav" id="sec-nav" aria-label="Sections du résultat"><button type="button" data-vers="sec-resultat" aria-current="true">Résultat</button><button type="button" data-vers="parcat">Détail</button><button type="button" data-vers="sec-parler">En parler</button><button type="button" data-vers="comparer">Comparer</button><button type="button" data-vers="affiner">Affiner</button></nav>
+      <nav class="sec-nav" id="sec-nav" aria-label="Sections du résultat"><button type="button" data-vers="sec-resultat" aria-current="true">Résultat</button><button type="button" data-vers="parcat">Détail</button><!-- en:retirer --><button type="button" data-vers="prefs">Répartir</button><!-- /en:retirer --><button type="button" data-vers="sec-parler">En parler</button><button type="button" data-vers="comparer">Comparer</button><button type="button" data-vers="affiner">Affiner</button></nav>
       <div class="res-tete">
       <h2 id="sec-resultat">Votre répartition</h2>
       <div class="vue-recompo" id="vueRecompo" hidden></div>
@@ -1407,6 +1448,7 @@ try { if (location.hash.length < 2 && (/[?&]app=1/.test(location.search) || matc
         <div class="pro-txt" id="pro-txt"></div>
       </div>
       <div class="reeq" id="reeq" hidden></div>
+<!-- en:retirer -->      <div class="prefs" id="prefs" aria-labelledby="prefs-titre" hidden></div><!-- /en:retirer -->
       <h2 class="sec-titre" id="sec-parler">En parler à deux</h2>
       <div class="cmp-invite" id="cmp-invite" hidden></div>
       <div class="envoi" id="envoi-bloc">
@@ -2346,6 +2388,148 @@ try { if (location.hash.length < 2 && (/[?&]app=1/.test(location.search) || matc
   }
 
 
+  function renderPrefs() {}   // version anglaise : le module n'existe qu'en français (maquette du 20/12/2026)
+  // <!-- en:retirer -->
+  /* ---------- « Et si vous répartissiez autrement ? » (proposition du 20/12/2026) ---------- */
+  // Chacun dit, sans que l'autre le voie, ce que chaque tâche lui coûte (ça me va 0, bof 1, je n'aime pas 3). Le site propose
+  // une répartition qui évite à chacun ce qu'il n'aime pas en gardant l'équilibre du temps (travail payé compris s'il est
+  // indiqué) et de la charge mentale. Une tâche se donne entière, la faire et y penser. Ce que les deux n'aiment pas se
+  // fait chacun son tour. Les notes restent dans cette page : ni dans le lien, ni dans la copie de l'étude (maquette V1).
+  // Détail : docs/propositions/qui-prefere-quoi.md du dépôt privé.
+  const PF = { etape: "intro", qui: "a", premier: "a", notes: { a: {}, b: {} }, place: null, auto: null };
+  const PF_VAL = [[0, "Ça me va"], [1, "Bof"], [3, "Je n'aime pas"]];
+  const PF_DOMICILE = new Set(["menage", "linge", "maison", "enfants-quotidien"]);   // ce qu'un service à la personne reprend
+  function pfNom(k) { return k === "a" ? nomA() : nomB(); }
+  function pfAutre(k) { return k === "a" ? "b" : "a"; }
+  function pfTaches() {
+    return allTasks().map(t => ({ t, st: S.t[t.id] })).filter(x => x.st && (x.st.fait === "a" || x.st.fait === "b" || x.st.fait === "both"))
+      .map(x => ({ ...x, h: hj(x.st, x.t.id), m: poids(x.st) }));
+  }
+  function pfGa(nom) { if (window.__ga) gtag("event", nom); }
+  function pfNote(k, id) { const v = PF.notes[k][id]; return v === undefined ? 1 : v; }   // sans réponse : « bof »
+  // Totaux d'une répartition : heures par jour et charge mentale pondérée de chacun.
+  function pfTotaux(ts, place) {
+    const o = { a: { h: 0, m: 0 }, b: { h: 0, m: 0 } };
+    for (const x of ts) { const p = place[x.t.id];
+      if (p === "tour") { o.a.h += x.h / 2; o.b.h += x.h / 2; o.a.m += x.m / 2; o.b.m += x.m / 2; } else { o[p].h += x.h; o[p].m += x.m; } }
+    return o;
+  }
+  // Cible de temps à la maison pour A, en heures par jour : la moitié, ou ce qui égalise le temps total si le travail payé
+  // est indiqué (bornée entre 0 et tout).
+  function pfCibleA(ts) {
+    const H = ts.reduce((s, x) => s + x.h, 0), pr = proRetenu();
+    if (!pr) return H / 2;
+    return Math.min(H, Math.max(0, (H * 7 + pr.b - pr.a) / 2 / 7));
+  }
+  function pfCout(ts, place, cible) {
+    let c = 0;
+    for (const x of ts) { const p = place[x.t.id];
+      if (p === "tour") c += (pfNote("a", x.t.id) + pfNote("b", x.t.id)) / 2;
+      else { c += pfNote(p, x.t.id); if (x.st.fait !== "both" && x.st.fait !== p) c += .25; } }   // préférer garder ce qui marche
+    const tot = pfTotaux(ts, place), mT = tot.a.m + tot.b.m;
+    c += Math.max(0, Math.abs(tot.a.h - cible) - .25) * 12;           // au-delà d'un quart d'heure par jour d'écart
+    if (mT) c += Math.max(0, Math.abs(100 * tot.a.m / mT - 50) - 10) * .4;   // au-delà de dix points de charge mentale
+    return c;
+  }
+  function pfRepartir(ts) {
+    const place = {}, cible = pfCibleA(ts);
+    for (const x of ts) { const na = pfNote("a", x.t.id), nb = pfNote("b", x.t.id);
+      place[x.t.id] = na === 3 && nb === 3 ? "tour" : na < nb ? "a" : nb < na ? "b" : (x.st.fait === "b" ? "b" : "a"); }
+    const libres = ts.filter(x => place[x.t.id] !== "tour").map(x => x.t.id);
+    let cout = pfCout(ts, place, cible);
+    for (let tour = 0; tour < 60; tour++) {
+      let mieux = null;
+      for (const id of libres) { place[id] = pfAutre(place[id]); const c = pfCout(ts, place, cible); place[id] = pfAutre(place[id]); if (c < cout - 1e-6 && (!mieux || c < mieux.c)) mieux = { c, ids: [id] }; }
+      for (let i = 0; i < libres.length; i++) for (let j = i + 1; j < libres.length; j++) {
+        const u = libres[i], v = libres[j]; if (place[u] === place[v]) continue;
+        place[u] = pfAutre(place[u]); place[v] = pfAutre(place[v]);
+        const c = pfCout(ts, place, cible);
+        place[u] = pfAutre(place[u]); place[v] = pfAutre(place[v]);
+        if (c < cout - 1e-6 && (!mieux || c < mieux.c)) mieux = { c, ids: [u, v] };
+      }
+      if (!mieux) break;
+      mieux.ids.forEach(id => { place[id] = pfAutre(place[id]); }); cout = mieux.c;
+    }
+    return place;
+  }
+  function renderPrefs() {
+    const r = compute({ tous: true });
+    const box = document.getElementById("prefs"); if (!box) return;
+    const ts = pfTaches();
+    if (ts.length < 4 || !(r.a.h + r.b.h)) { box.hidden = true; return; }
+    box.hidden = false;
+    const A = `<span class="pf-qui pa">${nomA()}</span>`, B = `<span class="pf-qui pb">${nomB()}</span>`, Q = k => k === "a" ? A : B;
+    let html = `<h3 id="prefs-titre">Et si vous répartissiez autrement&nbsp;?</h3>`;
+    if (PF.etape === "intro") {
+      html += `<p>Chacun dit ce qui lui pèse, sans que l'autre le voie. Le site propose ensuite une répartition où personne ne récupère ce qu'il n'aime pas, en gardant l'équilibre du temps${proRetenu() ? ", travail payé compris," : ""} et de la charge mentale. Deux minutes chacun, sur ce téléphone.</p>
+        <div class="pf-actions"><button class="btn" type="button" data-pf="debut" data-k="a">${nomA()} commence</button><button class="btn secondary" type="button" data-pf="debut" data-k="b">${nomB()} commence</button></div>`;
+    } else if (PF.etape === "note") {
+      const k = PF.qui, cats = [];
+      for (const x of ts) { let c = cats.find(c => c.id === x.t.cat); if (!c) cats.push(c = { id: x.t.cat, nom: x.t.catNom, ts: [] }); c.ts.push(x); }
+      const faits = ts.filter(x => PF.notes[k][x.t.id] !== undefined).length;
+      const btns = (sel, attrs) => `<span class="pf-choix" role="group">${PF_VAL.map(([v, l]) => `<button type="button" ${attrs} data-v="${v}" aria-pressed="${sel === v}">${l}</button>`).join("")}</span>`;
+      html += `<p class="pf-intro">C'est au tour de ${Q(k)}. Pour chaque tâche, ce qu'elle vous coûte, que vous la fassiez aujourd'hui ou non. ${pfNom(pfAutre(k))} ne verra jamais vos réponses, seulement la répartition proposée.</p>`
+        + cats.map(c => { const vs = c.ts.map(x => PF.notes[k][x.t.id]), commun = vs.every(v => v !== undefined && v === vs[0]) ? vs[0] : null;
+          return `<div class="pf-fam"><div class="pf-fam-t"><h4>${c.nom}</h4>${c.ts.length > 1 ? `<span class="pf-tout">Toute la famille&nbsp;: ${btns(commun, `data-pf="fam" data-cat="${c.id}"`)}</span>` : ""}</div>`
+            + c.ts.map(x => `<div class="pf-ligne"><span>${x.t.nom}</span>${btns(PF.notes[k][x.t.id], `data-pf="note" data-id="${x.t.id}"`)}</div>`).join("") + `</div>`; }).join("")
+        + `<div class="pf-suivi"><span class="small">${faits} sur ${ts.length}${faits < ts.length ? " (sans réponse, on compte « Bof »)" : ""}</span><button class="btn" type="button" data-pf="fini">${k === PF.premier ? `J'ai fini, au tour de ${pfNom(pfAutre(k))}` : "Voir la répartition proposée"}</button></div>`;
+    } else if (PF.etape === "passe") {
+      const k = PF.qui;
+      html += `<div class="pf-passe"><p class="pf-gros">Passez le téléphone à ${Q(k)}</p><p class="muted">Les réponses de ${pfNom(pfAutre(k))} sont cachées.</p><button class="btn" type="button" data-pf="go">Je suis ${pfNom(k)}, je commence</button></div>`;
+    } else {
+      if (!PF.place) { PF.auto = pfRepartir(ts); PF.place = { ...PF.auto }; pfGa("preferences_proposition"); }
+      for (const x of ts) if (!PF.place[x.t.id]) PF.place[x.t.id] = "a";   // tâche ajoutée entre-temps
+      const t1 = pfTotaux(ts, PF.place), h0 = r.a.h + r.b.h, m0 = r.a.m + r.b.m, pr = proRetenu();
+      const subis = ts.filter(x => { const p = PF.place[x.t.id]; return p !== "tour" && pfNote(p, x.t.id) === 3; });
+      const tour = ts.filter(x => PF.place[x.t.id] === "tour");
+      const sem = h => hm(h * 7, h * 7 >= 10) + " par semaine";
+      html += `<p>${subis.length ? `Pour garder l'équilibre, ${subis.length === 1 ? "une tâche reste" : subis.length + " tâches restent"} chez quelqu'un qui ne l'aime pas. Le reste évite à chacun ce qui lui pèse.` : "Personne ne récupère une tâche qu'il n'aime pas."}${tour.length ? " Ce que vous n'aimez ni l'un ni l'autre se fait chacun son tour." : ""} Une piste à discuter, rien d'obligatoire&nbsp;: touchez une tâche pour la déplacer.</p>`;
+      const col = (cls, titre, k) => { const xs = ts.filter(x => PF.place[x.t.id] === k).sort((u, v) => v.h - u.h);
+        const tot = xs.reduce((s, x) => s + (k === "tour" ? x.h / 2 : x.h), 0);
+        return `<div class="pf-col ${cls}"><h4>${titre}</h4><p class="pf-tot">${xs.length} ${xs.length > 1 ? "tâches" : "tâche"}, ${sem(tot)}${k === "tour" ? " chacun" : ""}</p>`
+          + (xs.length ? `<ul>${xs.map(x => { const nv = k === "tour" ? x.st.fait !== "both" : x.st.fait !== "both" && x.st.fait !== k;
+            return `<li><button type="button" data-pf="bouge" data-id="${x.t.id}" title="Déplacer"><span>${x.t.nom}${nv ? `<span class="nv">change</span>` : ""}</span><span class="h">${hm5(x.h)}/j</span></button></li>`; }).join("")}</ul>` : `<p class="vide">Rien ici.</p>`) + `</div>`; };
+      html += `<div class="pf-cols">${col("ca", "Plutôt pour " + nomA(), "a")}${col("cb", "Plutôt pour " + nomB(), "b")}${col("ct", "Chacun son tour", "tour")}</div>`;
+      const pa0 = Math.round(100 * r.a.h / h0), pa1 = Math.round(100 * t1.a.h / (t1.a.h + t1.b.h)),
+        ma0 = m0 ? Math.round(100 * r.a.m / m0) : 50, ma1 = Math.round(100 * t1.a.m / (t1.a.m + t1.b.m || 1));
+      const bar = v => `<i class="ia" style="width:${v}%"></i><i class="ib" style="width:${100 - v}%"></i>`;
+      const ligne = (t, v0, v1) => `<div class="ligne"><span>${t}</span><div class="bar">${bar(v1)}</div><span class="v">${v1 !== v0 ? `<s>${v0} %</s>` : ""}${v1} %</span></div>`;
+      let lignes = ligne("Temps à faire", pa0, pa1) + ligne("Charge mentale", ma0, ma1);
+      if (pr) { const w0 = r.a.h * 7 + pr.a, w1 = t1.a.h * 7 + pr.a, wt0 = (r.a.h + r.b.h) * 7 + pr.a + pr.b, wt1 = (t1.a.h + t1.b.h) * 7 + pr.a + pr.b;
+        lignes += ligne("Temps total, travail payé compris", Math.round(100 * w0 / wt0), Math.round(100 * w1 / wt1)); }
+      html += `<div class="reeq-effet" aria-live="polite"><strong>Part de ${nomA()}, aujourd'hui et avec cette répartition</strong>${lignes}</div>`;
+      const confier = tour.filter(x => PF_DOMICILE.has(x.t.cat));
+      if (confier.length) {
+        const noms = confier.map(x => x.t.nom.charAt(0).toLowerCase() + x.t.nom.slice(1)), liste = noms.length > 4 ? noms.slice(0, 3).join(", ") + " et " + (noms.length - 3) + " autres tâches" : noms.length > 1 ? noms.slice(0, -1).join(", ") + " et " + noms[noms.length - 1] : noms[0];
+        const hs = confier.reduce((s, x) => s + x.h, 0) * 7;
+        html += `<div class="pf-confier"><h4>Ou les confier à quelqu'un</h4><p>Ni l'un ni l'autre n'aime ${liste}&nbsp;: ${hm(hs, hs >= 10)} par semaine en tout. Une aide à domicile peut les reprendre, et la moitié du coût revient en crédit d'impôt.</p><p><a href="guides/cout-heure-aide-a-domicile/" data-lien="prefs-aide" target="_blank" rel="noopener">Ce que coûte vraiment une heure d'aide à domicile</a> · <a href="guides/cesu-prefinance/" data-lien="prefs-cesu" target="_blank" rel="noopener">le CESU préfinancé</a></p>`
+          + (window.PREPROD ? `<div class="pf-partenaire">Préprod : emplacement prévu pour l'offre d'un partenaire (parcours service à domicile), affiché seulement ici, avec la mention « partenaire », et seulement quand une tâche de son périmètre n'est voulue par personne.</div>` : "") + `</div>`;
+      }
+      html += `<div class="pf-actions"><button class="btn" type="button" data-pf="copier">Copier la répartition</button><button class="btn secondary" type="button" data-pf="auto">Revenir à la proposition</button><button class="btn secondary" type="button" data-pf="refaire">Refaire les préférences</button></div><p class="small muted" id="pf-copie" hidden>Copiée. Collez-la dans votre conversation ou une note.</p>`;
+    }
+    html += `<small class="note">Vos réponses restent sur cette page&nbsp;: elles ne partent ni dans le lien du résultat, ni dans l'étude.</small>`;
+    box.innerHTML = html;
+  }
+  if (document.getElementById("prefs")) document.getElementById("prefs").addEventListener("click", e => {
+    const b = e.target.closest("[data-pf]"); if (!b) return;
+    const act = b.dataset.pf, haut = () => document.getElementById("prefs").scrollIntoView({ behavior: "smooth", block: "start" });
+    const redessine = () => renderPrefs();
+    if (act === "debut") { PF.premier = PF.qui = b.dataset.k; PF.notes = { a: {}, b: {} }; PF.place = null; PF.etape = "note"; pfGa("preferences_ouvert"); redessine(); haut(); }
+    else if (act === "note") { PF.notes[PF.qui][b.dataset.id] = +b.dataset.v; redessine(); }
+    else if (act === "fam") { pfTaches().filter(x => x.t.cat === b.dataset.cat).forEach(x => { PF.notes[PF.qui][x.t.id] = +b.dataset.v; }); redessine(); }
+    else if (act === "fini") { if (PF.qui === PF.premier) { PF.qui = pfAutre(PF.qui); PF.etape = "passe"; } else { PF.etape = "prop"; PF.place = null; } redessine(); haut(); }
+    else if (act === "go") { PF.etape = "note"; pfGa("preferences_personne2"); redessine(); haut(); }
+    else if (act === "bouge") { const id = b.dataset.id, p = PF.place[id]; PF.place[id] = p === "a" ? "b" : p === "b" ? "tour" : "a"; redessine(); }
+    else if (act === "auto") { PF.place = { ...PF.auto }; redessine(); }
+    else if (act === "refaire") { PF.etape = "intro"; PF.notes = { a: {}, b: {} }; PF.place = null; redessine(); haut(); }
+    else if (act === "copier") {
+      const ts = pfTaches(), l = k => ts.filter(x => PF.place[x.t.id] === k).map(x => "- " + x.t.nom).join("\n") || "- (rien)";
+      const txt = `Notre répartition (Qui y pense ?)\n\nPlutôt pour ${nomA()} :\n${l("a")}\n\nPlutôt pour ${nomB()} :\n${l("b")}\n\nChacun son tour :\n${l("tour")}\n`;
+      Promise.resolve().then(() => navigator.clipboard.writeText(txt)).then(() => { document.getElementById("pf-copie").hidden = false; }, () => {});
+      pfGa("preferences_copie");
+    }
+  });
+  // <!-- /en:retirer -->
 
   /* ---------- chacun de son côté, puis on compare (11/11/2026) ---------- */
   // Réponses d'une personne à partir des lettres du lien, dans l'ordre du catalogue.
@@ -2527,6 +2711,7 @@ try { if (location.hash.length < 2 && (/[?&]app=1/.test(location.search) || matc
     txt += " Un point de départ pour en parler.";
     L.textContent = txt;
     renderReeq(r);
+    renderPrefs();
     renderCmp(r);
     renderComparer(r);
     renderPro(r);
@@ -2702,7 +2887,7 @@ try { if (location.hash.length < 2 && (/[?&]app=1/.test(location.search) || matc
     if (v !== null) S.proNR = false;
     document.getElementById("pro-saisie").classList.remove("manque");
     document.querySelectorAll(`input[data-pro=${i.dataset.pro}]`).forEach(j => { if (j !== i) j.value = v === null ? "" : v; });
-    if (S.ecran === 3) { const r = compute(); renderPro(r); renderComparer(r); renderReeq(r); const lt = document.getElementById("ligne-total"); if (lt) lt.innerHTML = ligneTotal(r); } save();
+    if (S.ecran === 3) { const r = compute(); renderPro(r); renderComparer(r); renderReeq(r); renderPrefs(); const lt = document.getElementById("ligne-total"); if (lt) lt.innerHTML = ligneTotal(r); } save();
   }));
   document.querySelectorAll("input[data-pro]").forEach(i => i.addEventListener("change", () => { if (window.__ga) gtag("event", "travail_paye_indique", { champ: S.ecran === 3 ? "compte" : "foyer" }); }));
 
@@ -2713,7 +2898,7 @@ try { if (location.hash.length < 2 && (/[?&]app=1/.test(location.search) || matc
     if (S.proNR) { S.proA = S.proB = null; document.querySelectorAll("input[data-pro]").forEach(i => { i.value = ""; }); }
     document.getElementById("pro-saisie").classList.remove("manque");
     if (window.__ga && S.proNR) gtag("event", "travail_paye_refuse");
-    if (S.ecran === 3) { const r = compute(); renderPro(r); renderComparer(r); renderReeq(r); const lt = document.getElementById("ligne-total"); if (lt) lt.innerHTML = ligneTotal(r); } save();
+    if (S.ecran === 3) { const r = compute(); renderPro(r); renderComparer(r); renderReeq(r); renderPrefs(); const lt = document.getElementById("ligne-total"); if (lt) lt.innerHTML = ligneTotal(r); } save();
   });
 
   // Revenus du foyer (demande du 12/10/2026) : une donnée annexe, affichée sur la page du compte seulement

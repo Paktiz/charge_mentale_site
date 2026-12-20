@@ -1036,6 +1036,47 @@ try { if (location.hash.length < 2 && (/[?&]app=1/.test(location.search) || matc
   .reeq-effet .v { text-align: right; font-variant-numeric: tabular-nums; }
   .reeq-effet .v s { color: var(--muted); margin-right: .3rem; }
   .reeq small.note { display: block; margin-top: 1rem; color: var(--muted); font-size: .85rem; }
+  /* « Qui préfère quoi ? » (proposition du 20/12/2026, docs/propositions/qui-prefere-quoi.md du dépôt privé) */
+  .prefs { margin: 28px 0; padding: 24px 28px; background: var(--bg-2); border-radius: var(--r); }
+  .prefs h3 { margin: 0 0 .3rem; font-family: var(--serif); font-weight: 500; font-size: 1.35rem; }
+  .prefs > p, .prefs .pf-intro { margin: 0 0 1rem; color: var(--muted); }
+  .prefs .pf-actions { display: flex; flex-wrap: wrap; gap: .6rem; margin-top: 1rem; }
+  .prefs .pf-qui { font-weight: 600; }
+  .prefs .pf-qui.pa { color: var(--a); } .prefs .pf-qui.pb { color: var(--b); }
+  .pf-fam { margin: 1.1rem 0 0; background: var(--paper); border-radius: var(--r); padding: .4rem 1rem .6rem; }
+  .pf-fam-t { display: flex; flex-wrap: wrap; gap: .4rem .8rem; align-items: center; justify-content: space-between; padding: .5rem 0; border-bottom: 1px solid var(--line); }
+  .pf-fam-t h4 { margin: 0; font-size: 1rem; }
+  .pf-fam-t .pf-tout { font-size: .82rem; color: var(--muted); display: flex; gap: .3rem; align-items: center; flex-wrap: wrap; }
+  .pf-ligne { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: .4rem 1rem; align-items: center; padding: .45rem 0; border-bottom: 1px solid var(--line); }
+  .pf-ligne:last-child { border-bottom: 0; }
+  .pf-choix { display: inline-flex; gap: .3rem; }
+  .pf-choix button { font: 500 .84rem var(--sans); color: var(--ink); background: var(--paper); border: 1px solid var(--line); border-radius: 999px; padding: .4rem .7rem; min-height: 36px; cursor: pointer; white-space: nowrap; }
+  .pf-choix button[aria-pressed="true"][data-v="0"] { background: #DCEBDD; border-color: #5E8F63; }
+  .pf-choix button[aria-pressed="true"][data-v="1"] { background: #F3E4C4; border-color: #A9844A; }
+  .pf-choix button[aria-pressed="true"][data-v="3"] { background: #F2D5D0; border-color: #A85B4F; }
+  .pf-choix button:focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; }
+  .pf-tout .pf-choix button { padding: .25rem .55rem; min-height: 30px; font-size: .78rem; }
+  .pf-suivi { position: sticky; bottom: 0; margin: 1rem -28px -24px; padding: .8rem 28px; background: var(--bg-2); border-top: 1px solid var(--line); display: flex; flex-wrap: wrap; gap: .6rem 1rem; align-items: center; justify-content: space-between; border-radius: 0 0 var(--r) var(--r); }
+  .pf-suivi .small { color: var(--muted); }
+  .pf-passe { text-align: center; padding: 2rem 1rem; background: var(--paper); border-radius: var(--r); }
+  .pf-passe .pf-gros { font-family: var(--serif); font-size: 1.6rem; margin: 0 0 .5rem; }
+  .pf-cols { display: grid; grid-template-columns: repeat(auto-fit, minmax(15rem, 1fr)); gap: .8rem; margin: 1rem 0; align-items: start; }
+  .pf-col { background: var(--paper); border-radius: var(--r); padding: .8rem .9rem; border-top: 5px solid var(--line); }
+  .pf-col.ca { border-top-color: var(--a); } .pf-col.cb { border-top-color: var(--b); } .pf-col.ct { border-top-color: var(--both, #9A8F80); }
+  .pf-col h4 { margin: 0 0 .1rem; font-size: 1rem; }
+  .pf-col .pf-tot { margin: 0 0 .5rem; color: var(--muted); font-size: .85rem; }
+  .pf-col ul { list-style: none; margin: 0; padding: 0; }
+  .pf-col li button { width: 100%; display: flex; gap: .5rem; justify-content: space-between; align-items: baseline; text-align: left; font: .9rem var(--sans); color: var(--ink); background: none; border: 0; border-bottom: 1px solid var(--line); padding: .45rem .1rem; cursor: pointer; }
+  .pf-col li button:hover { background: var(--bg-2); }
+  .pf-col li .h { color: var(--muted); font-size: .8rem; white-space: nowrap; font-variant-numeric: tabular-nums; }
+  .pf-col li .nv { font-size: .7rem; font-weight: 600; color: var(--ink); background: #F3E4C4; border-radius: 999px; padding: .05rem .4rem; margin-left: .3rem; }
+  .pf-col .vide { color: var(--muted); font-size: .88rem; }
+  .pf-confier { margin: 1rem 0 0; padding: 1rem 1.1rem; background: var(--paper); border-radius: var(--r); border-left: 5px solid var(--both, #9A8F80); }
+  .pf-confier h4 { margin: 0 0 .3rem; font-size: 1rem; }
+  .pf-confier p { margin: .3rem 0; }
+  .pf-partenaire { margin-top: .8rem; padding: .8rem; border: 2px dashed var(--line); border-radius: var(--r); color: var(--muted); font-size: .88rem; }
+  .prefs .reeq-effet { margin-top: 1rem; }
+  @media (max-width: 640px) { .prefs { padding: 20px 16px; } .pf-suivi { margin: 1rem -16px -20px; padding: .8rem 16px; } .pf-ligne { grid-template-columns: minmax(0, 1fr); } }
   @media (max-width: 640px) { .reeq { padding: 20px 18px; } .reeq-effet .ligne { grid-template-columns: 1fr auto; } .reeq-effet .bar { grid-column: 1 / -1; grid-row: 2; } }
   /* ===== Mouvement (25/11/2026) =====
      Sept lots, chacun sous une classe posée sur <html> par le script d'en-tête : m-hero, m-defil, m-ecran, m-quest, m-res,
@@ -1403,6 +1444,7 @@ try { if (location.hash.length < 2 && (/[?&]app=1/.test(location.search) || matc
         <div class="pro-txt" id="pro-txt"></div>
       </div>
       <div class="reeq" id="reeq" hidden></div>
+
       <h2 class="sec-titre" id="sec-parler">Talk it over together</h2>
       <div class="cmp-invite" id="cmp-invite" hidden></div>
       <div class="envoi" id="envoi-bloc">
@@ -2337,6 +2379,8 @@ try { if (location.hash.length < 2 && (/[?&]app=1/.test(location.search) || matc
   }
 
 
+  function renderPrefs() {}   // version anglaise : le module n'existe qu'en français (maquette du 20/12/2026)
+  // 
 
   /* ---------- chacun de son côté, puis on compare (11/11/2026) ---------- */
   // Réponses d'une personne à partir des lettres du lien, dans l'ordre du catalogue.
@@ -2518,6 +2562,7 @@ try { if (location.hash.length < 2 && (/[?&]app=1/.test(location.search) || matc
     txt += " A starting point for a conversation.";
     L.textContent = txt;
     renderReeq(r);
+    renderPrefs();
     renderCmp(r);
     renderComparer(r);
     renderPro(r);
@@ -2693,7 +2738,7 @@ try { if (location.hash.length < 2 && (/[?&]app=1/.test(location.search) || matc
     if (v !== null) S.proNR = false;
     document.getElementById("pro-saisie").classList.remove("manque");
     document.querySelectorAll(`input[data-pro=${i.dataset.pro}]`).forEach(j => { if (j !== i) j.value = v === null ? "" : v; });
-    if (S.ecran === 3) { const r = compute(); renderPro(r); renderComparer(r); renderReeq(r); const lt = document.getElementById("ligne-total"); if (lt) lt.innerHTML = ligneTotal(r); } save();
+    if (S.ecran === 3) { const r = compute(); renderPro(r); renderComparer(r); renderReeq(r); renderPrefs(); const lt = document.getElementById("ligne-total"); if (lt) lt.innerHTML = ligneTotal(r); } save();
   }));
   document.querySelectorAll("input[data-pro]").forEach(i => i.addEventListener("change", () => { if (window.__ga) gtag("event", "travail_paye_indique", { champ: S.ecran === 3 ? "compte" : "foyer" }); }));
 
@@ -2704,7 +2749,7 @@ try { if (location.hash.length < 2 && (/[?&]app=1/.test(location.search) || matc
     if (S.proNR) { S.proA = S.proB = null; document.querySelectorAll("input[data-pro]").forEach(i => { i.value = ""; }); }
     document.getElementById("pro-saisie").classList.remove("manque");
     if (window.__ga && S.proNR) gtag("event", "travail_paye_refuse");
-    if (S.ecran === 3) { const r = compute(); renderPro(r); renderComparer(r); renderReeq(r); const lt = document.getElementById("ligne-total"); if (lt) lt.innerHTML = ligneTotal(r); } save();
+    if (S.ecran === 3) { const r = compute(); renderPro(r); renderComparer(r); renderReeq(r); renderPrefs(); const lt = document.getElementById("ligne-total"); if (lt) lt.innerHTML = ligneTotal(r); } save();
   });
 
   // Revenus du foyer (demande du 12/10/2026) : une donnée annexe, affichée sur la page du compte seulement

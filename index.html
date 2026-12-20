@@ -366,7 +366,6 @@ try { if (location.hash.length < 2 && (/[?&]app=1/.test(location.search) || matc
   .repart .q { grid-column: 1 / -1; color: var(--muted); }
   .repart-bloc { grid-column: 1 / -1; }
   .repart-bloc .repart + .repart { margin-top: .35rem; }
-    color: var(--muted); text-decoration: underline; text-underline-offset: 3px; cursor: pointer; text-align: left; }
   .repart .pa { color: var(--a); font-weight: 600; white-space: nowrap; font-variant-numeric: tabular-nums; }
   .repart .pb { color: var(--b); font-weight: 600; white-space: nowrap; font-variant-numeric: tabular-nums; }
   .repart .d { text-align: right; }
@@ -2256,9 +2255,10 @@ try { if (location.hash.length < 2 && (/[?&]app=1/.test(location.search) || matc
   function regletteUne(t, st, quoi, onChange, titre, apres) {
     {
       // Sept crans, départ au centre (retour du 25/09/2026) : 50/50, puis 60/40, 75/25, 90/10 de chaque côté.
-      // Couple femme-homme : la femme à gauche, quel que soit l'ordre des prénoms ; sinon la personne 1 à gauche.
+      // La personne 1 à gauche, comme dans les boutons « Qui s'en occupe ? » (retour du 20/12/2026 ; avant, la
+      // femme passait à gauche dans un couple femme-homme, ce qui inversait les prénoms entre les boutons et la réglette).
       const CRANS = [10, 25, 40, 50, 60, 75, 90];   // part de la personne de gauche, du cran 0 au cran 6
-      const gaucheB = S.genreA === "h" && S.genreB === "f";
+      const gaucheB = false;
       const [ng, nd, cg, cd] = gaucheB ? [nomB(), nomA(), "pb", "pa"] : [nomA(), nomB(), "pa", "pb"];
       const pg = () => gaucheB ? 100 - partA(st, quoi) : partA(st, quoi);
       const cran = v => CRANS.reduce((m, c, i) => Math.abs(c - v) < Math.abs(CRANS[m] - v) ? i : m, 3);
@@ -2393,6 +2393,13 @@ try { if (location.hash.length < 2 && (/[?&]app=1/.test(location.search) || matc
     });
     return d;
   }
+  // Retour du 20/12/2026 : après une carte haute (réglettes), « Suivante » laissait l'écran sur le pied de page. On ramène
+  // le haut de la nouvelle carte à l'écran quand il en est sorti, sans bouger si elle est déjà visible.
+  function papHaut() {
+    const c = document.querySelector("#e2 .pap"); if (!c) return;
+    const r = c.getBoundingClientRect(), haut = Math.min(80, innerHeight * .1);
+    if (r.top < 0 || r.top > innerHeight * .5) scrollTo({ top: scrollY + r.top - haut, behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" });
+  }
   function renderUn(root) {
     const list = listePap(), n = list.length, e2 = document.getElementById("e2");
     PAP.i = Math.max(0, Math.min(PAP.i, n));
@@ -2431,7 +2438,7 @@ try { if (location.hash.length < 2 && (/[?&]app=1/.test(location.search) || matc
     const cats = visibleCats(), ci = cats.findIndex(c => c.id === t.cat);
     const dansFam = list.filter(x => x.cat === t.cat), fi = dansFam.findIndex(x => x.id === t.id);
     if (fi === 0) mesurePap("f:" + t.cat, t.cat);
-    const avance = () => { if (PAP.ajout) { PAP.ajout = null; PAP.i = listePap().length; } else PAP.i++; renderCatalogue(); update(); };
+    const avance = () => { if (PAP.ajout) { PAP.ajout = null; PAP.i = listePap().length; } else PAP.i++; renderCatalogue(); update(); papHaut(); };
     carte.innerHTML = `<div class="pap-haut"><span${fi === 0 ? ' class="neuve"' : ""}>${t.catNom}${fi === 0 ? ` · ${dansFam.length} tâche${dansFam.length > 1 ? "s" : ""}` : ` · ${fi + 1} sur ${dansFam.length}`}</span><span>encore ${Math.max(1, Math.round((n - PAP.i) * 12 / 60))} min</span></div>
       <div class="pap-prog"><i style="width:${100 * PAP.i / n}%"></i></div>${PAP.i === 0 ? `<p class="pap-note">${n} tâches. Vous pouvez vous arrêter et reprendre ici depuis cet appareil.</p>` : ""}
       <h3 class="pap-nom">${t.nom}</h3>${t.aide ? `<p class="pap-aide">${t.aide}</p>` : `<p class="pap-aide"></p>`}
@@ -2455,7 +2462,7 @@ try { if (location.hash.length < 2 && (/[?&]app=1/.test(location.search) || matc
     const nav = document.createElement("div"); nav.className = "pap-nav";
     nav.innerHTML = `<button type="button" class="lien" ${PAP.i ? "" : "disabled"}>← Précédente</button><span class="astuce">Clavier : 1 à 4 pour répondre, Entrée pour continuer</span><button type="button" class="btn" ${st.fait ? "" : "disabled"}>${st.pense === null && st.fait ? "Continuer" : "Suivante"}</button>`;
     const [prec, , suiv] = nav.children;
-    prec.addEventListener("click", () => { PAP.i--; renderCatalogue(); });
+    prec.addEventListener("click", () => { PAP.i--; renderCatalogue(); papHaut(); });
     suiv.addEventListener("click", avance);
     carte.appendChild(nav); M.apres(carte);
   }
@@ -3315,13 +3322,13 @@ td.o{text-align:center;font-size:16px}td.o.a{color:#1F6F6B}td.o.b{color:#645195}
   // Revenus du foyer (demande du 12/10/2026) : une donnée annexe, affichée sur la page du compte seulement
   // (ni dans les images à partager, ni dans l'étude). La règle proposée pour le budget commun est la participation
   // au prorata des revenus : la part de chacun dans les dépenses communes est sa part dans les revenus du foyer.
-  // Réglette de 0 à 100 % par pas de 5 ; couple femme-homme : la femme à gauche, comme les réglettes « les deux ».
+  // Réglette de 0 à 100 % par pas de 5 ; la personne 1 à gauche, comme les réglettes « les deux » (20/12/2026).
   // Masqué le 13/10/2026 (décision interne) : le bloc reste dans la page avec l'attribut hidden ; pour le remettre,
   // passer AFFICHER_REVENUS à true. Le champ 11 du lien continue d'être lu et écrit.
   const AFFICHER_REVENUS = false;
   document.getElementById("budget").hidden = !AFFICHER_REVENUS;
   function renderBudget(r) {
-    const gaucheB = S.genreA === "h" && S.genreB === "f";
+    const gaucheB = false;
     const [ng, nd, cg, cd] = gaucheB ? [nomB(), nomA(), "pb", "pa"] : [nomA(), nomB(), "pa", "pb"];
     const box = document.getElementById("budget-reglette"), inp = document.getElementById("budget-range");
     const sg = box.querySelector(".g"), sd = box.querySelector(".d"), txt = document.getElementById("budget-txt");
@@ -3353,7 +3360,7 @@ td.o{text-align:center;font-size:16px}td.o.a{color:#1F6F6B}td.o.b{color:#645195}
   {
     const inp = document.getElementById("budget-range");
     inp.addEventListener("input", () => {
-      const vg = +inp.value * 5, gaucheB = S.genreA === "h" && S.genreB === "f";
+      const vg = +inp.value * 5, gaucheB = false;
       S.revA = gaucheB ? 100 - vg : vg; renderBudget(compute()); save();
     });
     inp.addEventListener("change", () => { if (window.__ga) gtag("event", "revenus_regles"); });

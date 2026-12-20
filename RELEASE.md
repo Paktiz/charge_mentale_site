@@ -8,7 +8,9 @@ Jamais de commit/push direct sur `main`. Toute modif → branche + PR. `main` pr
 ## Flow
 1. `git checkout main && git pull --ff-only` puis `git checkout -b feat/…`.
 2. **Vérif locale** : console propre ; les trois écrans se traversent (prénoms, qui fait quoi, compte) ; export Excel téléchargé ; responsive mobile et desktop ; **bump cache-bust** `?v=AAAAMMJJx` sur `catalogue.js` et `fonts/fonts.css` s'ils changent.
-3. `git push -u origin feat/…` puis ouvrir la PR. Feu vert du responsable du site avant merge.
+3. `git push -u origin feat/…` puis ouvrir la PR. **Préprod** : lancer le workflow `preprod` du dépôt
+   [Paktiz/qyp-preprod](https://github.com/Paktiz/qyp-preprod) avec le nom de la branche, et donner le lien
+   https://preprod.quiypense.org avec la PR. Feu vert du responsable du site avant merge.
 4. Merge `main` → l'Action Pages déploie ; run **vert**.
    Réglage requis : Settings > Pages > Source = **GitHub Actions** (pas « Deploy from a branch », qui publie tout le dépôt, README, RELEASE et tools compris).
 5. **Smoke test prod** : https://quiypense.org/ → la page charge avec les polices, un compte complet jusqu'à l'export.
@@ -31,4 +33,7 @@ git checkout -b fix/<slug> origin/main && git cherry-pick <sha>
 Prévention à l'échelle du repo : **`delete_branch_on_merge` activé** (Settings, ou `gh api -X PATCH repos/<owner>/<repo> -f delete_branch_on_merge=true`), pour qu'aucune branche ne survive à sa PR.
 
 ## Notes
-Pas de staging natif (Pages ne sert que `main`) → branche + vérif locale = pré-prod. Rien de sensible dans ce repo public : pas de données de foyer, pas de clé, pas de business.
+Préprod depuis le 20/12/2026 : https://preprod.quiypense.org, servie par le dépôt public `Paktiz/qyp-preprod`
+(une seule branche à la fois, le dernier déploiement gagne, bandeau en bas de page). La copie y est neutralisée :
+adresses quiypense.org réécrites en preprod.quiypense.org (liens, partage, PWA), aucune copie vers l'étude, aucun appel
+n8n, pas de Google Analytics, anti-robot en clé de test, `noindex`. Elle remplace l'aperçu en artifact claude.ai. Rien de sensible dans ce repo public : pas de données de foyer, pas de clé, pas de business.

@@ -2671,7 +2671,7 @@ try { if (location.hash.length < 2 && (/[?&]app=1/.test(location.search) || matc
   if (document.getElementById("prefs")) document.getElementById("prefs").addEventListener("submit", e => {
     if (e.target.id !== "pf-app-form") return; e.preventDefault();
     const m = e.target.email.value.trim(); if (!m) return;
-    pfInteret("prevenir", "app", m); pfGa("app_prevenir", { choix: PF.app }); PF.app = "prevenu"; renderPrefs();
+    pfInteret("prevenir", "app", m); pfGa("app_prevenir", { choix: PF.app, origine: "app-" + PF.app }); PF.app = "prevenu"; renderPrefs();
   });
   if (document.getElementById("prefs")) document.getElementById("prefs").addEventListener("click", e => {
     const ext = e.target.closest("[data-pf-soutenir],[data-pf-amis]");
@@ -2706,7 +2706,7 @@ try { if (location.hash.length < 2 && (/[?&]app=1/.test(location.search) || matc
     else if (act === "bouge") { const id = b.dataset.id, p = PF.place[id]; PF.place[id] = p === "a" ? "b" : p === "b" ? "tour" : "a"; redessine(); }
     else if (act === "auto") { PF.place = { ...PF.auto }; redessine(); }
     else if (act === "refaire") { PF.etape = "intro"; PF.notes = { a: {}, b: {} }; PF.place = null; PF.distant = false; PF.envoye = false; pfPas(); redessine(); haut(); }
-    else if (act === "app") { PF.app = b.dataset.choix; pfInteret("app", PF.app); pfGa("app_interet", { choix: PF.app }); redessine(); }
+    else if (act === "app") { PF.app = b.dataset.choix; pfInteret("app", PF.app); pfGa("app_interet", { choix: PF.app, origine: "app-" + PF.app }); redessine(); }
     else if (act === "garder") { PF.garder = !PF.garder; pfGa("preferences_garder"); redessine(); }
     else if (act === "pmail") { pfGa("preferences_mail"); location.href = "mailto:?subject=" + encodeURIComponent("Notre répartition (Qui y pense ?)") + "&body=" + encodeURIComponent(pfTexte()); }
     else if (act === "fichier") { pfGa("preferences_fichier"); const u = URL.createObjectURL(new Blob([pfTexte()], { type: "text/plain;charset=utf-8" })), l = document.createElement("a"); l.href = u; l.download = "notre-repartition.txt"; document.body.appendChild(l); l.click(); l.remove(); setTimeout(() => URL.revokeObjectURL(u), 2000); }
@@ -2728,16 +2728,19 @@ try { if (location.hash.length < 2 && (/[?&]app=1/.test(location.search) || matc
     const moi = qui === "b" ? "b" : "a", deux = !!S.cmp || qui === "2" || !!PF.ensemble, reparti = PF.etape === "prop" && !!PF.place;
     return { moi, autre: moi === "a" ? nomB() : nomA(), deux, reparti, possible: pfTaches().length >= 4, pas: !deux ? 2 : !reparti ? 3 : 4 };
   }
-  async function suiteInviter(e) {
+  // Mesure (20/12/2026) : comparer_invite au clic, avec son origine (carte « Et maintenant ? » ou barre du bas) ;
+  // comparer_envoye quand le lien est vraiment parti (partage natif mené au bout, ou lien copié).
+  async function suiteInviter(e, origine) {
     const ok = document.getElementById("suite-ok"), url = location.origin + location.pathname + "?comparer=" + e.moi + "#" + encode();
-    if (window.__ga) gtag("event", "comparer_invite");
-    try { if (navigator.share) { await navigator.share({ title: "Qui y pense ?", text: "À ton tour de répondre, de ton côté. On compare après.", url }); return; } } catch (x) { if (x && x.name === "AbortError") return; }
-    try { await navigator.clipboard.writeText(url); ok.textContent = `Lien copié : envoyez-le à ${e.autre}.`; } catch (x) { ok.textContent = url; }
+    pfGa("comparer_invite", { origine });
+    try { if (navigator.share) { await navigator.share({ title: "Qui y pense ?", text: "À ton tour de répondre, de ton côté. On compare après.", url }); pfGa("comparer_envoye", { canal: "natif", origine }); return; } } catch (x) { if (x && x.name === "AbortError") return; }
+    try { await navigator.clipboard.writeText(url); ok.textContent = `Lien copié : envoyez-le à ${e.autre}.`; pfGa("comparer_envoye", { canal: "copie", origine }); } catch (x) { ok.textContent = url; }
     ok.hidden = false;
   }
-  function suiteAction() {
+  function suiteAction(origine) {
     const e = suiteEtat(), pas = e.pas === 3 && !e.possible ? 4 : e.pas;
-    if (pas === 2) suiteInviter(e); else if (pas === 3) { pfGa("preferences_ouvert"); pfOuvrir(); } else document.getElementById("sauver").click();
+    pfGa("suite_clic", { origine: origine + "-" + (pas === 2 ? "inviter" : pas === 3 ? "repartir" : "sauvegarder") });
+    if (pas === 2) suiteInviter(e, origine); else if (pas === 3) { pfGa("preferences_ouvert"); pfOuvrir(); } else document.getElementById("sauver").click();
   }
   function renderSuite() {
     const box = document.getElementById("suite"); if (!box) return;
@@ -2787,11 +2790,11 @@ try { if (location.hash.length < 2 && (/[?&]app=1/.test(location.search) || matc
     document.querySelectorAll('#sec-nav button').forEach(b => { if (["parcat", "sec-parler", "comparer", "affiner"].includes(b.dataset.vers)) b.remove(); });
     document.getElementById("suite").addEventListener("click", e => {
       const b = e.target.closest("[data-suite]"); if (!b) return;
-      if (b.dataset.suite === "action") suiteAction();
-      else if (b.dataset.suite === "ensemble") { PF.ensemble = true; renderSuite(); }
-      else if (b.dataset.suite === "revoir") pfOuvrir();
+      if (b.dataset.suite === "action") suiteAction("carte");
+      else if (b.dataset.suite === "ensemble") { pfGa("suite_clic", { origine: "carte-ensemble" }); PF.ensemble = true; renderSuite(); }
+      else if (b.dataset.suite === "revoir") { pfGa("suite_clic", { origine: "carte-revoir" }); pfOuvrir(); }
     });
-    document.getElementById("barre-envoyer").addEventListener("click", e => { if (e.currentTarget.dataset.mode === "suite") { e.stopImmediatePropagation(); suiteAction(); } }, true);
+    document.getElementById("barre-envoyer").addEventListener("click", e => { if (e.currentTarget.dataset.mode === "suite") { e.stopImmediatePropagation(); suiteAction("barre"); } }, true);
     // Un bouton de section qui vise un volet fermé l'ouvre d'abord.
     document.getElementById("sec-nav").addEventListener("click", e => { const b = e.target.closest("button[data-vers]"), c = b && document.getElementById(b.dataset.vers), d = c && c.closest("details"); if (d) d.open = true; }, true);
   }
@@ -2849,9 +2852,9 @@ try { if (location.hash.length < 2 && (/[?&]app=1/.test(location.search) || matc
       barre.dataset.mode = "inviter"; barre.textContent = `Inviter ${autre}`; barreTxt.textContent = `Et selon ${autre} ?`;
       inv.querySelector("#cmp-inviter").addEventListener("click", async () => {
         const url = location.origin + location.pathname + "?comparer=" + moi + "#" + encode(), ok = inv.querySelector("#cmp-ok");
-        if (window.__ga) gtag("event", "comparer_invite");
-        try { if (navigator.share) { await navigator.share({ title: "Qui y pense ?", text: "À ton tour de répondre, de ton côté. On compare après.", url }); return; } } catch (e) { if (e && e.name === "AbortError") return; }
-        try { await navigator.clipboard.writeText(url); ok.textContent = `Lien copié : envoyez-le à ${autre}.`; } catch (e) { ok.textContent = url; }
+        if (window.__ga) gtag("event", "comparer_invite", { origine: "bloc" });
+        try { if (navigator.share) { await navigator.share({ title: "Qui y pense ?", text: "À ton tour de répondre, de ton côté. On compare après.", url }); if (window.__ga) gtag("event", "comparer_envoye", { canal: "natif", origine: "bloc" }); return; } } catch (e) { if (e && e.name === "AbortError") return; }
+        try { await navigator.clipboard.writeText(url); ok.textContent = `Lien copié : envoyez-le à ${autre}.`; if (window.__ga) gtag("event", "comparer_envoye", { canal: "copie", origine: "bloc" }); } catch (e) { ok.textContent = url; }
         ok.hidden = false;
       });
       return;

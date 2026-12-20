@@ -2530,6 +2530,8 @@ try { if (location.hash.length < 2 && (/[?&]app=1/.test(location.search) || matc
   function pfEcran(ouvert) {
     const e3 = document.getElementById("e3"), e4 = document.getElementById("e4"); if (!e4) return;
     e3.classList.toggle("actif", !ouvert); e4.classList.toggle("actif", ouvert);
+    // Adresse propre au parcours (retour du 20/12/2026 : rafraîchir faisait tout perdre) : ?repartir, retirée en revenant.
+    try { const u = new URL(location.href); if (ouvert) u.searchParams.set("repartir", "1"); else { u.searchParams.delete("repartir"); u.searchParams.delete("prefs"); } history.replaceState(history.state, "", u.pathname + u.search + u.hash); } catch (x) {}
     document.getElementById("barre-partage").classList.toggle("on", !ouvert);
     const f4 = document.querySelector('#fil span[data-n="4"]'), f3 = document.querySelector('#fil span[data-n="3"]');
     if (f4) { document.getElementById("fil").classList.toggle("pf", ouvert); f4.hidden = !ouvert; f4.classList.toggle("on", ouvert); f3.classList.toggle("on", !ouvert); f3.classList.toggle("fait", ouvert); }
@@ -2612,7 +2614,24 @@ td.o{text-align:center;font-size:16px}td.o.a{color:#1F6F6B}td.o.b{color:#645195}
       pfGa("preferences_lien_ouvert"); pfOuvrir();
     }, 500);
   })();
+  // Le parcours est gardé sur l'appareil (jamais envoyé), par foyer : rafraîchir ou revenir plus tard reprend où on en était.
+  function pfCle() { return "repartir:" + location.pathname + ":" + (S.foyer || encode().slice(0, 200)); }
+  let pfRepris = false;   // rien n'est écrit avant d'avoir relu l'état gardé (sinon le premier rendu l'écrase)
+  function pfSauver() { if (!pfRepris) return; try { localStorage.setItem(pfCle(), JSON.stringify({ t: Date.now(), etape: PF.etape, qui: PF.qui, premier: PF.premier, fam: PF.fam, ensemble: PF.ensemble, distant: PF.distant, envoye: PF.envoye, app: PF.app, notes: PF.notes, place: PF.place, auto: PF.auto })); } catch (x) {} }
+  (function pfReprise() {
+    if (!document.getElementById("e4") || new URLSearchParams(location.search).get("prefs")) { pfRepris = true; return; }
+    const ouvrir = new URLSearchParams(location.search).has("repartir");
+    let n = 0; const iv = setInterval(() => {
+      if (++n > 120) { pfRepris = true; return clearInterval(iv); }
+      if (S.ecran !== 3 || !document.getElementById("e3").classList.contains("actif")) return;
+      clearInterval(iv); pfRepris = true;
+      let v = null; try { v = JSON.parse(localStorage.getItem(pfCle()) || "null"); } catch (x) {}
+      if (v && v.notes) { for (const k of ["etape", "qui", "premier", "fam", "ensemble", "distant", "envoye", "app", "notes", "place", "auto"]) if (v[k] !== undefined) PF[k] = v[k]; }
+      if (ouvrir) pfOuvrir(); else if (v && v.notes) renderSuite();
+    }, 250);
+  })();
   function renderPrefs() {
+    setTimeout(pfSauver, 0);
     renderSuite();
     const r = compute({ tous: true });
     const box = document.getElementById("prefs"); if (!box || !pfOuvert()) return;

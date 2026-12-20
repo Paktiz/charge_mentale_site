@@ -1073,6 +1073,8 @@ try { if (location.hash.length < 2 && (/[?&]app=1/.test(location.search) || matc
   .pf-bof { margin: .6rem 0 0; }
   .pf-passe { text-align: center; padding: 3rem 1rem; background: var(--bg-2); border-radius: var(--r); }
   .pf-passe .pf-gros { font-family: var(--serif); font-size: 1.7rem; margin: 0 0 .5rem; }
+  .pf-distant { margin: 1.2rem 0 0; padding: 1.1rem 1.2rem; border: 1px solid var(--line); border-radius: var(--r); }
+  .pf-distant p { margin: .3rem 0 0; color: var(--muted); } .pf-distant .pf-actions { margin: .8rem 0; }
   .pf-aide { margin: 1.4rem 0 0; }
   .pf-cols { display: grid; grid-template-columns: repeat(auto-fit, minmax(15rem, 1fr)); gap: .8rem; margin: .5rem 0 1rem; align-items: start; }
   .pf-col { background: var(--paper); border-radius: var(--r); padding: .8rem .9rem; border-top: 5px solid var(--line); }
@@ -1576,7 +1578,7 @@ try { if (location.hash.length < 2 && (/[?&]app=1/.test(location.search) || matc
 <!-- en:retirer -->
   <!-- ÉCRAN 4 : répartir autrement, un parcours à part (20/12/2026) -->
   <div class="ecran" id="e4">
-    <section><div class="prefs" id="prefs" aria-labelledby="prefs-titre"></div></section>
+    <section><div class="prefs" id="prefs" aria-labelledby="prefs-titre"></div><div id="cf-prefs"></div></section>
   </div>
 <!-- /en:retirer -->
 
@@ -2456,7 +2458,7 @@ try { if (location.hash.length < 2 && (/[?&]app=1/.test(location.search) || matc
   // indiqué) et de la charge mentale. Une tâche se donne entière, la faire et y penser. Ce que les deux n'aiment pas se
   // fait chacun son tour. Les notes restent dans cette page : ni dans le lien, ni dans la copie de l'étude (maquette V1).
   // Détail : docs/propositions/qui-prefere-quoi.md du dépôt privé.
-  const PF = { etape: "intro", qui: "a", premier: "a", fam: 0, ensemble: false, ouv: {}, notes: { a: {}, b: {} }, place: null, auto: null };
+  const PF = { etape: "intro", qui: "a", premier: "a", fam: 0, ensemble: false, distant: false, envoye: false, ouv: {}, notes: { a: {}, b: {} }, place: null, auto: null };
   const PF_VAL = [[0, "Ça me va"], [1, "Bof"], [3, "Je n'aime pas"]];
   const PF_DOMICILE = new Set(["menage", "linge", "maison", "enfants-quotidien"]);   // ce qu'un service à la personne reprend
   function pfNom(k) { return k === "a" ? nomA() : nomB(); }
@@ -2465,7 +2467,7 @@ try { if (location.hash.length < 2 && (/[?&]app=1/.test(location.search) || matc
     return allTasks().map(t => ({ t, st: S.t[t.id] })).filter(x => x.st && (x.st.fait === "a" || x.st.fait === "b" || x.st.fait === "both"))
       .map(x => ({ ...x, h: hj(x.st, x.t.id), m: poids(x.st) }));
   }
-  function pfGa(nom) { if (window.__ga) gtag("event", nom); }
+  function pfGa(nom, p) { if (window.__ga) gtag("event", nom, p || {}); }
   function pfNote(k, id) { const v = PF.notes[k][id]; return v === undefined ? 1 : v; }   // sans réponse : « bof »
   // Totaux d'une répartition : heures par jour et charge mentale pondérée de chacun.
   function pfTotaux(ts, place) {
@@ -2524,9 +2526,51 @@ try { if (location.hash.length < 2 && (/[?&]app=1/.test(location.search) || matc
     if (f4) { document.getElementById("fil").classList.toggle("pf", ouvert); f4.hidden = !ouvert; f4.classList.toggle("on", ouvert); f3.classList.toggle("on", !ouvert); f3.classList.toggle("fait", ouvert); }
     if (ouvert) { renderPrefs(); scrollTo(0, 0); } else { renderSuite(); const s = document.getElementById("suite"); if (s) s.scrollIntoView({ block: "start" }); }
   }
-  function pfOuvrir() { if (pfOuvert()) return; try { history.pushState({ pf: 1 }, "", location.href); } catch (e) {} pfEcran(true); }
-  function pfFermer() { if (!pfOuvert()) return; if (history.state && history.state.pf) history.back(); else pfEcran(false); }
-  addEventListener("popstate", () => { if (pfOuvert()) pfEcran(false); });
+  // Chaque étape pose une entrée d'historique : le retour du navigateur ramène à l'étape d'avant, pas au résultat.
+  function pfPas() { try { history.pushState({ pf: { etape: PF.etape, qui: PF.qui, fam: PF.fam } }, "", location.href); } catch (e) {} }
+  function pfOuvrir() { if (pfOuvert()) return; pfEcran(true); pfPas(); }
+  function pfFermer() { if (!pfOuvert()) return; pfEcran(false); try { history.pushState(null, "", location.href); } catch (e) {} }
+  addEventListener("popstate", e => {
+    const p = e.state && e.state.pf;
+    if (!p || S.ecran !== 3) { if (pfOuvert()) pfEcran(false); return; }
+    PF.etape = p.etape; PF.qui = p.qui; PF.fam = p.fam;
+    if (pfOuvert()) { renderPrefs(); scrollTo(0, 0); } else pfEcran(true);
+  });
+  // Préférences d'une personne, un caractère par tâche dans l'ordre du lien : 0, 1, 3, 9 sans réponse, tiret si le foyer ne la fait pas.
+  function pfChaine(k) { const dans = new Set(pfTaches().map(x => x.t.id)); return ordreLien().map(id => !dans.has(id) ? "-" : PF.notes[k][id] === undefined ? "9" : String(PF.notes[k][id])).join(""); }
+  // Lien pour que l'autre réponde de son côté (20/12/2026) : le résultat, plus les préférences déjà données, codées
+  // (illisibles à l'œil, pas chiffrées : la page confidentialité le dit). Aucun serveur, comme le reste.
+  function pfLien() { const k = PF.premier; return location.origin + location.pathname + "?prefs=" + encodeURIComponent(btoa(k + pfChaine(k)).replace(/=+$/, "")) + "#" + encode(); }
+  function pfTexte() { const ts = pfTaches(), l = k => ts.filter(x => PF.place[x.t.id] === k).map(x => "- " + x.t.nom).join("\n") || "- (rien)";
+    return `Notre répartition (Qui y pense ?)\n\nPlutôt pour ${nomA()} :\n${l("a")}\n\nPlutôt pour ${nomB()} :\n${l("b")}\n\nChacun son tour :\n${l("tour")}\n`; }
+  // Copie pour l'étude : les préférences de chacun et le partage proposé, sans prénom, quand la proposition s'affiche.
+  function pfEtude() {
+    if (PF.envoye || !/^https:/.test(ETUDE_URL)) return;
+    PF.envoye = true;
+    const dans = new Set(pfTaches().map(x => x.t.id));
+    let sid = ""; try { sid = (JSON.parse(sessionStorage.getItem("etude-maj") || "null") || {}).sid || ""; } catch (e) {}
+    const data = new URLSearchParams({ type: "prefs", session: sid, foyer: S.foyer || "", catalogue: C.version || "", premier: PF.premier, mode: PF.distant ? "distant" : "meme",
+      genre_a: S.genreA, genre_b: S.genreB, notes_a: pfChaine("a"), notes_b: pfChaine("b"),
+      repartition: ordreLien().map(id => !dans.has(id) || !PF.auto[id] ? "-" : PF.auto[id] === "tour" ? "t" : PF.auto[id]).join(""),
+      langue: "fr", source: new URLSearchParams(location.search).get("utm_source") || "", page: location.origin + location.pathname });
+    avecTurnstile(err => { if (err) return;
+      window.turnstile.render("#cf-prefs", { sitekey: TURNSTILE_SITEKEY, action: "prefs", language: "fr", theme: "light", size: "flexible", appearance: "interaction-only",
+        callback: t => { data.set("cf-turnstile-response", t); try { fetch(ETUDE_URL, { method: "POST", body: data, keepalive: true, mode: "no-cors", credentials: "omit" }).catch(() => {}); } catch (e) {} pfGa("preferences_etude"); } }); });
+  }
+  // Arrivée par le lien envoyé : on attend le résultat affiché, puis on ouvre le parcours au tour de la seconde personne.
+  (function pfArrivee() {
+    const v = new URLSearchParams(location.search).get("prefs"); if (!v || !document.getElementById("e4")) return;
+    let t; try { t = atob(v); } catch (e) { return; }
+    if (!/^[ab][0139-]{4,120}$/.test(t)) return;
+    let n = 0; const iv = setInterval(() => {
+      if (++n > 600) return clearInterval(iv);
+      if (S.ecran !== 3 || !document.getElementById("e3").classList.contains("actif") || document.querySelector(".modale:not([hidden])")) return;
+      clearInterval(iv);
+      const k = t[0]; PF.premier = k; PF.qui = pfAutre(k); PF.notes = { a: {}, b: {} }; PF.place = null; PF.distant = true; PF.etape = "passe";
+      ordreLien().forEach((id, i) => { const c = t[i + 1]; if (c === "0" || c === "1" || c === "3") PF.notes[k][id] = +c; });
+      pfGa("preferences_lien_ouvert"); pfOuvrir();
+    }, 500);
+  })();
   function renderPrefs() {
     renderSuite();
     const r = compute({ tous: true });
@@ -2555,9 +2599,16 @@ try { if (location.hash.length < 2 && (/[?&]app=1/.test(location.search) || matc
         <p class="small muted pf-bof">Sans réponse, on retient «&nbsp;Bof&nbsp;».</p>`;
     } else if (PF.etape === "passe") {
       const k = PF.qui;
-      html += `<div class="pf-passe"><p class="pf-gros">Passez le téléphone à ${Q(k)}</p><p class="muted">Les réponses de ${pfNom(pfAutre(k))} sont cachées.</p><button class="btn" type="button" data-pf="go">Je suis ${pfNom(k)}, je commence</button></div>`;
+      const autre = pfNom(pfAutre(k));
+      html += PF.distant
+        ? `<div class="pf-passe"><p class="pf-gros">${Q(k)}, à vous</p><p class="muted">${autre} a déjà dit ce qui lui pèse, sans que vous le voyiez. Deux minutes pour faire de même, et le site propose un partage.</p><button class="btn" type="button" data-pf="go">Je suis ${pfNom(k)}, je commence</button></div>`
+        : `<div class="pf-passe"><p class="pf-gros">Passez le téléphone à ${Q(k)}</p><p class="muted">Les réponses de ${autre} sont cachées.</p><button class="btn" type="button" data-pf="go">Je suis ${pfNom(k)}, je commence</button></div>
+        <div class="pf-distant"><h3>${pfNom(k)} n'est pas à côté&nbsp;?</h3><p>Envoyez-lui le lien&nbsp;: ${pfNom(k)} répond de son côté, quand il y a deux minutes, et voit le partage proposé.</p>
+        <div class="pf-actions"><button class="btn secondary" type="button" data-pf="wa">WhatsApp</button>${matchMedia("(pointer: coarse)").matches ? `<button class="btn secondary" type="button" data-pf="sms">SMS</button>` : ""}<button class="btn secondary" type="button" data-pf="mail">E-mail</button><button class="btn secondary" type="button" data-pf="lien">Copier le lien</button></div>
+        <p class="small" id="pf-lien-ok" hidden></p><p class="small muted">Le lien contient vos réponses sous une forme codée&nbsp;: elles ne s'affichent pas chez ${pfNom(k)}.</p></div>
+        <p class="small pf-liens"><button class="pf-lien" type="button" data-pf="revenir">Je suis ${autre}, revenir à mes réponses</button></p>`;
     } else {
-      if (!PF.place) { PF.auto = pfRepartir(ts); PF.place = { ...PF.auto }; pfGa("preferences_proposition"); }
+      if (!PF.place) { PF.auto = pfRepartir(ts); PF.place = { ...PF.auto }; pfGa("preferences_proposition"); pfEtude(); }
       for (const x of ts) if (!PF.place[x.t.id]) PF.place[x.t.id] = "a";   // tâche ajoutée entre-temps
       const t1 = pfTotaux(ts, PF.place), h0 = r.a.h + r.b.h, m0 = r.a.m + r.b.m, pr = proRetenu();
       const subis = ts.filter(x => { const p = PF.place[x.t.id]; return p !== "tour" && pfNote(p, x.t.id) === 3; });
@@ -2587,10 +2638,10 @@ try { if (location.hash.length < 2 && (/[?&]app=1/.test(location.search) || matc
         html += `<div class="pf-confier"><h3>Ou les confier à quelqu'un</h3><p>Ni l'un ni l'autre n'aime ${liste}&nbsp;: ${hm(hs, hs >= 10)} par semaine en tout. Une aide à domicile peut les reprendre, et la moitié du coût revient en crédit d'impôt.</p><p><a href="guides/cout-heure-aide-a-domicile/" data-lien="prefs-aide" target="_blank" rel="noopener">Ce que coûte vraiment une heure d'aide à domicile</a> · <a href="guides/cesu-prefinance/" data-lien="prefs-cesu" target="_blank" rel="noopener">le CESU préfinancé</a></p>`
           + (window.PREPROD ? `<div class="pf-partenaire">Préprod : emplacement prévu pour l'offre d'un partenaire (parcours service à domicile), affiché seulement ici, avec la mention « partenaire », et seulement quand une tâche de son périmètre n'est voulue par personne.</div>` : "") + `</div>`;
       }
-      html += `<div class="pf-actions"><button class="btn" type="button" data-pf="copier">Copier ce partage</button><button class="btn secondary" type="button" data-pf="fermer">Revenir au résultat</button></div><p class="small muted" id="pf-copie" hidden>Copié. Collez-le dans votre conversation ou une note.</p>
+      html += `<div class="pf-actions">${PF.distant ? `<button class="btn" type="button" data-pf="partager">Envoyer ce partage à ${pfNom(PF.premier)}</button><button class="btn secondary" type="button" data-pf="copier">Copier</button>` : `<button class="btn" type="button" data-pf="copier">Copier ce partage</button>`}<button class="btn secondary" type="button" data-pf="fermer">Revenir au résultat</button></div><p class="small muted" id="pf-copie" hidden>Copié. Collez-le dans votre conversation ou une note.</p>
         <p class="small pf-liens"><button class="pf-lien" type="button" data-pf="auto">Revenir à la proposition</button> · <button class="pf-lien" type="button" data-pf="refaire">Refaire les préférences</button> · <a href="blog/parler-repartition-couple.html" data-lien="parler-prefs" target="_blank" rel="noopener">En parler sans dispute</a></p>`;
     }
-    html += `<small class="note">Vos réponses restent sur cette page&nbsp;: elles ne partent ni dans le lien du résultat, ni dans l'étude.</small>`;
+    html += `<small class="note">L'autre ne voit jamais vos réponses, seulement le partage proposé. Elles rejoignent la copie anonymisée de l'étude, sans prénom, comme votre résultat.</small>`;
     box.innerHTML = html;
   }
   if (document.getElementById("prefs")) document.getElementById("prefs").addEventListener("click", e => {
@@ -2599,24 +2650,38 @@ try { if (location.hash.length < 2 && (/[?&]app=1/.test(location.search) || matc
     document.querySelectorAll("#prefs details[data-col]").forEach(d => { PF.ouv[d.dataset.col] = d.open; });
     const redessine = () => renderPrefs();
     if (act === "fermer") pfFermer();
-    else if (act === "debut") { PF.premier = PF.qui = b.dataset.k; PF.notes = { a: {}, b: {} }; PF.place = null; PF.fam = 0; PF.etape = "note"; redessine(); haut(); }
+    else if (act === "debut") { PF.premier = PF.qui = b.dataset.k; PF.notes = { a: {}, b: {} }; PF.place = null; PF.fam = 0; PF.distant = false; PF.envoye = false; PF.etape = "note"; pfPas(); redessine(); haut(); }
     else if (act === "note") { PF.notes[PF.qui][b.dataset.id] = +b.dataset.v; redessine(); }
     else if (act === "fam") { pfTaches().filter(x => x.t.cat === b.dataset.cat).forEach(x => { PF.notes[PF.qui][x.t.id] = +b.dataset.v; }); redessine(); }
-    else if (act === "prec") { if (PF.fam > 0) PF.fam--; else PF.etape = "intro"; redessine(); haut(); }
+    else if (act === "prec") { if (PF.fam > 0) PF.fam--; else PF.etape = "intro"; pfPas(); redessine(); haut(); }
     else if (act === "suiv") {
       if (PF.fam < pfCats(pfTaches()).length - 1) PF.fam++;
       else if (PF.qui === PF.premier) { PF.qui = pfAutre(PF.qui); PF.etape = "passe"; }
       else { PF.etape = "prop"; PF.place = null; }
-      redessine(); haut(); }
-    else if (act === "go") { PF.etape = "note"; PF.fam = 0; pfGa("preferences_personne2"); redessine(); haut(); }
+      pfPas(); redessine(); haut(); }
+    else if (act === "go") { PF.etape = "note"; PF.fam = 0; pfGa("preferences_personne2"); pfPas(); redessine(); haut(); }
+    else if (act === "revenir") { PF.qui = PF.premier; PF.etape = "note"; PF.fam = pfCats(pfTaches()).length - 1; pfPas(); redessine(); haut(); }
+    else if (act === "lien" || act === "mail" || act === "wa" || act === "sms") {
+      const url = pfLien(), autre = pfNom(PF.qui), ok = document.getElementById("pf-lien-ok"), enc = encodeURIComponent, txt = "J'ai dit ce qui me pèse dans les tâches de la maison, à ton tour, de ton côté. Deux minutes, et le site nous propose un partage.";
+      pfGa("preferences_lien", { canal: act === "lien" ? "copie" : act });
+      if (act === "mail") { location.href = "mailto:?subject=" + enc("À ton tour : ce qui te pèse à la maison") + "&body=" + enc(txt + "\n\n" + url); return; }
+      if (act === "sms") { location.href = "sms:?&body=" + enc(txt + " " + url); return; }
+      if (act === "wa") { window.open("https://wa.me/?text=" + enc(txt + " " + url), "_blank", "noopener"); return; }
+      (async () => {
+        try { await navigator.clipboard.writeText(url); ok.textContent = `Lien copié : envoyez-le à ${autre}.`; } catch (x) { ok.textContent = url; }
+        ok.hidden = false;
+      })();
+    }
     else if (act === "bouge") { const id = b.dataset.id, p = PF.place[id]; PF.place[id] = p === "a" ? "b" : p === "b" ? "tour" : "a"; redessine(); }
     else if (act === "auto") { PF.place = { ...PF.auto }; redessine(); }
-    else if (act === "refaire") { PF.etape = "intro"; PF.notes = { a: {}, b: {} }; PF.place = null; redessine(); haut(); }
-    else if (act === "copier") {
-      const ts = pfTaches(), l = k => ts.filter(x => PF.place[x.t.id] === k).map(x => "- " + x.t.nom).join("\n") || "- (rien)";
-      const txt = `Notre répartition (Qui y pense ?)\n\nPlutôt pour ${nomA()} :\n${l("a")}\n\nPlutôt pour ${nomB()} :\n${l("b")}\n\nChacun son tour :\n${l("tour")}\n`;
-      Promise.resolve().then(() => navigator.clipboard.writeText(txt)).then(() => { document.getElementById("pf-copie").hidden = false; }, () => {});
-      pfGa("preferences_copie");
+    else if (act === "refaire") { PF.etape = "intro"; PF.notes = { a: {}, b: {} }; PF.place = null; PF.distant = false; PF.envoye = false; pfPas(); redessine(); haut(); }
+    else if (act === "copier" || act === "partager") {
+      const txt = pfTexte(), ok = () => { document.getElementById("pf-copie").hidden = false; };
+      pfGa(act === "partager" ? "preferences_partage" : "preferences_copie");
+      (async () => {
+        if (act === "partager") { try { if (navigator.share) { await navigator.share({ title: "Qui y pense ?", text: txt }); return; } } catch (x) { if (x && x.name === "AbortError") return; } }
+        try { await navigator.clipboard.writeText(txt); ok(); } catch (x) {}
+      })();
     }
   });
 

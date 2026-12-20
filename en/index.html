@@ -1275,7 +1275,7 @@ try { if (location.hash.length < 2 && (/[?&]app=1/.test(location.search) || matc
     <button type="button" class="burger" aria-expanded="false" aria-controls="menu"><span class="sr">Menu</span><i aria-hidden="true"></i></button>
     <nav class="menu" id="menu" aria-label="Site"><div class="menu-appel"><a class="btn" href="#nomA" data-go>Take stock</a><span>Free, no sign-up</span></div><div class="menu-g menu-foyer"><a href="blog/">Resources</a><a href="figures/">Figures</a><a href="professionals/" data-lien="pro-menu">Professionals</a><a href="https://ko-fi.com/quiypense?utm_source=quiypense&amp;utm_medium=menu-en&amp;utm_campaign=soutenir" data-soutenir="menu" target="_blank" rel="noopener">Support</a></div><a class="btn petit menu-go" href="#nomA" id="menu-go" data-go>Take stock</a><div class="menu-bas"><span class="menu-reseaux"><a href="https://www.instagram.com/quiypense/" aria-label="Instagram" target="_blank" rel="noopener me"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill-rule="evenodd" d="M7 2h10a5 5 0 0 1 5 5v10a5 5 0 0 1-5 5H7a5 5 0 0 1-5-5V7a5 5 0 0 1 5-5zm0 2a3 3 0 0 0-3 3v10a3 3 0 0 0 3 3h10a3 3 0 0 0 3-3V7a3 3 0 0 0-3-3H7zm5 3.5a4.5 4.5 0 1 1 0 9 4.5 4.5 0 0 1 0-9zm0 2a2.5 2.5 0 1 0 0 5 2.5 2.5 0 0 0 0-5zM17.5 5.3a1.2 1.2 0 1 1 0 2.4 1.2 1.2 0 0 1 0-2.4z"/></svg></a><a href="https://www.facebook.com/profile.php?id=61596506253068" aria-label="Facebook" target="_blank" rel="noopener me"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/></svg></a></span><a class="langue" href="../" hreflang="fr" lang="fr">Français</a></div></nav>
   </header>
-  <nav class="fil" id="fil" aria-label="Steps"><span data-n="1"><a href="#nomA" id="fil-vous">You</a></span><span data-n="2">Who thinks of it</span><span data-n="3">Your results</span></nav>
+  <nav class="fil" id="fil" aria-label="Steps"><span data-n="1"><a href="#nomA" id="fil-vous">You</a></span><span data-n="2">Who thinks of it</span><span data-n="3">Your results</span><span data-n="4" hidden>Share out</span></nav>
 
   <!-- ÉCRAN 1 : accueil -->
   <div class="ecran" id="e1">
@@ -1498,7 +1498,7 @@ try { if (location.hash.length < 2 && (/[?&]app=1/.test(location.search) || matc
   <!-- ÉCRAN 3 : le compte -->
   <div class="ecran" id="e3">
     <section>
-      <nav class="sec-nav" id="sec-nav" aria-label="Result sections"><button type="button" data-vers="sec-resultat" aria-current="true">Result</button><button type="button" data-vers="parcat">Detail</button><button type="button" data-vers="sec-parler">Talk it over</button><button type="button" data-vers="comparer">Compare</button><button type="button" data-vers="affiner">Adjust</button></nav>
+      <nav class="sec-nav" id="sec-nav" aria-label="Result sections"><button type="button" data-vers="sec-resultat" aria-current="true">Result</button><button type="button" data-vers="parcat">Detail</button><button type="button" data-vers="suite">What next</button><button type="button" data-vers="creuser">Dig deeper</button><button type="button" data-vers="sec-parler">Talk it over</button><button type="button" data-vers="comparer">Compare</button><button type="button" data-vers="affiner">Adjust</button></nav>
       <div class="res-tete">
       <h2 id="sec-resultat">Your split</h2>
       <div class="vue-recompo" id="vueRecompo" hidden></div>
@@ -1519,7 +1519,8 @@ try { if (location.hash.length < 2 && (/[?&]app=1/.test(location.search) || matc
         <div class="pro-txt" id="pro-txt"></div>
       </div>
       <div class="reeq" id="reeq" hidden></div>
-
+      <div class="suite" id="suite" aria-labelledby="suite-titre" hidden></div>
+      <div class="creuser" id="creuser"></div>
       <h2 class="sec-titre" id="sec-parler">Talk it over together</h2>
       <div class="cmp-invite" id="cmp-invite" hidden></div>
       <div class="envoi" id="envoi-bloc">
@@ -1532,7 +1533,10 @@ try { if (location.hash.length < 2 && (/[?&]app=1/.test(location.search) || matc
       <section class="amis" id="amis" aria-labelledby="amis-titre">
         <h3 id="amis-titre">Send it to a couple you know</h3>
         <p class="muted">You probably have a couple in mind who would get something out of this. The message is ready, just pick the conversation.</p>
-
+        <div class="jauge">
+          <div class="jauge-barre" aria-hidden="true"><span style="width:67%"></span></div>
+          <p class="jauge-txt"><strong>Over 33,000 households</strong> have taken stock. We hope to reach 50,000 before the 2027 barometer: every couple you send it to brings us closer.</p>
+        </div>
         <div class="amis-place" data-amis="resultat"></div>
       </section>
       <section class="avis" id="avis" aria-labelledby="avis-titre">
@@ -1585,6 +1589,11 @@ try { if (location.hash.length < 2 && (/[?&]app=1/.test(location.search) || matc
       </div>
       </div>
     </section>
+  </div>
+
+  <!-- ÉCRAN 4 : répartir autrement, un parcours à part (20/12/2026) -->
+  <div class="ecran" id="e4">
+    <section><div class="prefs" id="prefs" aria-labelledby="prefs-titre"></div><div id="cf-prefs"></div></section>
   </div>
 
 
@@ -2510,7 +2519,416 @@ try { if (location.hash.length < 2 && (/[?&]app=1/.test(location.search) || matc
 
 
   function renderPrefs() {}   // version anglaise : le module n'existe qu'en français (maquette du 20/12/2026)
-  // 
+  
+  /* ---------- « Et si vous répartissiez autrement ? » (proposition du 20/12/2026) ---------- */
+  // Chacun dit, sans que l'autre le voie, ce que chaque tâche lui coûte (ça me va 0, bof 1, je n'aime pas 3). Le site propose
+  // une répartition qui évite à chacun ce qu'il n'aime pas en gardant l'équilibre du temps (travail payé compris s'il est
+  // indiqué) et de la charge mentale. Une tâche se donne entière, la faire et y penser. Ce que les deux n'aiment pas se
+  // fait chacun son tour. Les notes restent dans cette page : ni dans le lien, ni dans la copie de l'étude (maquette V1).
+  // Détail : docs/propositions/qui-prefere-quoi.md du dépôt privé.
+  const PF = { etape: "intro", qui: "a", premier: "a", fam: 0, ensemble: false, distant: false, envoye: false, garder: false, app: null, ouv: {}, notes: { a: {}, b: {} }, place: null, auto: null };
+  const PF_VAL = [[0, "Fine by me"], [1, "Meh"], [3, "I dislike it"]];
+  const PF_DOMICILE = new Set(["menage", "linge", "maison", "enfants-quotidien"]);   // ce qu'un service à la personne reprend
+  function pfNom(k) { return k === "a" ? nomA() : nomB(); }
+  function pfAutre(k) { return k === "a" ? "b" : "a"; }
+  function pfTaches() {
+    return allTasks().map(t => ({ t, st: S.t[t.id] })).filter(x => x.st && (x.st.fait === "a" || x.st.fait === "b" || x.st.fait === "both"))
+      .map(x => ({ ...x, h: hj(x.st, x.t.id), m: poids(x.st) }));
+  }
+  function pfGa(nom, p) { if (window.__ga) gtag("event", nom, p || {}); }
+  function pfNote(k, id) { const v = PF.notes[k][id]; return v === undefined ? 1 : v; }   // sans réponse : « bof »
+  // Totaux d'une répartition : heures par jour et charge mentale pondérée de chacun.
+  function pfTotaux(ts, place) {
+    const o = { a: { h: 0, m: 0 }, b: { h: 0, m: 0 } };
+    for (const x of ts) { const p = place[x.t.id];
+      if (p === "tour") { o.a.h += x.h / 2; o.b.h += x.h / 2; o.a.m += x.m / 2; o.b.m += x.m / 2; } else { o[p].h += x.h; o[p].m += x.m; } }
+    return o;
+  }
+  // Cible de temps à la maison pour A, en heures par jour : la moitié, ou ce qui égalise le temps total si le travail payé
+  // est indiqué (bornée entre 0 et tout).
+  function pfCibleA(ts) {
+    const H = ts.reduce((s, x) => s + x.h, 0), pr = proRetenu();
+    if (!pr) return H / 2;
+    return Math.min(H, Math.max(0, (H * 7 + pr.b - pr.a) / 2 / 7));
+  }
+  function pfCout(ts, place, cible) {
+    let c = 0;
+    for (const x of ts) { const p = place[x.t.id];
+      if (p === "tour") c += (pfNote("a", x.t.id) + pfNote("b", x.t.id)) / 2;
+      else { c += pfNote(p, x.t.id); if (x.st.fait !== "both" && x.st.fait !== p) c += .25; } }   // préférer garder ce qui marche
+    const tot = pfTotaux(ts, place), mT = tot.a.m + tot.b.m;
+    c += Math.max(0, Math.abs(tot.a.h - cible) - .25) * 12;           // au-delà d'un quart d'heure par jour d'écart
+    if (mT) c += Math.max(0, Math.abs(100 * tot.a.m / mT - 50) - 10) * .4;   // au-delà de dix points de charge mentale
+    return c;
+  }
+  function pfRepartir(ts) {
+    const place = {}, cible = pfCibleA(ts);
+    for (const x of ts) { const na = pfNote("a", x.t.id), nb = pfNote("b", x.t.id);
+      place[x.t.id] = na === 3 && nb === 3 ? "tour" : na < nb ? "a" : nb < na ? "b" : (x.st.fait === "b" ? "b" : "a"); }
+    const libres = ts.filter(x => place[x.t.id] !== "tour").map(x => x.t.id);
+    let cout = pfCout(ts, place, cible);
+    for (let tour = 0; tour < 60; tour++) {
+      let mieux = null;
+      for (const id of libres) { place[id] = pfAutre(place[id]); const c = pfCout(ts, place, cible); place[id] = pfAutre(place[id]); if (c < cout - 1e-6 && (!mieux || c < mieux.c)) mieux = { c, ids: [id] }; }
+      for (let i = 0; i < libres.length; i++) for (let j = i + 1; j < libres.length; j++) {
+        const u = libres[i], v = libres[j]; if (place[u] === place[v]) continue;
+        place[u] = pfAutre(place[u]); place[v] = pfAutre(place[v]);
+        const c = pfCout(ts, place, cible);
+        place[u] = pfAutre(place[u]); place[v] = pfAutre(place[v]);
+        if (c < cout - 1e-6 && (!mieux || c < mieux.c)) mieux = { c, ids: [u, v] };
+      }
+      if (!mieux) break;
+      mieux.ids.forEach(id => { place[id] = pfAutre(place[id]); }); cout = mieux.c;
+    }
+    return place;
+  }
+  function pfCats(ts) { const cats = []; for (const x of ts) { let c = cats.find(c => c.id === x.t.cat); if (!c) cats.push(c = { id: x.t.cat, nom: x.t.catNom, ts: [] }); c.ts.push(x); } return cats; }
+  // Le parcours a son écran à lui (retour du 20/12/2026 : la page de résultats ne peut pas tout porter). Une
+  // famille de tâches par écran, comme le questionnaire. L'adresse ne change pas : fermer ramène au résultat.
+  function pfOuvert() { const e = document.getElementById("e4"); return !!e && e.classList.contains("actif"); }
+  function pfEcran(ouvert) {
+    const e3 = document.getElementById("e3"), e4 = document.getElementById("e4"); if (!e4) return;
+    e3.classList.toggle("actif", !ouvert); e4.classList.toggle("actif", ouvert);
+    // Adresse propre au parcours (retour du 20/12/2026 : rafraîchir faisait tout perdre) : ?repartir, retirée en revenant.
+    try { const u = new URL(location.href); if (ouvert) u.searchParams.set("repartir", "1"); else { u.searchParams.delete("repartir"); u.searchParams.delete("prefs"); } history.replaceState(history.state, "", u.pathname + u.search + u.hash); } catch (x) {}
+    document.getElementById("barre-partage").classList.toggle("on", !ouvert);
+    const f4 = document.querySelector('#fil span[data-n="4"]'), f3 = document.querySelector('#fil span[data-n="3"]');
+    if (f4) { document.getElementById("fil").classList.toggle("pf", ouvert); f4.hidden = !ouvert; f4.classList.toggle("on", ouvert); f3.classList.toggle("on", !ouvert); f3.classList.toggle("fait", ouvert); }
+    if (ouvert) { renderPrefs(); scrollTo(0, 0); } else { renderSuite(); const s = document.getElementById("suite"); if (s) s.scrollIntoView({ block: "start" }); }
+  }
+  // Chaque étape pose une entrée d'historique : le retour du navigateur ramène à l'étape d'avant, pas au résultat.
+  function pfPas() { try { history.pushState({ pf: { etape: PF.etape, qui: PF.qui, fam: PF.fam } }, "", location.href); } catch (e) {} }
+  function pfOuvrir() { if (pfOuvert()) return; pfEcran(true); pfPas(); }
+  function pfFermer() { if (!pfOuvert()) return; pfEcran(false); try { history.pushState(null, "", location.href); } catch (e) {} }
+  addEventListener("popstate", e => {
+    const p = e.state && e.state.pf;
+    if (!p || S.ecran !== 3) { if (pfOuvert()) pfEcran(false); return; }
+    PF.etape = p.etape; PF.qui = p.qui; PF.fam = p.fam;
+    if (pfOuvert()) { renderPrefs(); scrollTo(0, 0); } else pfEcran(true);
+  });
+  // Préférences d'une personne, un caractère par tâche dans l'ordre du lien : 0, 1, 3, 9 sans réponse, tiret si le foyer ne la fait pas.
+  function pfChaine(k) { const dans = new Set(pfTaches().map(x => x.t.id)); return ordreLien().map(id => !dans.has(id) ? "-" : PF.notes[k][id] === undefined ? "9" : String(PF.notes[k][id])).join(""); }
+  // Lien pour que l'autre réponde de son côté (20/12/2026) : le résultat, plus les préférences déjà données, codées
+  // (illisibles à l'œil, pas chiffrées : la page confidentialité le dit). Aucun serveur, comme le reste.
+  function pfLien() { const k = PF.premier; return location.origin + location.pathname + "?prefs=" + encodeURIComponent(btoa(k + pfChaine(k)).replace(/=+$/, "")) + "#" + encode(); }
+  // Texte du partage, par famille de tâches (20/12/2026, retour : « organiser par catégorie »).
+  function pfTexte() { const ts = pfTaches(), qui = k => k === "a" ? nomA() : k === "b" ? nomB() : "taking turns";
+    return `Our share-out (Who thinks of it?)\n` + pfCats(ts).map(c => `\n${c.nom}\n` + c.ts.map(x => `- ${x.t.nom} : ${qui(PF.place[x.t.id])}`).join("\n")).join("\n")
+      + `\n\nSee our results again: ${location.origin + location.pathname + "#" + encode()}\n`; }
+  // « Enregistrer » (20/12/2026) : une page HTML autonome aux couleurs du site, à imprimer et à mettre sur le frigo
+  // (une ou deux pages A4) : un tableau par famille de tâches, une colonne par personne, le temps de chaque tâche.
+  function pfPage() {
+    const ts = pfTaches(), t1 = pfTotaux(ts, PF.place), x = v => String(v).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/"/g, "&quot;");
+    const ma = Math.round(100 * t1.a.m / (t1.a.m + t1.b.m || 1)), pa = Math.round(100 * t1.a.h / (t1.a.h + t1.b.h || 1));
+    const sem = k => { const h = ts.reduce((s2, y) => s2 + (PF.place[y.t.id] === k ? y.h : PF.place[y.t.id] === "tour" ? y.h / 2 : 0), 0) * 7; return hm(h, h >= 10); };
+    const nb = k => ts.filter(y => PF.place[y.t.id] === k).length, tour = nb("tour");
+    const marque = (k, y) => { const p = PF.place[y.t.id]; return p === k ? `<td class="o ${k}">●</td>` : p === "tour" ? `<td class="o t">every other time</td>` : `<td></td>`; };
+    const lignes = pfCats(ts).map(c => `<tr class="cat"><th colspan="3">${x(c.nom)}</th></tr>` + c.ts.map(y => `<tr><td>${x(y.t.nom)} <span class="h">${hm5(y.h)}/day</span></td>${marque("a", y)}${marque("b", y)}</tr>`).join("")).join("");
+    const jour = new Date().toLocaleDateString(document.documentElement.lang || "fr-FR", { day: "numeric", month: "long", year: "numeric" }), lien = location.origin + location.pathname + "#" + encode();
+    return `<!DOCTYPE html><html lang="en-GB"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Our share-out, Who thinks of it?</title><style>
+body{margin:0;background:#FAF6EF;color:#2A2118;font:15px/1.4 "Helvetica Neue",Arial,sans-serif}main{max-width:760px;margin:0 auto;padding:22px 14px 36px}
+.tete{display:flex;justify-content:space-between;align-items:baseline;gap:12px;flex-wrap:wrap}.m{font:600 18px Georgia,serif;margin:0}.m i{display:inline-block;width:26px;height:4px;border-radius:2px;margin:0 3px 4px 8px;vertical-align:middle;background:#1F6F6B}.m i+i{background:#645195;margin-left:0}
+h1{font:600 26px/1.15 Georgia,serif;margin:10px 0 2px}.d{color:#6B5F53;margin:0 0 12px;font-size:14px}
+.parts{display:flex;flex-wrap:wrap;gap:6px 18px;font-size:13px;margin:0 0 12px}.parts span{display:flex;align-items:center;gap:6px}.jauge{display:inline-flex;width:90px;height:8px;border-radius:4px;overflow:hidden}.jauge i{display:block;height:100%}
+table{width:100%;table-layout:fixed;border-collapse:collapse;background:#fff;border:1px solid #D3C8B6;font-size:14px}th,td{padding:5px 8px;border-top:1px solid #EFE8DB;text-align:left;vertical-align:top}
+thead th{font-size:13px;color:#fff;border:0}thead th:first-child{background:#2A2118}thead .a{background:#1F6F6B}thead .b{background:#645195}thead th+th{text-align:center;width:24%}
+tr.cat th{background:#F1EBDF;font:600 13px Georgia,serif;letter-spacing:.02em;padding:6px 8px}.h{color:#6B5F53;font-size:12px;white-space:nowrap}
+td.o{text-align:center;font-size:16px}td.o.a{color:#1F6F6B}td.o.b{color:#645195}td.o.t{font-size:12px;color:#6B5F53}tfoot td{font-weight:600;background:#FAF6EF;text-align:center;font-size:13px}tfoot td:first-child{text-align:left}
+.act{margin:18px 0 0;display:flex;flex-wrap:wrap;gap:10px}.act a,.act button{font-weight:600;font-size:15px;font-family:inherit;padding:11px 16px;border-radius:8px;border:1px solid #2A2118;background:#2A2118;color:#fff;text-decoration:none;cursor:pointer}.act button{background:#fff;color:#2A2118}
+.p{color:#6B5F53;font-size:12px;margin-top:16px}
+@page{size:A4;margin:11mm}@media print{body{background:#fff;font-size:10px;line-height:1.15}main{max-width:none;padding:0}.act,.p{display:none}h1{font-size:20px;margin-top:4px}table{font-size:9.5px;border-color:#999}th,td{padding:1px 6px}tr.cat th{font-size:9.5px;padding:2px 6px}tfoot{display:table-row-group}td.o{font-size:10px;line-height:1}.h,td.o.t{font-size:8.5px}thead{display:table-header-group}tr{break-inside:avoid}*{-webkit-print-color-adjust:exact;print-color-adjust:exact}}
+</style></head><body><main>
+<div class="tete"><p class="m">Who thinks of it?<i></i><i></i></p></div><h1>Our share-out</h1><p class="d">${x(nomA())} and ${x(nomB())}, ${jour}. A split to discuss and adjust together.</p>
+<p class="parts"><span>${x(nomA())}'s share:</span><span>time spent doing <span class="jauge"><i style="width:${pa}%;background:#1F6F6B"></i><i style="width:${100 - pa}%;background:#645195"></i></span> ${pa}%</span><span>mental load <span class="jauge"><i style="width:${ma}%;background:#1F6F6B"></i><i style="width:${100 - ma}%;background:#645195"></i></span> ${ma}%</span></p>
+<table><thead><tr><th>Task and time per day</th><th class="a">${x(nomA())}</th><th class="b">${x(nomB())}</th></tr></thead><tbody>${lignes}</tbody>
+<tfoot><tr><td>Total${tour ? `, including ${tour} ${tour > 1 ? "tasks" : "task"} taking turns` : ""}</td><td>${nb("a")} ${nb("a") > 1 ? "tasks" : "task"}, ${sem("a")}/wk</td><td>${nb("b")} ${nb("b") > 1 ? "tasks" : "task"}, ${sem("b")}/wk</td></tr></tfoot></table>
+<p class="act"><button type="button" onclick="print()">Print it for the fridge</button><a href="${x(lien)}">See our results again</a></p>
+<p class="p">Made on quiypense.org/en/, free and with no sign-up. This file stays on your device: nothing is sent.</p></main></body></html>`;
+  }
+  // Copie pour l'étude : les préférences de chacun et le partage proposé, sans prénom, quand la proposition s'affiche.
+  function pfEtude() {
+    if (PF.envoye || !/^https:/.test(ETUDE_URL)) return;
+    PF.envoye = true;
+    const dans = new Set(pfTaches().map(x => x.t.id));
+    let sid = ""; try { sid = (JSON.parse(sessionStorage.getItem("etude-maj") || "null") || {}).sid || ""; } catch (e) {}
+    const data = new URLSearchParams({ type: "prefs", session: sid, foyer: S.foyer || "", catalogue: C.version || "", premier: PF.premier, mode: PF.distant ? "distant" : "meme",
+      genre_a: S.genreA, genre_b: S.genreB, notes_a: pfChaine("a"), notes_b: pfChaine("b"),
+      repartition: ordreLien().map(id => !dans.has(id) || !PF.auto[id] ? "-" : PF.auto[id] === "tour" ? "t" : PF.auto[id]).join(""),
+      langue: (document.documentElement.lang || "fr").slice(0, 2), source: new URLSearchParams(location.search).get("utm_source") || "", page: location.origin + location.pathname });
+    avecTurnstile(err => { if (err) return;
+      window.turnstile.render("#cf-prefs", { sitekey: TURNSTILE_SITEKEY, action: "prefs", language: "en", theme: "light", size: "flexible", appearance: "interaction-only",
+        callback: t => { data.set("cf-turnstile-response", t); try { fetch(ETUDE_URL, { method: "POST", body: data, keepalive: true, mode: "no-cors", credentials: "omit" }).catch(() => {}); } catch (e) {} pfGa("preferences_etude"); } }); });
+  }
+  // Arrivée par le lien envoyé : on attend le résultat affiché, puis on ouvre le parcours au tour de la seconde personne.
+  (function pfArrivee() {
+    const v = new URLSearchParams(location.search).get("prefs"); if (!v || !document.getElementById("e4")) return;
+    let t; try { t = atob(v); } catch (e) { return; }
+    if (!/^[ab][0139-]{4,120}$/.test(t)) return;
+    let n = 0; const iv = setInterval(() => {
+      if (++n > 600) return clearInterval(iv);
+      if (S.ecran !== 3 || !document.getElementById("e3").classList.contains("actif") || document.querySelector(".modale:not([hidden])")) return;
+      clearInterval(iv);
+      const k = t[0]; PF.premier = k; PF.qui = pfAutre(k); PF.notes = { a: {}, b: {} }; PF.place = null; PF.distant = true; PF.etape = "passe";
+      ordreLien().forEach((id, i) => { const c = t[i + 1]; if (c === "0" || c === "1" || c === "3") PF.notes[k][id] = +c; });
+      pfGa("preferences_lien_ouvert"); pfOuvrir();
+    }, 500);
+  })();
+  // Le parcours est gardé sur l'appareil (jamais envoyé), par foyer : rafraîchir ou revenir plus tard reprend où on en était.
+  function pfCle() { return "repartir:" + location.pathname + ":" + (S.foyer || encode().slice(0, 200)); }
+  let pfRepris = false;   // rien n'est écrit avant d'avoir relu l'état gardé (sinon le premier rendu l'écrase)
+  function pfSauver() { if (!pfRepris) return; try { localStorage.setItem(pfCle(), JSON.stringify({ t: Date.now(), etape: PF.etape, qui: PF.qui, premier: PF.premier, fam: PF.fam, ensemble: PF.ensemble, distant: PF.distant, envoye: PF.envoye, app: PF.app, notes: PF.notes, place: PF.place, auto: PF.auto })); } catch (x) {} }
+  (function pfReprise() {
+    if (!document.getElementById("e4") || new URLSearchParams(location.search).get("prefs")) { pfRepris = true; return; }
+    const ouvrir = new URLSearchParams(location.search).has("repartir");
+    let n = 0; const iv = setInterval(() => {
+      if (++n > 120) { pfRepris = true; return clearInterval(iv); }
+      if (S.ecran !== 3 || !document.getElementById("e3").classList.contains("actif")) return;
+      clearInterval(iv); pfRepris = true;
+      let v = null; try { v = JSON.parse(localStorage.getItem(pfCle()) || "null"); } catch (x) {}
+      if (v && v.notes) { for (const k of ["etape", "qui", "premier", "fam", "ensemble", "distant", "envoye", "app", "notes", "place", "auto"]) if (v[k] !== undefined) PF[k] = v[k]; }
+      if (ouvrir) pfOuvrir(); else if (v && v.notes) renderSuite();
+    }, 250);
+  })();
+  function renderPrefs() {
+    setTimeout(pfSauver, 0);
+    renderSuite();
+    const r = compute({ tous: true });
+    const box = document.getElementById("prefs"); if (!box || !pfOuvert()) return;
+    const ts = pfTaches(), cats = pfCats(ts), n = cats.length;
+    const A = `<span class="pf-qui pa">${nomA()}</span>`, B = `<span class="pf-qui pb">${nomB()}</span>`, Q = k => k === "a" ? A : B;
+    const second = PF.qui !== PF.premier;
+    const pos = PF.etape === "intro" ? 0 : PF.etape === "note" ? 1 + (second ? n : 0) + PF.fam : PF.etape === "passe" ? 1 + n : 2 * n + 1;
+    let html = `<div class="pf-tete"><button class="pf-retour" type="button" data-pf="fermer">Back to your results</button></div><div class="pf-prog" role="progressbar" aria-label="Progress" aria-valuemin="0" aria-valuemax="100" aria-valuenow="${Math.round(100 * pos / (2 * n + 1))}"><i style="width:${100 * pos / (2 * n + 1)}%"></i></div>`;
+    if (PF.etape === "intro") {
+      html += `<h2 id="prefs-titre">What if you shared things out differently?</h2>
+        <ol class="pf-plan"><li><strong>Each of you says what weighs on you.</strong> Task by task, without the other seeing. Two minutes each, on this phone.</li>
+        <li><strong>The site suggests a split.</strong> Nobody picks up what they dislike, and time${proRetenu() ? ", paid work included," : ""} and the mental load both stay balanced.</li>
+        <li><strong>You adjust it together.</strong> An idea to discuss, nothing binding.</li></ol>
+        <p class="pf-q">Who goes first?</p>
+        <div class="pf-actions"><button class="btn" type="button" data-pf="debut" data-k="a">${nomA()}</button><button class="btn" type="button" data-pf="debut" data-k="b">${nomB()}</button></div>`;
+    } else if (PF.etape === "note") {
+      const k = PF.qui, c = cats[Math.min(PF.fam, n - 1)], dern = PF.fam >= n - 1;
+      const btns = (sel, attrs) => `<span class="pf-choix" role="group">${PF_VAL.map(([v, l]) => `<button type="button" ${attrs} data-v="${v}" aria-pressed="${sel === v}">${l}</button>`).join("")}</span>`;
+      const vs = c.ts.map(x => PF.notes[k][x.t.id]), commun = vs.every(v => v !== undefined && v === vs[0]) ? vs[0] : null;
+      html += `<p class="pf-tour"><span>${Q(k)}'s turn</span><span class="pf-pas">${PF.fam + 1} of ${n}</span></p><h2 id="prefs-titre">${c.nom}</h2>
+        <p class="pf-intro">${PF.fam === 0 ? `How much each task costs you, whether you do it today or not. ${pfNom(pfAutre(k))} will never see your answers, only the suggested split.` : `${pfNom(pfAutre(k))} won't see your answers.`}</p>
+        <div class="pf-fam">${c.ts.length > 1 ? `<div class="pf-ligne pf-tout"><span>Same answer for all</span>${btns(commun, `data-pf="fam" data-cat="${c.id}"`)}</div>` : ""}`
+        + c.ts.map(x => `<div class="pf-ligne"><span>${x.t.nom}</span>${btns(PF.notes[k][x.t.id], `data-pf="note" data-id="${x.t.id}"`)}</div>`).join("") + `</div>
+        <div class="pf-suivi">${PF.fam > 0 || !second ? `<button class="btn secondary" type="button" data-pf="prec">Previous</button>` : `<span></span>`}<button class="btn${vs.every(v => v !== undefined) ? "" : " secondary"}" type="button" data-pf="suiv">${!dern ? "Next" : second ? "See the split" : `${pfNom(pfAutre(k))}'s turn`}</button></div>
+        <p class="small muted pf-bof">With no answer, we count it as “Meh”.</p>`;
+    } else if (PF.etape === "passe") {
+      const k = PF.qui;
+      const autre = pfNom(pfAutre(k));
+      html += PF.distant
+        ? `<div class="pf-passe"><p class="pf-gros">${Q(k)}, over to you</p><p class="muted">${autre} has already said what weighs on them, without you seeing. Two minutes to do the same, and the site suggests a split.</p><button class="btn" type="button" data-pf="go">I'm ${pfNom(k)}, let's start</button></div>`
+        : `<div class="pf-passe"><p class="pf-gros">Pass the phone to ${Q(k)}</p><p class="muted">${autre}'s answers are hidden.</p><button class="btn" type="button" data-pf="go">I'm ${pfNom(k)}, let's start</button></div>
+        <div class="pf-distant"><h3>${pfNom(k)} isn't with you?</h3><p>Send the link: ${pfNom(k)} answers on their own, whenever they have two minutes, and sees the suggested split.</p>
+        <div class="pf-actions"><button class="btn secondary" type="button" data-pf="wa">WhatsApp</button>${matchMedia("(pointer: coarse)").matches ? `<button class="btn secondary" type="button" data-pf="sms">SMS</button>` : ""}<button class="btn secondary" type="button" data-pf="mail">E-mail</button><button class="btn secondary" type="button" data-pf="lien">Copy the link</button></div>
+        <p class="small" id="pf-lien-ok" hidden></p><p class="small muted">The link holds your answers in coded form: they are not shown to ${pfNom(k)}.</p></div>
+        <p class="small pf-liens"><button class="pf-lien" type="button" data-pf="revenir">I'm ${autre}, back to my answers</button></p>`;
+    } else {
+      if (!PF.place) { PF.auto = pfRepartir(ts); PF.place = { ...PF.auto }; pfGa("preferences_proposition"); pfEtude(); }
+      for (const x of ts) if (!PF.place[x.t.id]) PF.place[x.t.id] = "a";   // tâche ajoutée entre-temps
+      const t1 = pfTotaux(ts, PF.place), h0 = r.a.h + r.b.h, m0 = r.a.m + r.b.m, pr = proRetenu();
+      const subis = ts.filter(x => { const p = PF.place[x.t.id]; return p !== "tour" && pfNote(p, x.t.id) === 3; });
+      const tour = ts.filter(x => PF.place[x.t.id] === "tour");
+      const sem = h => hm(h * 7, h * 7 >= 10) + " a week";
+      html += `<h2 id="prefs-titre">A split to discuss</h2><p class="pf-intro">${subis.length ? `To keep things balanced, ${subis.length === 1 ? "one task stays" : subis.length + " tasks stay"} with someone who dislikes it. The rest spares each of you what weighs on you.` : "Nobody picks up a task they dislike."}${tour.length ? " What neither of you likes, you take turns at." : ""}</p>`;
+      const pa0 = Math.round(100 * r.a.h / h0), pa1 = Math.round(100 * t1.a.h / (t1.a.h + t1.b.h)),
+        ma0 = m0 ? Math.round(100 * r.a.m / m0) : 50, ma1 = Math.round(100 * t1.a.m / (t1.a.m + t1.b.m || 1));
+      const bar = v => `<i class="ia" style="width:${v}%"></i><i class="ib" style="width:${100 - v}%"></i>`;
+      const ligne = (t, v0, v1) => `<div class="ligne"><span>${t}</span><div class="bar">${bar(v1)}</div><span class="v">${v1 !== v0 ? `<s>${v0}%</s>` : ""}${v1}%</span></div>`;
+      let lignes = ligne("Time spent doing", pa0, pa1) + ligne("Mental load", ma0, ma1);
+      if (pr) { const w0 = r.a.h * 7 + pr.a, w1 = t1.a.h * 7 + pr.a, wt0 = (r.a.h + r.b.h) * 7 + pr.a + pr.b, wt1 = (t1.a.h + t1.b.h) * 7 + pr.a + pr.b;
+        lignes += ligne("Total time, paid work included", Math.round(100 * w0 / wt0), Math.round(100 * w1 / wt1)); }
+      html += `<div class="reeq-effet" aria-live="polite"><strong>${nomA()}'s share, today and with this split</strong>${lignes}</div>`;
+      const col = (cls, titre, k) => { const xs = ts.filter(x => PF.place[x.t.id] === k).sort((u, v) => v.h - u.h);
+        if (k === "tour" && !xs.length) return "";   // colonne vide : pas de « Rien ici »
+        const tot = xs.reduce((s, x) => s + (k === "tour" ? x.h / 2 : x.h), 0);
+        const item = x => `<li><button type="button" data-pf="bouge" data-id="${x.t.id}" title="Move"><span>${x.t.nom}</span><span class="h">${hm5(x.h)}/day</span></button></li>`;
+        const nv = x => k === "tour" ? x.st.fait !== "both" : x.st.fait !== "both" && x.st.fait !== k, ch = xs.filter(nv), meme = xs.filter(x => !nv(x));
+        return `<div class="pf-col ${cls}"><h3>${titre}</h3><p class="pf-tot">${xs.length} ${xs.length > 1 ? "tasks" : "task"}, ${sem(tot)}${k === "tour" ? " each" : ""}</p>`
+          + (ch.length ? `<p class="pf-sous">What changes</p><ul>${ch.map(item).join("")}</ul>` : xs.length ? `<p class="vide">Nothing changes here.</p>` : `<p class="vide">Nothing here.</p>`)
+          + (meme.length ? `<details data-col="${k}"${PF.ouv[k] ? " open" : ""}><summary>${meme.length > 1 ? `${meme.length} tasks that don't change` : "1 task that doesn't change"}</summary><ul>${meme.map(item).join("")}</ul></details>` : "") + `</div>`; };
+      html += `<p class="small muted pf-aide">Tap a task to move it, the shares are worked out again.</p><div class="pf-cols">${col("ca", "Best for " + nomA(), "a")}${col("cb", "Best for " + nomB(), "b")}${col("ct", "Taking turns", "tour")}</div>`;
+      const confier = tour.filter(x => PF_DOMICILE.has(x.t.cat));
+      if (confier.length) {
+        const noms = confier.map(x => x.t.nom.charAt(0).toLowerCase() + x.t.nom.slice(1)), liste = noms.length > 4 ? noms.slice(0, 3).join(", ") + " and " + (noms.length - 3) + " other tasks" : noms.length > 1 ? noms.slice(0, -1).join(", ") + " and " + noms[noms.length - 1] : noms[0];
+        const hs = confier.reduce((s, x) => s + x.h, 0) * 7;
+        html += `<div class="pf-confier"><h3>Or hand them over to someone</h3><p>Neither of you likes ${liste}: ${hm(hs, hs >= 10)} a week in all. A home help could take them on (in France, half of the cost comes back as a tax credit).</p><p><a href="../guides/cout-heure-aide-a-domicile/" data-lien="prefs-aide" target="_blank" rel="noopener" hreflang="fr">What an hour of home help really costs (in French)</a></p>`
+          + (window.PREPROD ? `<div class="pf-partenaire">Preprod: space for a partner offer (home services), shown only here, labelled “partner”, and only when nobody wants a task within its scope.</div>` : "") + `</div>`;
+      }
+      html += `<div class="pf-actions"><button class="btn" type="button" data-pf="garder" aria-expanded="${!!PF.garder}" aria-controls="pf-garder">Keep this split</button><button class="btn secondary" type="button" data-pf="fermer">Back to your results</button></div>
+        <div class="pf-garder" id="pf-garder"${PF.garder ? "" : " hidden"}><button class="btn secondary" type="button" data-pf="partager">Share</button><button class="btn secondary" type="button" data-pf="fichier">Save</button><button class="btn secondary" type="button" data-pf="imprimer">Print</button>${window.__installer ? `<button class="btn secondary" type="button" data-installer="partage">Install on my phone</button>` : ""}</div><p class="small muted installer-aide" id="pf-installer-aide" hidden></p><p class="small muted" id="pf-copie" hidden>Copied. Paste it into a chat or a note, or <button class="pf-lien" type="button" data-pf="pmail">send it by email</button>.</p>
+        <p class="small pf-liens"><button class="pf-lien" type="button" data-pf="auto">Back to the suggestion</button> · <button class="pf-lien" type="button" data-pf="refaire">Redo the preferences</button> · <a href="blog/talking-about-chores-without-a-row.html" data-lien="parler-prefs" target="_blank" rel="noopener">Talk it over without a row</a></p>
+        <section class="pf-app" aria-labelledby="pf-app-titre"><p class="pf-app-sur">The app</p><h3 id="pf-app-titre">This split, in your pocket</h3>
+        ${!PF.app ? `<ul><li>Reminders for each person's tasks</li><li>A shared list to tick off together</li><li>Redo the split in three months, in one tap</li></ul>
+        <div class="pf-actions"><button class="btn" type="button" data-pf="app" data-choix="2,99-par-mois">€2.99 a month</button><button class="btn secondary" type="button" data-pf="app" data-choix="19-une-fois">€19 one-off</button></div>
+        <p class="small"><button class="pf-lien" type="button" data-pf="app" data-choix="non">Not for us</button></p>`
+        : PF.app === "non" ? `<p class="muted">Noted, thank you.</p>`
+        : PF.app === "prevenu" ? `<p class="muted">Thank you. Just one message, on the day it comes out.</p>`
+        : `<p>It doesn't exist yet: your choice helps us decide whether to build it, thank you. Leave an address to hear when it comes out.</p>
+        <form class="pf-app-form" id="pf-app-form"><input type="email" name="email" required placeholder="your email" autocomplete="email" aria-label="Your email"><button class="btn" type="submit">Let me know</button></form>
+        <p class="small muted">We'll reply with the link to your results, then only once, on the day it comes out.</p>`}</section>
+        <section class="soutien pf-soutien"><h3>Was this split useful?</h3><p class="muted">Who thinks of it? is free, with no sign-up, and made in our spare time.</p>
+        <div class="soutien-actions"><a class="bmc" href="https://ko-fi.com/quiypense?utm_source=quiypense&amp;utm_medium=repartition-en&amp;utm_campaign=soutenir" target="_blank" rel="noopener" data-pf-soutenir><span>Say thanks with a coffee (€2)</span></a>
+        <a href="https://wa.me/?text=${encodeURIComponent("We've just taken stock together of who does what at home, and above all who thinks of it: 50 tasks, about ten minutes, free and with no sign-up. Give it a go and tell us: " + SITE + "?utm_source=whatsapp&utm_medium=amis")}" target="_blank" rel="noopener" data-pf-amis>Send it to a couple of friends</a></div></section>`;
+    }
+    html += `<small class="note">The other person never sees your answers, only the suggested split. They join the study's anonymised copy, with no first names, like your results.</small>`;
+    box.innerHTML = html;
+  }
+  // Test d'intérêt pour une application payante (20/12/2026), même relais que les tests du 05/12 : notification sans cookie, e-mail facultatif.
+  function pfInteret(test, choix, email) { if (!/^https:/.test(ETUDE_URL)) return; try { fetch("https://charlusminus.app.n8n.cloud/webhook/quiypense-interet", { method: "POST", mode: "no-cors", keepalive: true, body: new URLSearchParams(Object.assign({ test, choix, page: location.origin + location.pathname }, email ? { email, lien: location.origin + location.pathname + "#" + encode() } : {})) }); } catch (e) {} }
+  if (document.getElementById("prefs")) document.getElementById("prefs").addEventListener("submit", e => {
+    if (e.target.id !== "pf-app-form") return; e.preventDefault();
+    const m = e.target.email.value.trim(); if (!m) return;
+    pfInteret("prevenir", "app", m); pfGa("app_prevenir", { choix: PF.app, origine: "app-" + PF.app }); PF.app = "prevenu"; renderPrefs();
+  });
+  if (document.getElementById("prefs")) document.getElementById("prefs").addEventListener("click", e => {
+    const ext = e.target.closest("[data-pf-soutenir],[data-pf-amis]");
+    if (ext && window.__ga) gtag("event", ext.hasAttribute("data-pf-soutenir") ? "soutenir_clic" : "partage", ext.hasAttribute("data-pf-soutenir") ? { origine: "repartition" } : { canal: "whatsapp", campagne: "amis", origine: "repartition" });
+    const b = e.target.closest("[data-pf]"); if (!b) return;
+    const act = b.dataset.pf, haut = () => scrollTo(0, 0);
+    document.querySelectorAll("#prefs details[data-col]").forEach(d => { PF.ouv[d.dataset.col] = d.open; });
+    const redessine = () => renderPrefs();
+    if (act === "fermer") pfFermer();
+    else if (act === "debut") { PF.premier = PF.qui = b.dataset.k; PF.notes = { a: {}, b: {} }; PF.place = null; PF.fam = 0; PF.distant = false; PF.envoye = false; PF.etape = "note"; pfPas(); redessine(); haut(); }
+    else if (act === "note") { PF.notes[PF.qui][b.dataset.id] = +b.dataset.v; redessine(); }
+    else if (act === "fam") { pfTaches().filter(x => x.t.cat === b.dataset.cat).forEach(x => { PF.notes[PF.qui][x.t.id] = +b.dataset.v; }); redessine(); }
+    else if (act === "prec") { if (PF.fam > 0) PF.fam--; else PF.etape = "intro"; pfPas(); redessine(); haut(); }
+    else if (act === "suiv") {
+      if (PF.fam < pfCats(pfTaches()).length - 1) PF.fam++;
+      else if (PF.qui === PF.premier) { PF.qui = pfAutre(PF.qui); PF.etape = "passe"; }
+      else { PF.etape = "prop"; PF.place = null; }
+      pfPas(); redessine(); haut(); }
+    else if (act === "go") { PF.etape = "note"; PF.fam = 0; pfGa("preferences_personne2"); pfPas(); redessine(); haut(); }
+    else if (act === "revenir") { PF.qui = PF.premier; PF.etape = "note"; PF.fam = pfCats(pfTaches()).length - 1; pfPas(); redessine(); haut(); }
+    else if (act === "lien" || act === "mail" || act === "wa" || act === "sms") {
+      const url = pfLien(), autre = pfNom(PF.qui), ok = document.getElementById("pf-lien-ok"), enc = encodeURIComponent, txt = "I've said which household tasks weigh on me, now it's your turn, on your own. Two minutes, and the site suggests a split for us.";
+      pfGa("preferences_lien", { canal: act === "lien" ? "copie" : act });
+      if (act === "mail") { location.href = "mailto:?subject=" + enc("Your turn: what weighs on you at home") + "&body=" + enc(txt + "\n\n" + url); return; }
+      if (act === "sms") { location.href = "sms:?&body=" + enc(txt + " " + url); return; }
+      if (act === "wa") { window.open("https://wa.me/?text=" + enc(txt + " " + url), "_blank", "noopener"); return; }
+      (async () => {
+        try { await navigator.clipboard.writeText(url); ok.textContent = `Link copied: send it to ${autre}.`; } catch (x) { ok.textContent = url; }
+        ok.hidden = false;
+      })();
+    }
+    else if (act === "bouge") { const id = b.dataset.id, p = PF.place[id]; PF.place[id] = p === "a" ? "b" : p === "b" ? "tour" : "a"; redessine(); }
+    else if (act === "auto") { PF.place = { ...PF.auto }; redessine(); }
+    else if (act === "refaire") { PF.etape = "intro"; PF.notes = { a: {}, b: {} }; PF.place = null; PF.distant = false; PF.envoye = false; pfPas(); redessine(); haut(); }
+    else if (act === "app") { PF.app = b.dataset.choix; pfInteret("app", PF.app); pfGa("app_interet", { choix: PF.app, origine: "app-" + PF.app }); redessine(); }
+    else if (act === "garder") { PF.garder = !PF.garder; pfGa("preferences_garder"); redessine(); }
+    else if (act === "pmail") { pfGa("preferences_mail"); location.href = "mailto:?subject=" + encodeURIComponent("Our share-out (Who thinks of it?)") + "&body=" + encodeURIComponent(pfTexte()); }
+    else if (act === "imprimer") { pfGa("preferences_imprimer"); const u = URL.createObjectURL(new Blob([pfPage()], { type: "text/html;charset=utf-8" })), w = window.open(u, "_blank");
+      if (w) w.addEventListener("load", () => setTimeout(() => { try { w.print(); } catch (x) {} }, 300)); else location.href = u; setTimeout(() => URL.revokeObjectURL(u), 60000); }
+    else if (act === "fichier") { pfGa("preferences_fichier"); const u = URL.createObjectURL(new Blob([pfPage()], { type: "text/html;charset=utf-8" })), l = document.createElement("a"); l.href = u; l.download = "our-share-out.html"; document.body.appendChild(l); l.click(); l.remove(); setTimeout(() => URL.revokeObjectURL(u), 2000); }
+    else if (act === "copier" || act === "partager") {
+      const txt = pfTexte(), ok = () => { document.getElementById("pf-copie").hidden = false; };
+      pfGa("preferences_partage", { mode: navigator.share ? "natif" : "copie" });
+      // Un seul « Partager » (20/12/2026) : la feuille de partage du téléphone (messages, e-mail, notes), sinon copie + lien e-mail.
+      (async () => {
+        try { if (navigator.share) { await navigator.share({ title: "Our share-out (Who thinks of it?)", text: txt }); return; } } catch (x) { if (x && x.name === "AbortError") return; }
+        try { await navigator.clipboard.writeText(txt); ok(); } catch (x) {}
+      })();
+    }
+  });
+
+  /* ---------- « Et maintenant ? » : une seule suite proposée à la fois (20/12/2026) ---------- */
+  // Après le résultat, trois temps dans l'ordre : le regard de l'autre, répartir autrement, garder le résultat. Un seul
+  // porte un bouton ; la barre du bas reprend la même action. Le reste de la page se range dans des volets fermés.
+  function suiteEtat() {
+    let qui = ""; try { qui = sessionStorage.getItem("saisie") || ""; } catch (e) {}
+    // Personne invitée (20/12/2026) : ses deux regards ne sont que sur son appareil, l'autre ne sait rien tant qu'ils
+    // ne repartent pas. L'étape 2 reste donc ouverte, avec « Envoyer nos deux regards », jusqu'à l'envoi.
+    const inv = INV.ici(), renvoyer = !!inv && !S.cmp.etat && !inv.env && !PF.ensemble;
+    const moi = inv ? (inv.par === "a" ? "b" : "a") : qui === "b" ? "b" : "a", deux = !!S.cmp || qui === "2" || !!PF.ensemble, reparti = PF.etape === "prop" && !!PF.place;
+    return { moi, autre: moi === "a" ? nomB() : nomA(), deux, renvoyer, reparti, possible: pfTaches().length >= 4, pas: !deux || renvoyer ? 2 : !reparti ? 3 : 4 };
+  }
+  // Mesure (20/12/2026) : comparer_invite au clic, avec son origine (carte « Et maintenant ? » ou barre du bas) ;
+  // comparer_envoye quand le lien est vraiment parti (partage natif mené au bout, ou lien copié).
+  async function suiteInviter(e, origine) {
+    const ok = document.getElementById("suite-ok"), url = location.origin + location.pathname + "?comparer=" + e.moi + "#" + encode();
+    pfGa("comparer_invite", { origine });
+    try { if (navigator.share) { await navigator.share({ title: "Who thinks of it?", text: INVITATION, url }); pfGa("comparer_envoye", { canal: "natif", origine }); return; } } catch (x) { if (x && x.name === "AbortError") return; }
+    try { await navigator.clipboard.writeText(INVITATION + " " + url); ok.textContent = `Message and link copied: paste them into a message to ${e.autre}.`; pfGa("comparer_envoye", { canal: "copie", origine }); } catch (x) { ok.textContent = url; }
+    ok.hidden = false;
+  }
+  // comparer_renvoye : les deux regards sont repartis vers la personne qui avait invité (partage mené au bout, ou lien copié).
+  let suiteMot = "";
+  async function suiteRenvoyer(e, origine) {
+    const url = location.origin + location.pathname + "?utm_source=invitation&utm_medium=envoi#" + encode();
+    const fait = canal => { INV.marquer("env"); pfGa("comparer_renvoye", { canal, origine }); renderSuite(); };
+    try { if (navigator.share) { await navigator.share({ title: "Who thinks of it?", text: "I've answered on my side. Here are our two views, side by side. Shall we talk about it?", url }); fait("natif"); return; } } catch (x) { if (x && x.name === "AbortError") return; }
+    try { await navigator.clipboard.writeText(url); suiteMot = `Link copied: send it to ${e.autre}.`; fait("copie"); } catch (x) { const ok = document.getElementById("suite-ok"); ok.textContent = url; ok.hidden = false; }
+  }
+  function suiteAction(origine) {
+    const e = suiteEtat(), pas = e.pas === 3 && !e.possible ? 4 : e.pas;
+    pfGa("suite_clic", { origine: origine + "-" + (pas === 2 ? (e.renvoyer ? "renvoyer" : "inviter") : pas === 3 ? "repartir" : "sauvegarder") });
+    if (pas === 2 && e.renvoyer) suiteRenvoyer(e, origine); else if (pas === 2) suiteInviter(e, origine); else if (pas === 3) { pfGa("preferences_ouvert"); pfOuvrir(); } else document.getElementById("sauver").click();
+  }
+  function renderSuite() {
+    const box = document.getElementById("suite"); if (!box) return;
+    suiteRanger();
+    const e = suiteEtat(), pas = e.pas === 3 && !e.possible ? 4 : e.pas;
+    const coche = `<svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="M3 8.5l3.2 3.2L13 5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
+    const li = (n, titre, corps) => `<li class="${n < pas ? "fait" : n === pas ? "courant" : "avenir"}"${n === pas ? ' aria-current="step"' : ""}><span class="st-n">${n < pas ? coche : n}</span><div><strong>${titre}</strong>${corps}</div></li>`;
+    let html = `<h2 class="sec-titre" id="suite-titre">What next?</h2><ol class="st">` + li(1, "You've taken stock", "");
+    const mot = suiteMot; suiteMot = "";
+    html += pas === 2 && e.renvoyer
+      ? li(2, "Your two views are together", `<p>${e.autre} hasn't seen them yet: they are only on this device. Send them over, that's where the conversation starts.</p><button class="btn" type="button" data-suite="action">Send our two views to ${e.autre}</button><p class="ok" id="suite-ok" hidden></p><p class="st-alt">${e.autre} is with you? <button type="button" data-suite="ensemble">Go to the next step</button></p>`)
+      : pas === 2
+      ? li(2, `${e.autre}'s view`, `<p>Each of us sees first what we do ourselves. ${e.autre} answers on their own, without seeing your answers, and you compare your two views.</p><button class="btn" type="button" data-suite="action">Invite ${e.autre} to answer</button><p class="ok" id="suite-ok" hidden></p><p class="st-alt">${e.autre} is with you? <button type="button" data-suite="ensemble">Go to the next step</button></p><p class="st-oser">Don't dare bring it up with ${e.autre}? <a href="../en-parler/" data-lien="oser-resultat" target="_blank" rel="noopener" hreflang="fr">Our advice (in French)<span class="sr"> (new tab)</span></a></p>`)
+      : li(2, S.cmp ? "Your two views are together" : "You answered together", mot ? `<p class="ok">${mot}</p>` : "");
+    if (e.possible) html += pas === 3
+      ? li(3, "Share things out differently", `<p>Each of you says what weighs on you, without the other seeing. The site suggests a split where nobody picks up what they dislike. Two minutes each.</p><button class="btn" type="button" data-suite="action">Start</button>`)
+      : pas > 3 ? li(3, "Your new split is ready", `<p class="st-alt"><button type="button" data-suite="revoir">See it again</button></p>`)
+      : li(3, "Share things out differently", `<p>Each of you says what weighs on you, the site suggests a split.</p>`);
+    html += li(e.possible ? 4 : 3, "Keep these results", pas === 4 ? `<p>They aren't stored anywhere. Save the link, and take stock again in three months to see what has changed.</p><button class="btn" type="button" data-suite="action">Save</button>` : `<p>And take stock again in three months.</p>`);
+    box.innerHTML = html + `</ol>`; box.hidden = false;
+    if (!e.possible) box.querySelectorAll(".st > li").forEach((l, i) => { const s = l.querySelector(".st-n"); if (i === 2 && !l.classList.contains("fait")) s.textContent = 3; });
+    const barre = document.getElementById("barre-envoyer"), txt = document.querySelector("#barre-partage .texte");
+    barre.dataset.mode = "suite";
+    barre.textContent = pas === 2 ? (e.renvoyer ? `Send to ${e.autre}` : `Invite ${e.autre}`) : pas === 3 ? "Start" : "Save";
+    txt.textContent = pas === 2 ? (e.renvoyer ? "Your two views are ready." : `And in ${e.autre}'s view?`) : pas === 3 ? "What if you shared things out differently?" : "Keep these results.";
+  }
+  // Tout ce qui n'est pas la suite se replie : la page ne montre que le résultat, la suite, puis des volets fermés.
+  function suiteRanger() {
+    const c = document.getElementById("creuser"); if (!c) return;
+    if (!c.dataset.pret) {
+      c.dataset.pret = "1";
+      c.innerHTML = `<h2 class="sec-titre">Dig deeper</h2>`;
+      const volet = (titre, sous, els) => {
+        if (!els.some(x => typeof x === "string" ? document.getElementById(x) : x)) return;   // bloc absent (version anglaise) : pas de volet vide
+        const d = document.createElement("details"); d.className = "cr";
+        d.innerHTML = `<summary><span><strong>${titre}</strong><small>${sous}</small></span></summary><div class="cr-corps"></div>`;
+        els.forEach(x => { const el = typeof x === "string" ? document.getElementById(x) : x; if (el) d.lastChild.appendChild(el); });
+        d.addEventListener("toggle", () => { if (d.open && window.__ga) gtag("event", "volet_resultat", { volet: titre }); });
+        c.appendChild(d); };
+      volet("The detail, family by family", "Who does what, from shopping to paperwork", ["parcat"]);
+      volet("With paid work", "Each person's total load", ["pro"]);
+      volet("Ideas to rebalance", "Drawn from your answers", ["reeq"]);
+      volet("And other couples?", "Your results next to households like yours", ["comparer"]);
+      volet("Fine-tune the results", "Correct an answer or a duration", ["affiner"]);
+      volet("Keep or send these results", "Link, phone, image", ["fin", "envoi-bloc"]);
+      volet("Advice and guides", "Talking it over, getting help", [document.querySelector("#e3 .pistes")]);
+      volet("And at work?", "Suggest it to your employer", ["plan-offre"]);
+      volet("Spread the word", "On your social networks", ["connaitre"]);
+    }
+  }
+  if (document.getElementById("suite")) {
+    document.querySelectorAll('#sec-nav button').forEach(b => { if (["parcat", "sec-parler", "comparer", "affiner"].includes(b.dataset.vers)) b.remove(); });
+    document.getElementById("suite").addEventListener("click", e => {
+      const b = e.target.closest("[data-suite]"); if (!b) return;
+      if (b.dataset.suite === "action") suiteAction("carte");
+      else if (b.dataset.suite === "ensemble") { pfGa("suite_clic", { origine: "carte-ensemble" }); PF.ensemble = true; renderSuite(); }
+      else if (b.dataset.suite === "revoir") { pfGa("suite_clic", { origine: "carte-revoir" }); pfOuvrir(); }
+    });
+    document.getElementById("barre-envoyer").addEventListener("click", e => { if (e.currentTarget.dataset.mode === "suite") { e.stopImmediatePropagation(); suiteAction("barre"); } }, true);
+    // Un bouton de section qui vise un volet fermé l'ouvre d'abord.
+    document.getElementById("sec-nav").addEventListener("click", e => { const b = e.target.closest("button[data-vers]"), c = b && document.getElementById(b.dataset.vers), d = c && c.closest("details"); if (d) d.open = true; }, true);
+  }
+  
 
   /* ---------- chacun de son côté, puis on compare (11/11/2026) ---------- */
   // Réponses d'une personne à partir des lettres du lien, dans l'ordre du catalogue.
@@ -2566,7 +2984,7 @@ try { if (location.hash.length < 2 && (/[?&]app=1/.test(location.search) || matc
       inv.querySelector("#cmp-inviter").addEventListener("click", async () => {
         const url = location.origin + location.pathname + "?comparer=" + moi + "#" + encode(), ok = inv.querySelector("#cmp-ok");
         if (window.__ga) gtag("event", "comparer_invite", { origine: "bloc" });
-        try { if (navigator.share) { await navigator.share({ title: "Qui y pense ?", text: INVITATION, url }); if (window.__ga) gtag("event", "comparer_envoye", { canal: "natif", origine: "bloc" }); return; } } catch (e) { if (e && e.name === "AbortError") return; }
+        try { if (navigator.share) { await navigator.share({ title: "Who thinks of it?", text: INVITATION, url }); if (window.__ga) gtag("event", "comparer_envoye", { canal: "natif", origine: "bloc" }); return; } } catch (e) { if (e && e.name === "AbortError") return; }
         try { await navigator.clipboard.writeText(INVITATION + " " + url); ok.textContent = `Message and link copied: paste them into a message to ${autre}.`; if (window.__ga) gtag("event", "comparer_envoye", { canal: "copie", origine: "bloc" }); } catch (e) { ok.textContent = url; }
         ok.hidden = false;
       });

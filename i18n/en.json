@@ -28,7 +28,13 @@
   "age_petit",
   "[data-qui]",
   "b.dataset.qui === sujet",
-  "data-qui="
+  "data-qui=",
+  ", qui:",
+  "PF.premier = PF.qui",
+  ") : qui ===",
+  "${qui(PF.place[x.t.id])}",
+  "${x(nomB())}, ${jour}",
+  "!!S.cmp || qui ==="
  ],
  "remplacements": [
   [
@@ -1856,12 +1862,12 @@
    "<p class=\"relue-ligne\">Method reviewed by <a href=\"https://scholar.google.com/citations?user=NvyXlTEAAAAJ&amp;hl=en\" target=\"_blank\" rel=\"noopener\" data-lien=\"relue-nom\">Marta Domínguez-Folgueras</a>, professor of sociology at Sciences Po and a specialist in the division of domestic work. <a href=\"../methode/\" data-lien=\"relue-methode\" hreflang=\"fr\">See the method (in French)</a></p>"
   ],
   [
-   "<nav class=\"fil\" id=\"fil\" aria-label=\"Étapes\"><span data-n=\"1\"><a href=\"#nomA\" id=\"fil-vous\">Vous</a></span><span data-n=\"2\">Qui y pense</span><span data-n=\"3\">Le résultat</span></nav>",
-   "<nav class=\"fil\" id=\"fil\" aria-label=\"Steps\"><span data-n=\"1\"><a href=\"#nomA\" id=\"fil-vous\">You</a></span><span data-n=\"2\">Who thinks of it</span><span data-n=\"3\">Your results</span></nav>"
+   "<nav class=\"fil\" id=\"fil\" aria-label=\"Étapes\"><span data-n=\"1\"><a href=\"#nomA\" id=\"fil-vous\">Vous</a></span><span data-n=\"2\">Qui y pense</span><span data-n=\"3\">Le résultat</span><span data-n=\"4\" hidden>Répartir</span></nav>",
+   "<nav class=\"fil\" id=\"fil\" aria-label=\"Steps\"><span data-n=\"1\"><a href=\"#nomA\" id=\"fil-vous\">You</a></span><span data-n=\"2\">Who thinks of it</span><span data-n=\"3\">Your results</span><span data-n=\"4\" hidden>Share out</span></nav>"
   ],
   [
-   "<button type=\"button\" data-vers=\"sec-resultat\" aria-current=\"true\">Résultat</button><button type=\"button\" data-vers=\"parcat\">Détail</button><button type=\"button\" data-vers=\"sec-parler\">En parler</button><button type=\"button\" data-vers=\"comparer\">Comparer</button><button type=\"button\" data-vers=\"affiner\">Affiner</button>",
-   "<button type=\"button\" data-vers=\"sec-resultat\" aria-current=\"true\">Result</button><button type=\"button\" data-vers=\"parcat\">Detail</button><button type=\"button\" data-vers=\"sec-parler\">Talk it over</button><button type=\"button\" data-vers=\"comparer\">Compare</button><button type=\"button\" data-vers=\"affiner\">Adjust</button>"
+   "<button type=\"button\" data-vers=\"sec-resultat\" aria-current=\"true\">Résultat</button><button type=\"button\" data-vers=\"parcat\">Détail</button><button type=\"button\" data-vers=\"suite\">La suite</button><button type=\"button\" data-vers=\"creuser\">Pour creuser</button><button type=\"button\" data-vers=\"sec-parler\">En parler</button><button type=\"button\" data-vers=\"comparer\">Comparer</button><button type=\"button\" data-vers=\"affiner\">Affiner</button>",
+   "<button type=\"button\" data-vers=\"sec-resultat\" aria-current=\"true\">Result</button><button type=\"button\" data-vers=\"parcat\">Detail</button><button type=\"button\" data-vers=\"suite\">What next</button><button type=\"button\" data-vers=\"creuser\">Dig deeper</button><button type=\"button\" data-vers=\"sec-parler\">Talk it over</button><button type=\"button\" data-vers=\"comparer\">Compare</button><button type=\"button\" data-vers=\"affiner\">Adjust</button>"
   ],
   [
    "<nav class=\"menu\" id=\"menu\" aria-label=\"Site\"><div class=\"menu-appel\"><a class=\"btn\" href=\"#nomA\" data-go>Faire le point</a><span>Gratuit et sans inscription</span></div><div class=\"menu-g menu-foyer\"><p class=\"menu-titre\">Pour votre foyer</p><div class=\"sous\"><button type=\"button\" class=\"sous-btn\" aria-expanded=\"false\" aria-controls=\"menu-guides\">Guides</button><div class=\"sous-liste\" id=\"menu-guides\"><a href=\"guides/#garde\">Faire garder les enfants</a><a href=\"guides/#maison\">Se faire aider à la maison</a><a href=\"guides/#proches\">Aider un proche</a><a href=\"guides/#sante\">Santé du foyer</a><a href=\"guides/#papiers\">Papiers et budget</a><a href=\"guides/#quotidien\">Organiser le quotidien</a><a class=\"tous\" href=\"guides/\" data-lien=\"guides-menu\"><span class=\"l-b\">Tous les guides</span><span class=\"l-m\">Guides pratiques</span></a></div></div><a href=\"blog/\">Articles</a><a href=\"chiffres/\">Chiffres</a></div><div class=\"menu-g menu-pros\"><p class=\"menu-titre\">Pour les pros</p><div class=\"sous\"><button type=\"button\" class=\"sous-btn\" aria-expanded=\"false\" aria-controls=\"menu-pros\">Pour les pros</button><div class=\"sous-liste large\" id=\"menu-pros\"><a href=\"professionnels/\" data-lien=\"pro-menu\">Professionnels<small>Du couple et de la famille&nbsp;: affiche et cartes à remettre</small></a><a href=\"entreprises/\">Entreprises<small>Parler de la charge mentale au travail</small></a><a href=\"partenaires/\">Partenaires<small>Soutenir le baromètre 2027</small></a><a href=\"presse/\">Presse<small>Dossier et chiffres</small></a></div></div></div><div class=\"menu-g menu-projet\"><p class=\"menu-titre\">Le projet</p><div class=\"sous\"><button type=\"button\" class=\"sous-btn\" aria-expanded=\"false\" aria-controls=\"menu-projet\">À propos</button><div class=\"sous-liste\" id=\"menu-projet\"><a href=\"methode/\">Méthode</a><a href=\"charte/\">Charte</a><a href=\"soutenir/\" data-lien=\"soutenir-menu\" data-soutenir=\"menu\">Soutenir</a><a href=\"mailto:contact@quiypense.org\">Contact</a></div></div></div><a class=\"btn petit menu-go\" href=\"#nomA\" id=\"menu-go\" data-go>Faire le point</a><div class=\"menu-bas\"><span class=\"menu-reseaux\"><a href=\"https://www.instagram.com/quiypense/\" aria-label=\"Instagram\" target=\"_blank\" rel=\"noopener me\"><svg viewBox=\"0 0 24 24\" aria-hidden=\"true\" focusable=\"false\"><path fill-rule=\"evenodd\" d=\"M7 2h10a5 5 0 0 1 5 5v10a5 5 0 0 1-5 5H7a5 5 0 0 1-5-5V7a5 5 0 0 1 5-5zm0 2a3 3 0 0 0-3 3v10a3 3 0 0 0 3 3h10a3 3 0 0 0 3-3V7a3 3 0 0 0-3-3H7zm5 3.5a4.5 4.5 0 1 1 0 9 4.5 4.5 0 0 1 0-9zm0 2a2.5 2.5 0 1 0 0 5 2.5 2.5 0 0 0 0-5zM17.5 5.3a1.2 1.2 0 1 1 0 2.4 1.2 1.2 0 0 1 0-2.4z\"/></svg></a><a href=\"https://www.facebook.com/profile.php?id=61596506253068\" aria-label=\"Facebook\" target=\"_blank\" rel=\"noopener me\"><svg viewBox=\"0 0 24 24\" aria-hidden=\"true\" focusable=\"false\"><path d=\"M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z\"/></svg></a></span><a class=\"langue\" href=\"en/\" hreflang=\"en\" lang=\"en\">English</a></div></nav>",
@@ -1918,6 +1924,386 @@
   [
    "` Vous ne voyez pas les réponses de ${p1}, et ${p1} ne verra les vôtres que si vous les lui envoyez.`",
    "` You don't see ${p1}'s answers, and ${p1} will only see yours if you send them.`"
+  ],
+  [
+   "<p class=\"jauge-txt\"><strong>Plus de 33&nbsp;000 foyers</strong> ont fait le point. Nous en espérons 50&nbsp;000 avant le baromètre 2027&nbsp;: chaque couple à qui vous l'envoyez nous en rapproche.</p>",
+   "<p class=\"jauge-txt\"><strong>Over 33,000 households</strong> have taken stock. We hope to reach 50,000 before the 2027 barometer: every couple you send it to brings us closer.</p>"
+  ],
+  [
+   "const PF_VAL = [[0, \"Ça me va\"], [1, \"Bof\"], [3, \"Je n'aime pas\"]];",
+   "const PF_VAL = [[0, \"Fine by me\"], [1, \"Meh\"], [3, \"I dislike it\"]];"
+  ],
+  [
+   "k === \"b\" ? nomB() : \"chacun son tour\";",
+   "k === \"b\" ? nomB() : \"taking turns\";"
+  ],
+  [
+   "return `Notre répartition (Qui y pense ?)\\n`",
+   "return `Our share-out (Who thinks of it?)\\n`"
+  ],
+  [
+   "+ `\\n\\nRevoir notre résultat : ${",
+   "+ `\\n\\nSee our results again: ${"
+  ],
+  [
+   "`<td class=\"o t\">un sur deux</td>`",
+   "`<td class=\"o t\">every other time</td>`"
+  ],
+  [
+   "<span class=\"h\">${hm5(y.h)}/j</span></td>",
+   "<span class=\"h\">${hm5(y.h)}/day</span></td>"
+  ],
+  [
+   "<title>Notre répartition, Qui y pense ?</title>",
+   "<title>Our share-out, Who thinks of it?</title>"
+  ],
+  [
+   "<div class=\"tete\"><p class=\"m\">Qui y pense&nbsp;?<i></i><i></i></p></div><h1>Notre répartition</h1><p class=\"d\">${x(nomA())} et ${x(nomB())}, le ${jour}. Un partage à discuter, à ajuster ensemble.</p>",
+   "<div class=\"tete\"><p class=\"m\">Who thinks of it?<i></i><i></i></p></div><h1>Our share-out</h1><p class=\"d\">${x(nomA())} and ${x(nomB())}, ${jour}. A split to discuss and adjust together.</p>"
+  ],
+  [
+   "<p class=\"parts\"><span>Part de ${x(nomA())} :</span><span>temps à faire <span class=\"jauge\">",
+   "<p class=\"parts\"><span>${x(nomA())}'s share:</span><span>time spent doing <span class=\"jauge\">"
+  ],
+  [
+   "${pa} %</span><span>charge mentale <span class=\"jauge\">",
+   "${pa}%</span><span>mental load <span class=\"jauge\">"
+  ],
+  [
+   "${100 - ma}%;background:#645195\"></i></span> ${ma} %</span></p>",
+   "${100 - ma}%;background:#645195\"></i></span> ${ma}%</span></p>"
+  ],
+  [
+   "<table><thead><tr><th>Tâche et temps par jour</th>",
+   "<table><thead><tr><th>Task and time per day</th>"
+  ],
+  [
+   "<tfoot><tr><td>Total${tour ? `, dont ${tour} ${tour > 1 ? \"tâches\" : \"tâche\"} chacun son tour` : \"\"}</td><td>${nb(\"a\")} ${nb(\"a\") > 1 ? \"tâches\" : \"tâche\"}, ${sem(\"a\")}/sem.</td><td>${nb(\"b\")} ${nb(\"b\") > 1 ? \"tâches\" : \"tâche\"}, ${sem(\"b\")}/sem.</td></tr></tfoot></table>",
+   "<tfoot><tr><td>Total${tour ? `, including ${tour} ${tour > 1 ? \"tasks\" : \"task\"} taking turns` : \"\"}</td><td>${nb(\"a\")} ${nb(\"a\") > 1 ? \"tasks\" : \"task\"}, ${sem(\"a\")}/wk</td><td>${nb(\"b\")} ${nb(\"b\") > 1 ? \"tasks\" : \"task\"}, ${sem(\"b\")}/wk</td></tr></tfoot></table>"
+  ],
+  [
+   "<p class=\"act\"><button type=\"button\" onclick=\"print()\">Imprimer pour le frigo</button><a href=\"${x(lien)}\">Revoir notre résultat</a></p>",
+   "<p class=\"act\"><button type=\"button\" onclick=\"print()\">Print it for the fridge</button><a href=\"${x(lien)}\">See our results again</a></p>"
+  ],
+  [
+   "<p class=\"p\">Fait sur quiypense.org, gratuit et sans inscription. Ce fichier reste sur votre appareil : rien n'est envoyé.</p>",
+   "<p class=\"p\">Made on quiypense.org/en/, free and with no sign-up. This file stays on your device: nothing is sent.</p>"
+  ],
+  [
+   "data-pf=\"fermer\">Retour au résultat</button></div><div class=\"pf-prog\" role=\"progressbar\" aria-label=\"Avancement\"",
+   "data-pf=\"fermer\">Back to your results</button></div><div class=\"pf-prog\" role=\"progressbar\" aria-label=\"Progress\""
+  ],
+  [
+   "<h2 id=\"prefs-titre\">Et si vous répartissiez autrement&nbsp;?</h2>",
+   "<h2 id=\"prefs-titre\">What if you shared things out differently?</h2>"
+  ],
+  [
+   "<li><strong>Chacun dit ce qui lui pèse.</strong> Tâche par tâche, sans que l'autre le voie. Deux minutes chacun, sur ce téléphone.</li>",
+   "<li><strong>Each of you says what weighs on you.</strong> Task by task, without the other seeing. Two minutes each, on this phone.</li>"
+  ],
+  [
+   "<li><strong>Le site propose un partage.</strong> Personne ne récupère ce qu'il n'aime pas, et le temps${proRetenu() ? \", travail payé compris,\" : \"\"} comme la charge mentale restent équilibrés.</li>",
+   "<li><strong>The site suggests a split.</strong> Nobody picks up what they dislike, and time${proRetenu() ? \", paid work included,\" : \"\"} and the mental load both stay balanced.</li>"
+  ],
+  [
+   "<li><strong>Vous ajustez à deux.</strong> Une piste à discuter, rien d'obligatoire.</li></ol>",
+   "<li><strong>You adjust it together.</strong> An idea to discuss, nothing binding.</li></ol>"
+  ],
+  [
+   "<p class=\"pf-q\">Qui commence&nbsp;?</p>",
+   "<p class=\"pf-q\">Who goes first?</p>"
+  ],
+  [
+   "<p class=\"pf-tour\"><span>Au tour de ${Q(k)}</span><span class=\"pf-pas\">${PF.fam + 1} sur ${n}</span></p>",
+   "<p class=\"pf-tour\"><span>${Q(k)}'s turn</span><span class=\"pf-pas\">${PF.fam + 1} of ${n}</span></p>"
+  ],
+  [
+   "`Ce que chaque tâche vous coûte, que vous la fassiez aujourd'hui ou non. ${pfNom(pfAutre(k))} ne verra jamais vos réponses, seulement le partage proposé.` : `${pfNom(pfAutre(k))} ne verra pas vos réponses.`",
+   "`How much each task costs you, whether you do it today or not. ${pfNom(pfAutre(k))} will never see your answers, only the suggested split.` : `${pfNom(pfAutre(k))} won't see your answers.`"
+  ],
+  [
+   "<div class=\"pf-ligne pf-tout\"><span>Même avis pour tout</span>",
+   "<div class=\"pf-ligne pf-tout\"><span>Same answer for all</span>"
+  ],
+  [
+   "data-pf=\"prec\">Précédent</button>",
+   "data-pf=\"prec\">Previous</button>"
+  ],
+  [
+   "${!dern ? \"Suivant\" : second ? \"Voir le partage\" : `Au tour de ${pfNom(pfAutre(k))}`}",
+   "${!dern ? \"Next\" : second ? \"See the split\" : `${pfNom(pfAutre(k))}'s turn`}"
+  ],
+  [
+   "<p class=\"small muted pf-bof\">Sans réponse, on retient «&nbsp;Bof&nbsp;».</p>",
+   "<p class=\"small muted pf-bof\">With no answer, we count it as “Meh”.</p>"
+  ],
+  [
+   "<p class=\"pf-gros\">${Q(k)}, à vous</p><p class=\"muted\">${autre} a déjà dit ce qui lui pèse, sans que vous le voyiez. Deux minutes pour faire de même, et le site propose un partage.</p><button class=\"btn\" type=\"button\" data-pf=\"go\">Je suis ${pfNom(k)}, je commence</button>",
+   "<p class=\"pf-gros\">${Q(k)}, over to you</p><p class=\"muted\">${autre} has already said what weighs on them, without you seeing. Two minutes to do the same, and the site suggests a split.</p><button class=\"btn\" type=\"button\" data-pf=\"go\">I'm ${pfNom(k)}, let's start</button>"
+  ],
+  [
+   "<p class=\"pf-gros\">Passez le téléphone à ${Q(k)}</p><p class=\"muted\">Les réponses de ${autre} sont cachées.</p><button class=\"btn\" type=\"button\" data-pf=\"go\">Je suis ${pfNom(k)}, je commence</button>",
+   "<p class=\"pf-gros\">Pass the phone to ${Q(k)}</p><p class=\"muted\">${autre}'s answers are hidden.</p><button class=\"btn\" type=\"button\" data-pf=\"go\">I'm ${pfNom(k)}, let's start</button>"
+  ],
+  [
+   "<h3>${pfNom(k)} n'est pas à côté&nbsp;?</h3><p>Envoyez-lui le lien&nbsp;: ${pfNom(k)} répond de son côté, quand il y a deux minutes, et voit le partage proposé.</p>",
+   "<h3>${pfNom(k)} isn't with you?</h3><p>Send the link: ${pfNom(k)} answers on their own, whenever they have two minutes, and sees the suggested split.</p>"
+  ],
+  [
+   "data-pf=\"lien\">Copier le lien</button></div>",
+   "data-pf=\"lien\">Copy the link</button></div>"
+  ],
+  [
+   "<p class=\"small muted\">Le lien contient vos réponses sous une forme codée&nbsp;: elles ne s'affichent pas chez ${pfNom(k)}.</p></div>",
+   "<p class=\"small muted\">The link holds your answers in coded form: they are not shown to ${pfNom(k)}.</p></div>"
+  ],
+  [
+   "data-pf=\"revenir\">Je suis ${autre}, revenir à mes réponses</button>",
+   "data-pf=\"revenir\">I'm ${autre}, back to my answers</button>"
+  ],
+  [
+   "const sem = h => hm(h * 7, h * 7 >= 10) + \" par semaine\";",
+   "const sem = h => hm(h * 7, h * 7 >= 10) + \" a week\";"
+  ],
+  [
+   "html += `<h2 id=\"prefs-titre\">Un partage à discuter</h2><p class=\"pf-intro\">${subis.length ? `Pour garder l'équilibre, ${subis.length === 1 ? \"une tâche reste\" : subis.length + \" tâches restent\"} chez quelqu'un qui ne l'aime pas. Le reste évite à chacun ce qui lui pèse.` : \"Personne ne récupère une tâche qu'il n'aime pas.\"}${tour.length ? \" Ce que vous n'aimez ni l'un ni l'autre se fait chacun son tour.\" : \"\"}</p>`;",
+   "html += `<h2 id=\"prefs-titre\">A split to discuss</h2><p class=\"pf-intro\">${subis.length ? `To keep things balanced, ${subis.length === 1 ? \"one task stays\" : subis.length + \" tasks stay\"} with someone who dislikes it. The rest spares each of you what weighs on you.` : \"Nobody picks up a task they dislike.\"}${tour.length ? \" What neither of you likes, you take turns at.\" : \"\"}</p>`;"
+  ],
+  [
+   "<span class=\"v\">${v1 !== v0 ? `<s>${v0} %</s>` : \"\"}${v1} %</span>",
+   "<span class=\"v\">${v1 !== v0 ? `<s>${v0}%</s>` : \"\"}${v1}%</span>"
+  ],
+  [
+   "let lignes = ligne(\"Temps à faire\", pa0, pa1) + ligne(\"Charge mentale\", ma0, ma1);",
+   "let lignes = ligne(\"Time spent doing\", pa0, pa1) + ligne(\"Mental load\", ma0, ma1);"
+  ],
+  [
+   "lignes += ligne(\"Temps total, travail payé compris\",",
+   "lignes += ligne(\"Total time, paid work included\","
+  ],
+  [
+   "<div class=\"reeq-effet\" aria-live=\"polite\"><strong>Part de ${nomA()}, aujourd'hui et avec ce partage</strong>${lignes}</div>",
+   "<div class=\"reeq-effet\" aria-live=\"polite\"><strong>${nomA()}'s share, today and with this split</strong>${lignes}</div>"
+  ],
+  [
+   "title=\"Déplacer\"><span>${x.t.nom}</span><span class=\"h\">${hm5(x.h)}/j</span>",
+   "title=\"Move\"><span>${x.t.nom}</span><span class=\"h\">${hm5(x.h)}/day</span>"
+  ],
+  [
+   "<p class=\"pf-tot\">${xs.length} ${xs.length > 1 ? \"tâches\" : \"tâche\"}, ${sem(tot)}${k === \"tour\" ? \" chacun\" : \"\"}</p>`",
+   "<p class=\"pf-tot\">${xs.length} ${xs.length > 1 ? \"tasks\" : \"task\"}, ${sem(tot)}${k === \"tour\" ? \" each\" : \"\"}</p>`"
+  ],
+  [
+   "(ch.length ? `<p class=\"pf-sous\">Ce qui change</p><ul>${ch.map(item).join(\"\")}</ul>` : xs.length ? `<p class=\"vide\">Rien ne change ici.</p>` : `<p class=\"vide\">Rien ici.</p>`)",
+   "(ch.length ? `<p class=\"pf-sous\">What changes</p><ul>${ch.map(item).join(\"\")}</ul>` : xs.length ? `<p class=\"vide\">Nothing changes here.</p>` : `<p class=\"vide\">Nothing here.</p>`)"
+  ],
+  [
+   "${meme.length > 1 ? `${meme.length} tâches qui ne changent pas` : \"1 tâche qui ne change pas\"}",
+   "${meme.length > 1 ? `${meme.length} tasks that don't change` : \"1 task that doesn't change\"}"
+  ],
+  [
+   "<p class=\"small muted pf-aide\">Touchez une tâche pour la déplacer, les parts se recalculent.</p><div class=\"pf-cols\">${col(\"ca\", \"Plutôt pour \" + nomA(), \"a\")}${col(\"cb\", \"Plutôt pour \" + nomB(), \"b\")}${col(\"ct\", \"Chacun son tour\", \"tour\")}</div>",
+   "<p class=\"small muted pf-aide\">Tap a task to move it, the shares are worked out again.</p><div class=\"pf-cols\">${col(\"ca\", \"Best for \" + nomA(), \"a\")}${col(\"cb\", \"Best for \" + nomB(), \"b\")}${col(\"ct\", \"Taking turns\", \"tour\")}</div>"
+  ],
+  [
+   "noms.slice(0, 3).join(\", \") + \" et \" + (noms.length - 3) + \" autres tâches\" : noms.length > 1 ? noms.slice(0, -1).join(\", \") + \" et \" + noms[noms.length - 1] : noms[0];",
+   "noms.slice(0, 3).join(\", \") + \" and \" + (noms.length - 3) + \" other tasks\" : noms.length > 1 ? noms.slice(0, -1).join(\", \") + \" and \" + noms[noms.length - 1] : noms[0];"
+  ],
+  [
+   "<h3>Ou les confier à quelqu'un</h3><p>Ni l'un ni l'autre n'aime ${liste}&nbsp;: ${hm(hs, hs >= 10)} par semaine en tout. Une aide à domicile peut les reprendre, et la moitié du coût revient en crédit d'impôt.</p><p><a href=\"guides/cout-heure-aide-a-domicile/\" data-lien=\"prefs-aide\" target=\"_blank\" rel=\"noopener\">Ce que coûte vraiment une heure d'aide à domicile</a> · <a href=\"guides/cesu-prefinance/\" data-lien=\"prefs-cesu\" target=\"_blank\" rel=\"noopener\">le CESU préfinancé</a></p>",
+   "<h3>Or hand them over to someone</h3><p>Neither of you likes ${liste}: ${hm(hs, hs >= 10)} a week in all. A home help could take them on (in France, half of the cost comes back as a tax credit).</p><p><a href=\"../guides/cout-heure-aide-a-domicile/\" data-lien=\"prefs-aide\" target=\"_blank\" rel=\"noopener\" hreflang=\"fr\">What an hour of home help really costs (in French)</a></p>"
+  ],
+  [
+   "`<div class=\"pf-partenaire\">Préprod : emplacement prévu pour l'offre d'un partenaire (parcours service à domicile), affiché seulement ici, avec la mention « partenaire », et seulement quand une tâche de son périmètre n'est voulue par personne.</div>`",
+   "`<div class=\"pf-partenaire\">Preprod: space for a partner offer (home services), shown only here, labelled “partner”, and only when nobody wants a task within its scope.</div>`"
+  ],
+  [
+   "aria-controls=\"pf-garder\">Garder ce partage</button><button class=\"btn secondary\" type=\"button\" data-pf=\"fermer\">Revenir au résultat</button></div>",
+   "aria-controls=\"pf-garder\">Keep this split</button><button class=\"btn secondary\" type=\"button\" data-pf=\"fermer\">Back to your results</button></div>"
+  ],
+  [
+   "data-pf=\"partager\">Partager</button><button class=\"btn secondary\" type=\"button\" data-pf=\"fichier\">Enregistrer</button><button class=\"btn secondary\" type=\"button\" data-pf=\"imprimer\">Imprimer</button>${window.__installer ? `<button class=\"btn secondary\" type=\"button\" data-installer=\"partage\">Installer sur mon téléphone</button>` : \"\"}",
+   "data-pf=\"partager\">Share</button><button class=\"btn secondary\" type=\"button\" data-pf=\"fichier\">Save</button><button class=\"btn secondary\" type=\"button\" data-pf=\"imprimer\">Print</button>${window.__installer ? `<button class=\"btn secondary\" type=\"button\" data-installer=\"partage\">Install on my phone</button>` : \"\"}"
+  ],
+  [
+   "id=\"pf-copie\" hidden>Copié. Collez-le dans une conversation ou une note, ou <button class=\"pf-lien\" type=\"button\" data-pf=\"pmail\">envoyez-le par e-mail</button>.</p>",
+   "id=\"pf-copie\" hidden>Copied. Paste it into a chat or a note, or <button class=\"pf-lien\" type=\"button\" data-pf=\"pmail\">send it by email</button>.</p>"
+  ],
+  [
+   "data-pf=\"auto\">Revenir à la proposition</button> · <button class=\"pf-lien\" type=\"button\" data-pf=\"refaire\">Refaire les préférences</button> · <a href=\"blog/parler-repartition-couple.html\" data-lien=\"parler-prefs\" target=\"_blank\" rel=\"noopener\">En parler sans dispute</a></p>",
+   "data-pf=\"auto\">Back to the suggestion</button> · <button class=\"pf-lien\" type=\"button\" data-pf=\"refaire\">Redo the preferences</button> · <a href=\"blog/talking-about-chores-without-a-row.html\" data-lien=\"parler-prefs\" target=\"_blank\" rel=\"noopener\">Talk it over without a row</a></p>"
+  ],
+  [
+   "<p class=\"pf-app-sur\">L'application</p><h3 id=\"pf-app-titre\">Ce partage, dans votre poche</h3>",
+   "<p class=\"pf-app-sur\">The app</p><h3 id=\"pf-app-titre\">This split, in your pocket</h3>"
+  ],
+  [
+   "<ul><li>Des rappels pour les tâches de chacun</li><li>Une liste commune, à cocher à deux</li><li>Refaire le partage dans trois mois, en un geste</li></ul>",
+   "<ul><li>Reminders for each person's tasks</li><li>A shared list to tick off together</li><li>Redo the split in three months, in one tap</li></ul>"
+  ],
+  [
+   "data-choix=\"2,99-par-mois\">2,99&nbsp;€ par mois</button><button class=\"btn secondary\" type=\"button\" data-pf=\"app\" data-choix=\"19-une-fois\">19&nbsp;€ une fois</button>",
+   "data-choix=\"2,99-par-mois\">€2.99 a month</button><button class=\"btn secondary\" type=\"button\" data-pf=\"app\" data-choix=\"19-une-fois\">€19 one-off</button>"
+  ],
+  [
+   "data-choix=\"non\">Pas pour nous</button></p>`",
+   "data-choix=\"non\">Not for us</button></p>`"
+  ],
+  [
+   "`<p class=\"muted\">C'est noté, merci.</p>`",
+   "`<p class=\"muted\">Noted, thank you.</p>`"
+  ],
+  [
+   "`<p class=\"muted\">Merci. Un seul message, le jour où elle sort.</p>`",
+   "`<p class=\"muted\">Thank you. Just one message, on the day it comes out.</p>`"
+  ],
+  [
+   "<p>Elle n'existe pas encore&nbsp;: votre choix nous aide à décider de la faire, merci. Laissez une adresse pour être prévenus à sa sortie.</p>",
+   "<p>It doesn't exist yet: your choice helps us decide whether to build it, thank you. Leave an address to hear when it comes out.</p>"
+  ],
+  [
+   "placeholder=\"votre e-mail\" autocomplete=\"email\" aria-label=\"Votre e-mail\"><button class=\"btn\" type=\"submit\">Me prévenir</button></form>",
+   "placeholder=\"your email\" autocomplete=\"email\" aria-label=\"Your email\"><button class=\"btn\" type=\"submit\">Let me know</button></form>"
+  ],
+  [
+   "<p class=\"small muted\">Nous vous répondrons avec le lien de votre résultat, puis une seule fois, le jour où elle sort.</p>`}</section>",
+   "<p class=\"small muted\">We'll reply with the link to your results, then only once, on the day it comes out.</p>`}</section>"
+  ],
+  [
+   "<section class=\"soutien pf-soutien\"><h3>Ce partage vous a servi&nbsp;?</h3><p class=\"muted\">Qui y pense&nbsp;? est gratuit, sans inscription, et fait sur du temps libre.</p>",
+   "<section class=\"soutien pf-soutien\"><h3>Was this split useful?</h3><p class=\"muted\">Who thinks of it? is free, with no sign-up, and made in our spare time.</p>"
+  ],
+  [
+   "utm_medium=repartition&amp;utm_campaign=soutenir\" target=\"_blank\" rel=\"noopener\" data-pf-soutenir><span>Remercier d'un café (2&nbsp;€)</span></a>",
+   "utm_medium=repartition-en&amp;utm_campaign=soutenir\" target=\"_blank\" rel=\"noopener\" data-pf-soutenir><span>Say thanks with a coffee (€2)</span></a>"
+  ],
+  [
+   "encodeURIComponent(\"On vient de faire le point à deux sur qui fait quoi à la maison, et surtout qui y pense : 50 tâches, une dizaine de minutes, gratuit et sans inscription. Essayez, vous nous direz : \" + SITE + \"?utm_source=whatsapp&utm_medium=amis\")}\" target=\"_blank\" rel=\"noopener\" data-pf-amis>L'envoyer à un couple d'amis</a>",
+   "encodeURIComponent(\"We've just taken stock together of who does what at home, and above all who thinks of it: 50 tasks, about ten minutes, free and with no sign-up. Give it a go and tell us: \" + SITE + \"?utm_source=whatsapp&utm_medium=amis\")}\" target=\"_blank\" rel=\"noopener\" data-pf-amis>Send it to a couple of friends</a>"
+  ],
+  [
+   "html += `<small class=\"note\">L'autre ne voit jamais vos réponses, seulement le partage proposé. Elles rejoignent la copie anonymisée de l'étude, sans prénom, comme votre résultat.</small>`;",
+   "html += `<small class=\"note\">The other person never sees your answers, only the suggested split. They join the study's anonymised copy, with no first names, like your results.</small>`;"
+  ],
+  [
+   "txt = \"J'ai dit ce qui me pèse dans les tâches de la maison, à ton tour, de ton côté. Deux minutes, et le site nous propose un partage.\";",
+   "txt = \"I've said which household tasks weigh on me, now it's your turn, on your own. Two minutes, and the site suggests a split for us.\";"
+  ],
+  [
+   "enc(\"À ton tour : ce qui te pèse à la maison\")",
+   "enc(\"Your turn: what weighs on you at home\")"
+  ],
+  [
+   "ok.textContent = `Lien copié : envoyez-le à ${autre}.`; } catch (x) { ok.textContent = url; }",
+   "ok.textContent = `Link copied: send it to ${autre}.`; } catch (x) { ok.textContent = url; }"
+  ],
+  [
+   "encodeURIComponent(\"Notre répartition (Qui y pense ?)\") + \"&body=\"",
+   "encodeURIComponent(\"Our share-out (Who thinks of it?)\") + \"&body=\""
+  ],
+  [
+   "l.download = \"notre-repartition.html\";",
+   "l.download = \"our-share-out.html\";"
+  ],
+  [
+   "await navigator.share({ title: \"Notre répartition (Qui y pense ?)\", text: txt });",
+   "await navigator.share({ title: \"Our share-out (Who thinks of it?)\", text: txt });"
+  ],
+  [
+   "await navigator.share({ title: \"Qui y pense ?\", text: INVITATION, url });",
+   "await navigator.share({ title: \"Who thinks of it?\", text: INVITATION, url });"
+  ],
+  [
+   "ok.textContent = `Message et lien copiés : collez-les dans un message à ${e.autre}.`;",
+   "ok.textContent = `Message and link copied: paste them into a message to ${e.autre}.`;"
+  ],
+  [
+   "await navigator.share({ title: \"Qui y pense ?\", text: \"J'ai répondu de mon côté. Voici nos deux regards, côte à côte. On en parle ?\", url });",
+   "await navigator.share({ title: \"Who thinks of it?\", text: \"I've answered on my side. Here are our two views, side by side. Shall we talk about it?\", url });"
+  ],
+  [
+   "suiteMot = `Lien copié : envoyez-le à ${e.autre}.`;",
+   "suiteMot = `Link copied: send it to ${e.autre}.`;"
+  ],
+  [
+   "<h2 class=\"sec-titre\" id=\"suite-titre\">Et maintenant&nbsp;?</h2><ol class=\"st\">` + li(1, \"Vous avez fait le point\", \"\");",
+   "<h2 class=\"sec-titre\" id=\"suite-titre\">What next?</h2><ol class=\"st\">` + li(1, \"You've taken stock\", \"\");"
+  ],
+  [
+   "li(2, \"Vos deux regards sont réunis\", `<p>${e.autre} ne les a pas encore vus : ils ne sont que sur cet appareil. Envoyez-les-lui, c'est par là que la discussion commence.</p><button class=\"btn\" type=\"button\" data-suite=\"action\">Envoyer nos deux regards à ${e.autre}</button><p class=\"ok\" id=\"suite-ok\" hidden></p><p class=\"st-alt\">${e.autre} est à côté de vous&nbsp;? <button type=\"button\" data-suite=\"ensemble\">Passez à la suite</button></p>`)",
+   "li(2, \"Your two views are together\", `<p>${e.autre} hasn't seen them yet: they are only on this device. Send them over, that's where the conversation starts.</p><button class=\"btn\" type=\"button\" data-suite=\"action\">Send our two views to ${e.autre}</button><p class=\"ok\" id=\"suite-ok\" hidden></p><p class=\"st-alt\">${e.autre} is with you? <button type=\"button\" data-suite=\"ensemble\">Go to the next step</button></p>`)"
+  ],
+  [
+   "li(2, `Le regard de ${e.autre}`, `<p>Chacun voit d'abord ce qu'il fait. ${e.autre} répond de son côté, sans voir vos réponses, et vous comparez vos deux regards.</p><button class=\"btn\" type=\"button\" data-suite=\"action\">Inviter ${e.autre} à répondre</button><p class=\"ok\" id=\"suite-ok\" hidden></p><p class=\"st-alt\">${e.autre} est à côté de vous&nbsp;? <button type=\"button\" data-suite=\"ensemble\">Passez à la suite</button></p><p class=\"st-oser\">Vous n'osez pas en parler à ${e.autre}&nbsp;? <a href=\"en-parler/\" data-lien=\"oser-resultat\" target=\"_blank\" rel=\"noopener\">Nos conseils<span class=\"sr\"> (nouvel onglet)</span></a></p>`)",
+   "li(2, `${e.autre}'s view`, `<p>Each of us sees first what we do ourselves. ${e.autre} answers on their own, without seeing your answers, and you compare your two views.</p><button class=\"btn\" type=\"button\" data-suite=\"action\">Invite ${e.autre} to answer</button><p class=\"ok\" id=\"suite-ok\" hidden></p><p class=\"st-alt\">${e.autre} is with you? <button type=\"button\" data-suite=\"ensemble\">Go to the next step</button></p><p class=\"st-oser\">Don't dare bring it up with ${e.autre}? <a href=\"../en-parler/\" data-lien=\"oser-resultat\" target=\"_blank\" rel=\"noopener\" hreflang=\"fr\">Our advice (in French)<span class=\"sr\"> (new tab)</span></a></p>`)"
+  ],
+  [
+   ": li(2, S.cmp ? \"Vos deux regards sont réunis\" : \"Vous avez répondu à deux\",",
+   ": li(2, S.cmp ? \"Your two views are together\" : \"You answered together\","
+  ],
+  [
+   "li(3, \"Répartir autrement\", `<p>Chacun dit ce qui lui pèse, sans que l'autre le voie. Le site propose un partage où personne ne récupère ce qu'il n'aime pas. Deux minutes chacun.</p><button class=\"btn\" type=\"button\" data-suite=\"action\">Commencer</button>`)",
+   "li(3, \"Share things out differently\", `<p>Each of you says what weighs on you, without the other seeing. The site suggests a split where nobody picks up what they dislike. Two minutes each.</p><button class=\"btn\" type=\"button\" data-suite=\"action\">Start</button>`)"
+  ],
+  [
+   "li(3, \"Votre nouveau partage est prêt\", `<p class=\"st-alt\"><button type=\"button\" data-suite=\"revoir\">Le revoir</button></p>`)",
+   "li(3, \"Your new split is ready\", `<p class=\"st-alt\"><button type=\"button\" data-suite=\"revoir\">See it again</button></p>`)"
+  ],
+  [
+   "li(3, \"Répartir autrement\", `<p>Chacun dit ce qui lui pèse, le site propose un partage.</p>`);",
+   "li(3, \"Share things out differently\", `<p>Each of you says what weighs on you, the site suggests a split.</p>`);"
+  ],
+  [
+   "\"Garder ce résultat\", pas === 4 ? `<p>Il n'est gardé nulle part. Sauvegardez son lien, et refaites le point dans trois mois pour voir ce qui a bougé.</p><button class=\"btn\" type=\"button\" data-suite=\"action\">Sauvegarder</button>` : `<p>Et refaire le point dans trois mois.</p>`);",
+   "\"Keep these results\", pas === 4 ? `<p>They aren't stored anywhere. Save the link, and take stock again in three months to see what has changed.</p><button class=\"btn\" type=\"button\" data-suite=\"action\">Save</button>` : `<p>And take stock again in three months.</p>`);"
+  ],
+  [
+   "barre.textContent = pas === 2 ? (e.renvoyer ? `Envoyer à ${e.autre}` : `Inviter ${e.autre}`) : pas === 3 ? \"Commencer\" : \"Sauvegarder\";",
+   "barre.textContent = pas === 2 ? (e.renvoyer ? `Send to ${e.autre}` : `Invite ${e.autre}`) : pas === 3 ? \"Start\" : \"Save\";"
+  ],
+  [
+   "txt.textContent = pas === 2 ? (e.renvoyer ? \"Vos deux regards sont prêts.\" : `Et selon ${e.autre} ?`) : pas === 3 ? \"Et si vous répartissiez autrement ?\" : \"Gardez ce résultat.\";",
+   "txt.textContent = pas === 2 ? (e.renvoyer ? \"Your two views are ready.\" : `And in ${e.autre}'s view?`) : pas === 3 ? \"What if you shared things out differently?\" : \"Keep these results.\";"
+  ],
+  [
+   "c.innerHTML = `<h2 class=\"sec-titre\">Pour creuser</h2>`;",
+   "c.innerHTML = `<h2 class=\"sec-titre\">Dig deeper</h2>`;"
+  ],
+  [
+   "volet(\"Le détail, famille par famille\", \"Qui fait quoi, des courses aux papiers\", [\"parcat\"]);",
+   "volet(\"The detail, family by family\", \"Who does what, from shopping to paperwork\", [\"parcat\"]);"
+  ],
+  [
+   "volet(\"Avec le travail rémunéré\", \"La charge totale de chacun\", [\"pro\"]);",
+   "volet(\"With paid work\", \"Each person's total load\", [\"pro\"]);"
+  ],
+  [
+   "volet(\"Des pistes pour rééquilibrer\", \"Tirées de vos réponses\", [\"reeq\"]);",
+   "volet(\"Ideas to rebalance\", \"Drawn from your answers\", [\"reeq\"]);"
+  ],
+  [
+   "volet(\"Et les autres couples ?\", \"Votre résultat à côté des foyers qui vous ressemblent\", [\"comparer\"]);",
+   "volet(\"And other couples?\", \"Your results next to households like yours\", [\"comparer\"]);"
+  ],
+  [
+   "volet(\"Affiner le résultat\", \"Corriger une réponse ou une durée\", [\"affiner\"]);",
+   "volet(\"Fine-tune the results\", \"Correct an answer or a duration\", [\"affiner\"]);"
+  ],
+  [
+   "volet(\"Garder ou envoyer ce résultat\", \"Lien, téléphone, image\", [\"fin\", \"envoi-bloc\"]);",
+   "volet(\"Keep or send these results\", \"Link, phone, image\", [\"fin\", \"envoi-bloc\"]);"
+  ],
+  [
+   "volet(\"Conseils et guides\", \"En parler à deux, se faire aider\", [document.querySelector(\"#e3 .pistes\")]);",
+   "volet(\"Advice and guides\", \"Talking it over, getting help\", [document.querySelector(\"#e3 .pistes\")]);"
+  ],
+  [
+   "volet(\"Et au travail ?\", \"Le proposer à son employeur ou à son CSE\", [\"plan-offre\"]);",
+   "volet(\"And at work?\", \"Suggest it to your employer\", [\"plan-offre\"]);"
+  ],
+  [
+   "volet(\"Faire connaître le site\", \"Sur vos réseaux\", [\"connaitre\"]);",
+   "volet(\"Spread the word\", \"On your social networks\", [\"connaitre\"]);"
   ]
  ]
 }

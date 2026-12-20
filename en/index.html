@@ -2572,8 +2572,11 @@ try { if (location.hash.length < 2 && (/[?&]app=1/.test(location.search) || matc
       if (window.__ga) gtag("event", "vue_recompo", { vue: vueRecompo });
     }));
   }
+  function pistesCiblees() {}   // version anglaise : la ligne « Des pistes pour alléger » n'existe qu'en français
+  // 
   function renderResults(r) {
     renderVueRecompo();
+    pistesCiblees();
     const cartes = document.getElementById("cartes");
     const n0 = v => fmt(v, v % 1 ? 1 : 0);
     cartes.innerHTML = `<tr><th></th><th class="a">${nomA()}</th><th class="b">${nomB()}</th></tr>

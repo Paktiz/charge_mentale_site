@@ -2550,31 +2550,38 @@ try { if (location.hash.length < 2 && (/[?&]app=1/.test(location.search) || matc
   // Lien pour que l'autre réponde de son côté (20/12/2026) : le résultat, plus les préférences déjà données, codées
   // (illisibles à l'œil, pas chiffrées : la page confidentialité le dit). Aucun serveur, comme le reste.
   function pfLien() { const k = PF.premier; return location.origin + location.pathname + "?prefs=" + encodeURIComponent(btoa(k + pfChaine(k)).replace(/=+$/, "")) + "#" + encode(); }
-  function pfTexte() { const ts = pfTaches(), l = k => ts.filter(x => PF.place[x.t.id] === k).map(x => "- " + x.t.nom).join("\n") || "- (rien)";
-    return `Notre répartition (Qui y pense ?)\n\nPlutôt pour ${nomA()} :\n${l("a")}\n\nPlutôt pour ${nomB()} :\n${l("b")}\n\nChacun son tour :\n${l("tour")}\n`; }
-  // « Enregistrer » (20/12/2026, retour : le .txt était laid) : une page HTML autonome aux couleurs du site, lisible
-  // hors ligne, imprimable ou enregistrable en PDF, avec le lien pour rouvrir le résultat.
+  // Texte du partage, par famille de tâches (20/12/2026, retour : « organiser par catégorie »).
+  function pfTexte() { const ts = pfTaches(), qui = k => k === "a" ? nomA() : k === "b" ? nomB() : "chacun son tour";
+    return `Notre répartition (Qui y pense ?)\n` + pfCats(ts).map(c => `\n${c.nom}\n` + c.ts.map(x => `- ${x.t.nom} : ${qui(PF.place[x.t.id])}`).join("\n")).join("\n")
+      + `\n\nRevoir notre résultat : ${location.origin + location.pathname + "#" + encode()}\n`; }
+  // « Enregistrer » (20/12/2026) : une page HTML autonome aux couleurs du site, à imprimer et à mettre sur le frigo
+  // (une ou deux pages A4) : un tableau par famille de tâches, une colonne par personne, le temps de chaque tâche.
   function pfPage() {
     const ts = pfTaches(), t1 = pfTotaux(ts, PF.place), x = v => String(v).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/"/g, "&quot;");
-    const sem = h => hm(h * 7, h * 7 >= 10) + " par semaine", ma = Math.round(100 * t1.a.m / (t1.a.m + t1.b.m || 1)), pa = Math.round(100 * t1.a.h / (t1.a.h + t1.b.h || 1));
-    const col = (k, titre, c) => { const xs = ts.filter(y => PF.place[y.t.id] === k).sort((u, v) => v.h - u.h); if (!xs.length && k === "tour") return "";
-      const tot = xs.reduce((s2, y) => s2 + (k === "tour" ? y.h / 2 : y.h), 0);
-      return `<section style="border-top-color:${c}"><h2>${x(titre)}</h2><p class="tot">${xs.length} ${xs.length > 1 ? "tâches" : "tâche"}, ${sem(tot)}${k === "tour" ? " chacun" : ""}</p><ul>${xs.map(y => `<li><span>${x(y.t.nom)}</span><span class="h">${hm5(y.h)}/j</span></li>`).join("") || "<li>Rien ici.</li>"}</ul></section>`; };
-    const barre = (t, v) => `<div class="l"><span>${t}</span><div class="b"><i style="width:${v}%;background:#1F6F6B"></i><i style="width:${100 - v}%;background:#645195"></i></div><span>${v} %</span></div>`;
+    const ma = Math.round(100 * t1.a.m / (t1.a.m + t1.b.m || 1)), pa = Math.round(100 * t1.a.h / (t1.a.h + t1.b.h || 1));
+    const sem = k => { const h = ts.reduce((s2, y) => s2 + (PF.place[y.t.id] === k ? y.h : PF.place[y.t.id] === "tour" ? y.h / 2 : 0), 0) * 7; return hm(h, h >= 10); };
+    const nb = k => ts.filter(y => PF.place[y.t.id] === k).length, tour = nb("tour");
+    const marque = (k, y) => { const p = PF.place[y.t.id]; return p === k ? `<td class="o ${k}">●</td>` : p === "tour" ? `<td class="o t">un sur deux</td>` : `<td></td>`; };
+    const lignes = pfCats(ts).map(c => `<tr class="cat"><th colspan="3">${x(c.nom)}</th></tr>` + c.ts.map(y => `<tr><td>${x(y.t.nom)} <span class="h">${hm5(y.h)}/j</span></td>${marque("a", y)}${marque("b", y)}</tr>`).join("")).join("");
     const jour = new Date().toLocaleDateString("fr-FR", { day: "numeric", month: "long", year: "numeric" }), lien = location.origin + location.pathname + "#" + encode();
     return `<!DOCTYPE html><html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Notre répartition, Qui y pense ?</title><style>
-body{margin:0;background:#FAF6EF;color:#2A2118;font:16px/1.5 "Helvetica Neue",Arial,sans-serif}main{max-width:760px;margin:0 auto;padding:28px 18px 40px}
-.m{font:600 22px Georgia,serif;margin:0}.m i{display:inline-block;width:34px;height:4px;border-radius:2px;margin:0 3px 5px 10px;vertical-align:middle;background:#1F6F6B}.m i+i{background:#645195;margin-left:0}
-h1{font:600 30px/1.2 Georgia,serif;margin:22px 0 4px}.d{color:#6B5F53;margin:0 0 18px}.parts{background:#fff;border:1px solid #D3C8B6;border-radius:10px;padding:14px 16px;margin-bottom:16px}
-.parts strong{display:block;margin-bottom:6px}.l{display:grid;grid-template-columns:9.5em 1fr 3.2em;gap:10px;align-items:center;font-size:14px;margin:6px 0}.b{display:flex;height:10px;border-radius:5px;overflow:hidden}.l span:last-child{text-align:right}
-.cols{display:grid;gap:14px}@media(min-width:640px){.cols{grid-template-columns:1fr 1fr}}section{background:#fff;border:1px solid #D3C8B6;border-top:5px solid;border-radius:10px;padding:14px 16px;break-inside:avoid}
-h2{font:600 19px Georgia,serif;margin:0}.tot{color:#6B5F53;font-size:14px;margin:2px 0 8px}ul{list-style:none;margin:0;padding:0}li{display:flex;justify-content:space-between;gap:12px;padding:6px 0;border-top:1px solid #EFE8DB;font-size:15px}.h{color:#6B5F53;white-space:nowrap}
-.act{margin:22px 0 0;display:flex;flex-wrap:wrap;gap:10px}.act a,.act button{font-weight:600;font-size:16px;font-family:inherit;padding:12px 18px;border-radius:8px;border:1px solid #2A2118;background:#2A2118;color:#fff;text-decoration:none;cursor:pointer}.act button{background:#fff;color:#2A2118}
-.p{color:#6B5F53;font-size:13px;margin-top:26px}@media print{body{background:#fff}.act{display:none}section,.parts{border-color:#bbb}}</style></head><body><main>
-<p class="m">Qui y pense&nbsp;?<i></i><i></i></p><h1>Notre répartition</h1><p class="d">${x(nomA())} et ${x(nomB())}, le ${jour}. Un partage à discuter, à ajuster ensemble.</p>
-<div class="parts"><strong>Part de ${x(nomA())} avec ce partage</strong>${barre("Temps à faire", pa)}${barre("Charge mentale", ma)}</div>
-<div class="cols">${col("a", "Plutôt pour " + nomA(), "#1F6F6B")}${col("b", "Plutôt pour " + nomB(), "#645195")}${col("tour", "Chacun son tour", "#6B5F53")}</div>
-<p class="act"><a href="${x(lien)}">Revoir notre résultat</a><button type="button" onclick="print()">Imprimer ou enregistrer en PDF</button></p>
+body{margin:0;background:#FAF6EF;color:#2A2118;font:15px/1.4 "Helvetica Neue",Arial,sans-serif}main{max-width:760px;margin:0 auto;padding:22px 14px 36px}
+.tete{display:flex;justify-content:space-between;align-items:baseline;gap:12px;flex-wrap:wrap}.m{font:600 18px Georgia,serif;margin:0}.m i{display:inline-block;width:26px;height:4px;border-radius:2px;margin:0 3px 4px 8px;vertical-align:middle;background:#1F6F6B}.m i+i{background:#645195;margin-left:0}
+h1{font:600 26px/1.15 Georgia,serif;margin:10px 0 2px}.d{color:#6B5F53;margin:0 0 12px;font-size:14px}
+.parts{display:flex;flex-wrap:wrap;gap:6px 18px;font-size:13px;margin:0 0 12px}.parts span{display:flex;align-items:center;gap:6px}.jauge{display:inline-flex;width:90px;height:8px;border-radius:4px;overflow:hidden}.jauge i{display:block;height:100%}
+table{width:100%;table-layout:fixed;border-collapse:collapse;background:#fff;border:1px solid #D3C8B6;font-size:14px}th,td{padding:5px 8px;border-top:1px solid #EFE8DB;text-align:left;vertical-align:top}
+thead th{font-size:13px;color:#fff;border:0}thead th:first-child{background:#2A2118}thead .a{background:#1F6F6B}thead .b{background:#645195}thead th+th{text-align:center;width:24%}
+tr.cat th{background:#F1EBDF;font:600 13px Georgia,serif;letter-spacing:.02em;padding:6px 8px}.h{color:#6B5F53;font-size:12px;white-space:nowrap}
+td.o{text-align:center;font-size:16px}td.o.a{color:#1F6F6B}td.o.b{color:#645195}td.o.t{font-size:12px;color:#6B5F53}tfoot td{font-weight:600;background:#FAF6EF;text-align:center;font-size:13px}tfoot td:first-child{text-align:left}
+.act{margin:18px 0 0;display:flex;flex-wrap:wrap;gap:10px}.act a,.act button{font-weight:600;font-size:15px;font-family:inherit;padding:11px 16px;border-radius:8px;border:1px solid #2A2118;background:#2A2118;color:#fff;text-decoration:none;cursor:pointer}.act button{background:#fff;color:#2A2118}
+.p{color:#6B5F53;font-size:12px;margin-top:16px}
+@page{size:A4;margin:11mm}@media print{body{background:#fff;font-size:10px;line-height:1.15}main{max-width:none;padding:0}.act,.p{display:none}h1{font-size:20px;margin-top:4px}table{font-size:9.5px;border-color:#999}th,td{padding:1px 6px}tr.cat th{font-size:9.5px;padding:2px 6px}tfoot{display:table-row-group}td.o{font-size:10px;line-height:1}.h,td.o.t{font-size:8.5px}thead{display:table-header-group}tr{break-inside:avoid}*{-webkit-print-color-adjust:exact;print-color-adjust:exact}}
+</style></head><body><main>
+<div class="tete"><p class="m">Qui y pense&nbsp;?<i></i><i></i></p></div><h1>Notre répartition</h1><p class="d">${x(nomA())} et ${x(nomB())}, le ${jour}. Un partage à discuter, à ajuster ensemble.</p>
+<p class="parts"><span>Part de ${x(nomA())} :</span><span>temps à faire <span class="jauge"><i style="width:${pa}%;background:#1F6F6B"></i><i style="width:${100 - pa}%;background:#645195"></i></span> ${pa} %</span><span>charge mentale <span class="jauge"><i style="width:${ma}%;background:#1F6F6B"></i><i style="width:${100 - ma}%;background:#645195"></i></span> ${ma} %</span></p>
+<table><thead><tr><th>Tâche et temps par jour</th><th class="a">${x(nomA())}</th><th class="b">${x(nomB())}</th></tr></thead><tbody>${lignes}</tbody>
+<tfoot><tr><td>Total${tour ? `, dont ${tour} ${tour > 1 ? "tâches" : "tâche"} chacun son tour` : ""}</td><td>${nb("a")} ${nb("a") > 1 ? "tâches" : "tâche"}, ${sem("a")}/sem.</td><td>${nb("b")} ${nb("b") > 1 ? "tâches" : "tâche"}, ${sem("b")}/sem.</td></tr></tfoot></table>
+<p class="act"><button type="button" onclick="print()">Imprimer pour le frigo</button><a href="${x(lien)}">Revoir notre résultat</a></p>
 <p class="p">Fait sur quiypense.org, gratuit et sans inscription. Ce fichier reste sur votre appareil : rien n'est envoyé.</p></main></body></html>`;
   }
   // Copie pour l'étude : les préférences de chacun et le partage proposé, sans prénom, quand la proposition s'affiche.
@@ -2674,7 +2681,7 @@ h2{font:600 19px Georgia,serif;margin:0}.tot{color:#6B5F53;font-size:14px;margin
           + (window.PREPROD ? `<div class="pf-partenaire">Préprod : emplacement prévu pour l'offre d'un partenaire (parcours service à domicile), affiché seulement ici, avec la mention « partenaire », et seulement quand une tâche de son périmètre n'est voulue par personne.</div>` : "") + `</div>`;
       }
       html += `<div class="pf-actions"><button class="btn" type="button" data-pf="garder" aria-expanded="${!!PF.garder}" aria-controls="pf-garder">Garder ce partage</button><button class="btn secondary" type="button" data-pf="fermer">Revenir au résultat</button></div>
-        <div class="pf-garder" id="pf-garder"${PF.garder ? "" : " hidden"}><button class="btn secondary" type="button" data-pf="copier">Copier</button><button class="btn secondary" type="button" data-pf="pmail">Par e-mail</button>${navigator.share ? `<button class="btn secondary" type="button" data-pf="partager">${PF.distant ? `Envoyer à ${pfNom(PF.premier)}` : "Envoyer"}</button>` : ""}<button class="btn secondary" type="button" data-pf="fichier">Enregistrer</button>${window.__installer ? `<button class="btn secondary" type="button" data-installer="partage">Installer sur mon téléphone</button>` : ""}</div><p class="small muted installer-aide" id="pf-installer-aide" hidden></p><p class="small muted" id="pf-copie" hidden>Copié. Collez-le dans votre conversation ou une note.</p>
+        <div class="pf-garder" id="pf-garder"${PF.garder ? "" : " hidden"}><button class="btn secondary" type="button" data-pf="partager">Partager</button><button class="btn secondary" type="button" data-pf="fichier">Enregistrer</button><button class="btn secondary" type="button" data-pf="imprimer">Imprimer</button>${window.__installer ? `<button class="btn secondary" type="button" data-installer="partage">Installer sur mon téléphone</button>` : ""}</div><p class="small muted installer-aide" id="pf-installer-aide" hidden></p><p class="small muted" id="pf-copie" hidden>Copié. Collez-le dans une conversation ou une note, ou <button class="pf-lien" type="button" data-pf="pmail">envoyez-le par e-mail</button>.</p>
         <p class="small pf-liens"><button class="pf-lien" type="button" data-pf="auto">Revenir à la proposition</button> · <button class="pf-lien" type="button" data-pf="refaire">Refaire les préférences</button> · <a href="blog/parler-repartition-couple.html" data-lien="parler-prefs" target="_blank" rel="noopener">En parler sans dispute</a></p>
         <section class="pf-app" aria-labelledby="pf-app-titre"><p class="pf-app-sur">L'application</p><h3 id="pf-app-titre">Ce partage, dans votre poche</h3>
         ${!PF.app ? `<ul><li>Des rappels pour les tâches de chacun</li><li>Une liste commune, à cocher à deux</li><li>Refaire le partage dans trois mois, en un geste</li></ul>
@@ -2735,12 +2742,15 @@ h2{font:600 19px Georgia,serif;margin:0}.tot{color:#6B5F53;font-size:14px;margin
     else if (act === "app") { PF.app = b.dataset.choix; pfInteret("app", PF.app); pfGa("app_interet", { choix: PF.app, origine: "app-" + PF.app }); redessine(); }
     else if (act === "garder") { PF.garder = !PF.garder; pfGa("preferences_garder"); redessine(); }
     else if (act === "pmail") { pfGa("preferences_mail"); location.href = "mailto:?subject=" + encodeURIComponent("Notre répartition (Qui y pense ?)") + "&body=" + encodeURIComponent(pfTexte()); }
+    else if (act === "imprimer") { pfGa("preferences_imprimer"); const u = URL.createObjectURL(new Blob([pfPage()], { type: "text/html;charset=utf-8" })), w = window.open(u, "_blank");
+      if (w) w.addEventListener("load", () => setTimeout(() => { try { w.print(); } catch (x) {} }, 300)); else location.href = u; setTimeout(() => URL.revokeObjectURL(u), 60000); }
     else if (act === "fichier") { pfGa("preferences_fichier"); const u = URL.createObjectURL(new Blob([pfPage()], { type: "text/html;charset=utf-8" })), l = document.createElement("a"); l.href = u; l.download = "notre-repartition.html"; document.body.appendChild(l); l.click(); l.remove(); setTimeout(() => URL.revokeObjectURL(u), 2000); }
     else if (act === "copier" || act === "partager") {
       const txt = pfTexte(), ok = () => { document.getElementById("pf-copie").hidden = false; };
-      pfGa(act === "partager" ? "preferences_partage" : "preferences_copie");
+      pfGa("preferences_partage", { mode: navigator.share ? "natif" : "copie" });
+      // Un seul « Partager » (20/12/2026) : la feuille de partage du téléphone (messages, e-mail, notes), sinon copie + lien e-mail.
       (async () => {
-        if (act === "partager") { try { if (navigator.share) { await navigator.share({ title: "Qui y pense ?", text: txt }); return; } } catch (x) { if (x && x.name === "AbortError") return; } }
+        try { if (navigator.share) { await navigator.share({ title: "Notre répartition (Qui y pense ?)", text: txt }); return; } } catch (x) { if (x && x.name === "AbortError") return; }
         try { await navigator.clipboard.writeText(txt); ok(); } catch (x) {}
       })();
     }

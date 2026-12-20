@@ -36,4 +36,10 @@ const bandeau = `<div style="position:sticky;top:0;z-index:50;display:flex;flex-
   + `<button type="button" onclick="location.hash='${EXEMPLE}';location.reload()" style="font:inherit;color:#2B2420;background:#fff;border:0;border-radius:999px;padding:.35rem .8rem;cursor:pointer">Charger l'exemple Léa et Tom</button></div>`;
 remplacer(/<body([^>]*)>/, `<body$1>\n${bandeau}`, true);
 fs.writeFileSync(path.join(SORTIE, "index.html"), s);
-console.log(`Préprod prête dans ${SORTIE} (branche ${branche}, ${FICHIERS.length + 1} fichiers).`);
+// Page « Je n'ose pas en parler » (20/12/2026), pour la voir depuis l'accueil et le résultat : chemins rendus relatifs,
+// sans mesure. Ses liens vers les articles ne mènent nulle part dans la préprod.
+{ let p = fs.readFileSync(path.join(RACINE, "en-parler/index.html"), "utf8");
+  p = p.replace(/<script src="\/mesure\.js[^"]*" defer><\/script>/, "").replace(/(src|href)="\/(fonts|blog\/blog\.css|img\/|favicon\.ico)/g, '$1="../$2');
+  fs.mkdirSync(path.join(SORTIE, "en-parler"), { recursive: true }); fs.writeFileSync(path.join(SORTIE, "en-parler/index.html"), p);
+  fs.mkdirSync(path.join(SORTIE, "blog"), { recursive: true }); fs.copyFileSync(path.join(RACINE, "blog/blog.css"), path.join(SORTIE, "blog/blog.css")); }
+console.log(`Préprod prête dans ${SORTIE} (branche ${branche}, ${FICHIERS.length + 3} fichiers).`);

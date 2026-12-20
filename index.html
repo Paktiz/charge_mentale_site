@@ -2671,7 +2671,7 @@ try { if (location.hash.length < 2 && (/[?&]app=1/.test(location.search) || matc
   if (document.getElementById("prefs")) document.getElementById("prefs").addEventListener("submit", e => {
     if (e.target.id !== "pf-app-form") return; e.preventDefault();
     const m = e.target.email.value.trim(); if (!m) return;
-    pfInteret("app", "prevenir " + PF.app, m); pfGa("app_prevenir", { choix: PF.app }); PF.app = "prevenu"; renderPrefs();
+    pfInteret("prevenir", "app", m); pfGa("app_prevenir", { choix: PF.app }); PF.app = "prevenu"; renderPrefs();
   });
   if (document.getElementById("prefs")) document.getElementById("prefs").addEventListener("click", e => {
     const ext = e.target.closest("[data-pf-soutenir],[data-pf-amis]");

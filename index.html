@@ -2658,7 +2658,7 @@ try { if (location.hash.length < 2 && (/[?&]app=1/.test(location.search) || matc
         : PF.app === "prevenu" ? `<p class="muted">Merci. Un seul message, le jour où elle sort.</p>`
         : `<p>Elle n'existe pas encore&nbsp;: votre choix nous aide à décider de la faire, merci. Laissez une adresse pour être prévenus à sa sortie.</p>
         <form class="pf-app-form" id="pf-app-form"><input type="email" name="email" required placeholder="votre e-mail" autocomplete="email" aria-label="Votre e-mail"><button class="btn" type="submit">Me prévenir</button></form>
-        <p class="small muted">Un seul message, pour ça, rien d'autre. Vos réponses ne partent pas avec.</p>`}</section>
+        <p class="small muted">Nous vous répondrons avec le lien de votre résultat, puis une seule fois, le jour où elle sort.</p>`}</section>
         <section class="soutien pf-soutien"><h3>Ce partage vous a servi&nbsp;?</h3><p class="muted">Qui y pense&nbsp;? est gratuit, sans inscription, et fait sur du temps libre.</p>
         <div class="soutien-actions"><a class="bmc" href="https://ko-fi.com/quiypense?utm_source=quiypense&amp;utm_medium=repartition&amp;utm_campaign=soutenir" target="_blank" rel="noopener" data-pf-soutenir><span>Remercier d'un café (2&nbsp;€)</span></a>
         <a href="https://wa.me/?text=${encodeURIComponent("On vient de faire le point à deux sur qui fait quoi à la maison, et surtout qui y pense : 50 tâches, une dizaine de minutes, gratuit et sans inscription. Essayez, vous nous direz : " + SITE + "?utm_source=whatsapp&utm_medium=amis")}" target="_blank" rel="noopener" data-pf-amis>L'envoyer à un couple d'amis</a></div></section>`;
@@ -2667,7 +2667,7 @@ try { if (location.hash.length < 2 && (/[?&]app=1/.test(location.search) || matc
     box.innerHTML = html;
   }
   // Test d'intérêt pour une application payante (20/12/2026), même relais que les tests du 05/12 : notification sans cookie, e-mail facultatif.
-  function pfInteret(test, choix, email) { if (!/^https:/.test(ETUDE_URL)) return; try { fetch("https://charlusminus.app.n8n.cloud/webhook/quiypense-interet", { method: "POST", mode: "no-cors", keepalive: true, body: new URLSearchParams(Object.assign({ test, choix, page: location.origin + location.pathname }, email ? { email } : {})) }); } catch (e) {} }
+  function pfInteret(test, choix, email) { if (!/^https:/.test(ETUDE_URL)) return; try { fetch("https://charlusminus.app.n8n.cloud/webhook/quiypense-interet", { method: "POST", mode: "no-cors", keepalive: true, body: new URLSearchParams(Object.assign({ test, choix, page: location.origin + location.pathname }, email ? { email, lien: location.origin + location.pathname + "#" + encode() } : {})) }); } catch (e) {} }
   if (document.getElementById("prefs")) document.getElementById("prefs").addEventListener("submit", e => {
     if (e.target.id !== "pf-app-form") return; e.preventDefault();
     const m = e.target.email.value.trim(); if (!m) return;

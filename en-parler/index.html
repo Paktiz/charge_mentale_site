@@ -117,7 +117,23 @@
   try { var v = JSON.parse(localStorage.getItem("resultat:/") || "null"); if (v && v.h) { var r = document.getElementById("retour-resultat"); r.querySelector("a").href = "/#" + v.h; r.hidden = false;
     document.getElementById("pas-point").innerHTML = '<strong>C\'est déjà fait</strong>Vous avez fait le point sur cet appareil. Votre résultat n\'est gardé que chez vous, et vous décidez si vous le montrez. <a href="/#' + v.h + '" data-lien="oser-revoir">Revoir votre résultat</a>'; } } catch (e) {}
   document.getElementById("sortir").addEventListener("click", function () { location.replace("https://www.google.fr/"); });
-  document.querySelectorAll('.peur a[href^="tel:"]').forEach(function (a) { a.addEventListener("click", function () { if (window.__ga) gtag("event", "oser_numero", { numero: a.getAttribute("href").slice(4) }); }); });
+  // Mesure (20/12/2026, demande : savoir qui se sert de cette page et de quoi). Événement lien_interne du site, origine
+  // préfixée « aide- » (dimension déjà déclarée dans GA) ; seulement pour qui a accepté la mesure, comme tout le site.
+  // Proportion : utilisateurs avec une origine aide-* rapportés aux vues de /en-parler/.
+  function m(o, ev) { if (window.__ga) gtag("event", ev || "lien_interne", { origine: "aide-" + o }); }
+  document.getElementById("sortir").addEventListener("click", function () { m("quitter"); }, true);
+  document.querySelector("main").addEventListener("click", function (e) {
+    var a = e.target.closest && e.target.closest("a"); if (!a) return;
+    var h = a.getAttribute("href") || "", d = a.getAttribute("data-lien") || "";
+    if (h === "tel:3919") m("3919"); else if (h === "tel:17") m("17");
+    else if (/arretonslesviolences/.test(h)) m("tchat");
+    else if (/^\/blog\//.test(h)) m("article-" + (d.replace(/^oser-/, "") || h.split("/")[2]));
+    else if (d === "oser-faire-le-point") m("faire-le-point");
+    else if (d === "oser-revoir" || a.closest("#retour-resultat")) m("revoir");
+    else m("autre");
+  });
+  // La partie « Si vous avez peur de sa réaction » est en bas : savoir combien la voient (événement à part, pas un clic).
+  try { var vu = false, io = new IntersectionObserver(function (es) { if (!vu && es[0].isIntersecting) { vu = true; m("peur", "section_vue"); io.disconnect(); } }, { threshold: 0.5 }); io.observe(document.querySelector(".peur")); } catch (e) {}
 </script>
 </body>
 </html>

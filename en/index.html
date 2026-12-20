@@ -2378,6 +2378,13 @@ try { if (location.hash.length < 2 && (/[?&]app=1/.test(location.search) || matc
     });
     return d;
   }
+  // Retour du 20/12/2026 : après une carte haute (réglettes), « Suivante » laissait l'écran sur le pied de page. On ramène
+  // le haut de la nouvelle carte à l'écran quand il en est sorti, sans bouger si elle est déjà visible.
+  function papHaut() {
+    const c = document.querySelector("#e2 .pap"); if (!c) return;
+    const r = c.getBoundingClientRect(), haut = Math.min(80, innerHeight * .1);
+    if (r.top < 0 || r.top > innerHeight * .5) scrollTo({ top: scrollY + r.top - haut, behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" });
+  }
   function renderUn(root) {
     const list = listePap(), n = list.length, e2 = document.getElementById("e2");
     PAP.i = Math.max(0, Math.min(PAP.i, n));
@@ -2416,7 +2423,7 @@ try { if (location.hash.length < 2 && (/[?&]app=1/.test(location.search) || matc
     const cats = visibleCats(), ci = cats.findIndex(c => c.id === t.cat);
     const dansFam = list.filter(x => x.cat === t.cat), fi = dansFam.findIndex(x => x.id === t.id);
     if (fi === 0) mesurePap("f:" + t.cat, t.cat);
-    const avance = () => { if (PAP.ajout) { PAP.ajout = null; PAP.i = listePap().length; } else PAP.i++; renderCatalogue(); update(); };
+    const avance = () => { if (PAP.ajout) { PAP.ajout = null; PAP.i = listePap().length; } else PAP.i++; renderCatalogue(); update(); papHaut(); };
     carte.innerHTML = `<div class="pap-haut"><span${fi === 0 ? ' class="neuve"' : ""}>${t.catNom}${fi === 0 ? ` · ${dansFam.length} task${dansFam.length > 1 ? "s" : ""}` : ` · ${fi + 1} of ${dansFam.length}`}</span><span>${Math.max(1, Math.round((n - PAP.i) * 12 / 60))} min left</span></div>
       <div class="pap-prog"><i style="width:${100 * PAP.i / n}%"></i></div>${PAP.i === 0 ? `<p class="pap-note">${n} tasks. You can stop and pick up here on this device.</p>` : ""}
       <h3 class="pap-nom">${t.nom}</h3>${t.aide ? `<p class="pap-aide">${t.aide}</p>` : `<p class="pap-aide"></p>`}
@@ -2440,7 +2447,7 @@ try { if (location.hash.length < 2 && (/[?&]app=1/.test(location.search) || matc
     const nav = document.createElement("div"); nav.className = "pap-nav";
     nav.innerHTML = `<button type="button" class="lien" ${PAP.i ? "" : "disabled"}>← Previous</button><span class="astuce">Keyboard: 1 to 4 to answer, Enter to continue</span><button type="button" class="btn" ${st.fait ? "" : "disabled"}>${st.pense === null && st.fait ? "Continue" : "Next"}</button>`;
     const [prec, , suiv] = nav.children;
-    prec.addEventListener("click", () => { PAP.i--; renderCatalogue(); });
+    prec.addEventListener("click", () => { PAP.i--; renderCatalogue(); papHaut(); });
     suiv.addEventListener("click", avance);
     carte.appendChild(nav); M.apres(carte);
   }

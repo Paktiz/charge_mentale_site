@@ -2524,7 +2524,7 @@ try { if (location.hash.length < 2 && (/[?&]app=1/.test(location.search) || matc
     return place;
   }
   function pfCats(ts) { const cats = []; for (const x of ts) { let c = cats.find(c => c.id === x.t.cat); if (!c) cats.push(c = { id: x.t.cat, nom: x.t.catNom, ts: [] }); c.ts.push(x); } return cats; }
-  // Le parcours a son écran à lui (retour de Charles du 20/12/2026 : la page de résultats ne peut pas tout porter). Une
+  // Le parcours a son écran à lui (retour du 20/12/2026 : la page de résultats ne peut pas tout porter). Une
   // famille de tâches par écran, comme le questionnaire. L'adresse ne change pas : fermer ramène au résultat.
   function pfOuvert() { const e = document.getElementById("e4"); return !!e && e.classList.contains("actif"); }
   function pfEcran(ouvert) {

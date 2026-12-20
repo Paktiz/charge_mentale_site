@@ -4010,14 +4010,15 @@ try { if (location.hash.length < 2 && (/[?&]app=1/.test(location.search) || matc
     // L'encart : 45 s de lecture sur la page du résultat, le travail rémunéré atteint, aucune autre fenêtre ouverte,
     // le bloc à demeure hors de l'écran, et rien déjà répondu ou refusé pour ce foyer.
     let secondes = 0, lu = false, blocVu = false, montre = false, dejaVu = false;
-    const pro = document.getElementById("pro");
+    // Avec le bloc « Et maintenant ? » (page française), c'est lui qui marque la fin de la lecture : le travail rémunéré est dans un volet fermé.
+    const pro = document.getElementById("suite") || document.getElementById("pro");
     if ("IntersectionObserver" in window) {
       if (pro) new IntersectionObserver(([e]) => { if (e.isIntersecting) lu = true; }).observe(pro);
       new IntersectionObserver(([e]) => { blocVu = e.isIntersecting; }).observe(bloc);
     } else lu = true;
     const autreFenetre = () => !!document.querySelector(".modale:not([hidden]), .consent:not([hidden])");
     setInterval(() => {
-      if (S.ecran !== 3 || document.visibilityState !== "visible") return;
+      if (S.ecran !== 3 || document.visibilityState !== "visible" || !document.getElementById("e3").classList.contains("actif")) return;   // ni pendant « répartir autrement »
       if (!dejaVu && etat() === "envoye") { dejaVu = true; formulaires.forEach(x => { x.envoye = true; x.f.innerHTML = `<p class="avis-merci">Merci, vous avez déjà donné votre avis.</p>`; }); }
       dejaVu = true;
       secondes += 2;

@@ -2595,7 +2595,7 @@ try { if (location.hash.length < 2 && (/[?&]app=1/.test(location.search) || matc
         <p class="pf-intro">${PF.fam === 0 ? `Ce que chaque tâche vous coûte, que vous la fassiez aujourd'hui ou non. ${pfNom(pfAutre(k))} ne verra jamais vos réponses, seulement le partage proposé.` : `${pfNom(pfAutre(k))} ne verra pas vos réponses.`}</p>
         <div class="pf-fam">${c.ts.length > 1 ? `<div class="pf-ligne pf-tout"><span>Même avis pour tout</span>${btns(commun, `data-pf="fam" data-cat="${c.id}"`)}</div>` : ""}`
         + c.ts.map(x => `<div class="pf-ligne"><span>${x.t.nom}</span>${btns(PF.notes[k][x.t.id], `data-pf="note" data-id="${x.t.id}"`)}</div>`).join("") + `</div>
-        <div class="pf-suivi">${PF.fam > 0 || !second ? `<button class="btn secondary" type="button" data-pf="prec">Précédent</button>` : `<span></span>`}<button class="btn" type="button" data-pf="suiv">${!dern ? "Suivant" : second ? "Voir le partage proposé" : `J'ai fini, au tour de ${pfNom(pfAutre(k))}`}</button></div>
+        <div class="pf-suivi">${PF.fam > 0 || !second ? `<button class="btn secondary" type="button" data-pf="prec">Précédent</button>` : `<span></span>`}<button class="btn${vs.every(v => v !== undefined) ? "" : " secondary"}" type="button" data-pf="suiv">${!dern ? "Suivant" : second ? "Voir le partage" : `Au tour de ${pfNom(pfAutre(k))}`}</button></div>
         <p class="small muted pf-bof">Sans réponse, on retient «&nbsp;Bof&nbsp;».</p>`;
     } else if (PF.etape === "passe") {
       const k = PF.qui;

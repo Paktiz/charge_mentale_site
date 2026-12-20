@@ -24,6 +24,7 @@
 <link rel="stylesheet" href="/blog/blog.css?v=2026121201">
 <script src="/mesure.js?v=2026120302" defer></script>
 <style>
+  .retour-resultat { margin: 0 0 1rem; } .retour-resultat a { color: var(--ink); font-weight: 600; text-underline-offset: 3px; }
   .etapes-oser { margin: 1.2rem 0 0; padding: 0; list-style: none; display: grid; gap: .9rem; }
   .etapes-oser li { padding: 1.1rem 1.2rem; background: var(--bg-2); border-radius: 12px; }
   .etapes-oser strong { display: block; font-family: var(--serif); font-size: 1.12rem; font-weight: 600; margin-bottom: .3rem; }
@@ -52,13 +53,14 @@
 
 <main class="article">
   <p class="fil"><a href="/">Qui y pense&nbsp;?</a> › Je n'ose pas en parler</p>
+  <p class="retour-resultat" id="retour-resultat" hidden><a href="/">‹ Revenir à votre résultat</a></p>
   <h1>Je n'ose pas en parler</h1>
   <p class="chapo">Vous sentez que le partage n'est pas juste, mais vous redoutez sa réaction, ou que ça tourne au reproche.
     C'est fréquent, et ça se prépare. Rien ici ne vous oblige à lui en parler ce soir.</p>
 
   <h2>Trois pas, à votre rythme</h2>
   <ol class="etapes-oser">
-    <li><strong>Faire le point de votre côté</strong>Dix minutes, seul ou seule, sans rien lui dire. Le résultat n'est gardé
+    <li id="pas-point"><strong>Faire le point de votre côté</strong>Dix minutes, seul ou seule, sans rien lui dire. Le résultat n'est gardé
       nulle part&nbsp;: il ne reste que chez vous, et vous décidez si vous le montrez. <a href="/" data-lien="oser-faire-le-point">Faire le point</a></li>
     <li><strong>Lire comment s'y prendre</strong>Les articles ci-dessous, à commencer par la méthode en une soirée&nbsp;: partir des
       faits plutôt que des reproches.</li>
@@ -111,6 +113,9 @@
 </footer>
 <script>
   // Page « Je n'ose pas en parler » (20/12/2026). « Quitter vite » remplace la page dans l'historique.
+  // Le dernier résultat vu sur cet appareil (gardé par l'accueil, clé « resultat:/ ») : un lien pour y revenir.
+  try { var v = JSON.parse(localStorage.getItem("resultat:/") || "null"); if (v && v.h) { var r = document.getElementById("retour-resultat"); r.querySelector("a").href = "/#" + v.h; r.hidden = false;
+    document.getElementById("pas-point").innerHTML = '<strong>C\'est déjà fait</strong>Vous avez fait le point sur cet appareil. Votre résultat n\'est gardé que chez vous, et vous décidez si vous le montrez. <a href="/#' + v.h + '" data-lien="oser-revoir">Revoir votre résultat</a>'; } } catch (e) {}
   document.getElementById("sortir").addEventListener("click", function () { location.replace("https://www.google.fr/"); });
   document.querySelectorAll('.peur a[href^="tel:"]').forEach(function (a) { a.addEventListener("click", function () { if (window.__ga) gtag("event", "oser_numero", { numero: a.getAttribute("href").slice(4) }); }); });
 </script>

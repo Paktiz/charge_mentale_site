@@ -7,7 +7,7 @@ Jamais de commit/push direct sur `main`. Toute modif → branche + PR. `main` pr
 
 ## Flow
 1. `git checkout main && git pull --ff-only` puis `git checkout -b feat/…`.
-2. **Vérif locale** : console propre ; les trois écrans se traversent (prénoms, qui fait quoi, compte) ; export Excel téléchargé ; responsive mobile et desktop ; **bump cache-bust** `?v=AAAAMMJJx` sur `catalogue.js` et `fonts/fonts.css` s'ils changent.
+2. **Vérif locale** : console propre ; les trois écrans se traversent (prénoms, qui fait quoi, compte) ; responsive mobile et desktop ; **bump cache-bust** `?v=AAAAMMJJx` sur `catalogue.js` et `fonts/fonts.css` s'ils changent.
 3. `git push -u origin feat/…` puis ouvrir la PR. Feu vert du responsable du site avant merge.
 4. Merge `main` → l'Action Pages déploie ; run **vert**.
    Réglage requis : Settings > Pages > Source = **GitHub Actions** (pas « Deploy from a branch », qui publie tout le dépôt, README, RELEASE et tools compris).
@@ -31,4 +31,4 @@ git checkout -b fix/<slug> origin/main && git cherry-pick <sha>
 Prévention à l'échelle du repo : **`delete_branch_on_merge` activé** (Settings, ou `gh api -X PATCH repos/<owner>/<repo> -f delete_branch_on_merge=true`), pour qu'aucune branche ne survive à sa PR.
 
 ## Notes
-Pas de staging natif (Pages ne sert que `main`). **Préprod (20/12/2026)** : `node tools/preprod.mjs /home/user/preprod-qyp` prépare une copie de la branche (rien n'est envoyé à l'étude, à n8n ni à GA, bandeau avec un exemple de résultat), que Claude publie dans la page privée « Préprod Qui y pense ? » (artifact `cea09f1d-30cd-4f73-8d75-3ea9f487987f`, https://claude.ai/artifact/SWtFfgtG35zVjYAvkd4SMU), republiée à chaque branche à montrer. Limites : français seulement, pas de téléchargement Excel ni de copie dans le presse-papiers selon le navigateur, liens vers les autres pages du site cassés. Rien de sensible dans ce repo public : pas de données de foyer, pas de clé, pas de business.
+Pas de staging natif (Pages ne sert que `main`). **Préprod (20/12/2026)** : `node tools/preprod.mjs /home/user/preprod-qyp` prépare une copie de la branche (rien n'est envoyé à l'étude, à n8n ni à GA, bandeau avec un exemple de résultat), que Claude publie dans la page privée « Préprod Qui y pense ? » (artifact `cea09f1d-30cd-4f73-8d75-3ea9f487987f`, https://claude.ai/artifact/SWtFfgtG35zVjYAvkd4SMU), republiée à chaque branche à montrer. Limites : français seulement, pas de copie dans le presse-papiers selon le navigateur, liens vers les autres pages du site cassés. Rien de sensible dans ce repo public : pas de données de foyer, pas de clé, pas de business.

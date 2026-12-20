@@ -128,8 +128,8 @@
    "{ \"@type\": \"Question\", \"name\": \"Where do the figures quoted come from?\", \"acceptedAnswer\": { \"@type\": \"Answer\", \"text\": \"In the UK, the Office for National Statistics (ONS): women did 60% more unpaid work than men in 2015, 26 hours a week against 16; in 2023, among employed adults aged 18 to 64, 2h 37m of unpaid household work a day for women, 2h 02m for men. Invisible Load Index 2024, 6,000 Europeans surveyed: 86% more time spent thinking about tasks than doing them. The default durations of the tasks come from the French time-use survey (INSEE, 2010), the most detailed task by task: an order of magnitude, to adjust to your household in Fine-tune the result.\" } },"
   ],
   [
-   "{ \"@type\": \"Question\", \"name\": \"Mes réponses sont-elles envoyées quelque part ?\", \"acceptedAnswer\": { \"@type\": \"Answer\", \"text\": \"Une copie anonymisée, oui, et c'est annoncé avant le résultat. Tout se calcule dans votre navigateur, sans inscription : vos réponses sont encodées dans l'adresse de la page, et le fichier Excel se génère sur votre ordinateur. Pour afficher le résultat, le site en conserve une copie anonymisée, destinée à une étude sur la répartition domestique : ni prénoms, ni adresse, ni e-mail, ni adresse IP. C'est la contrepartie d'un outil gratuit et sans inscription.\" } },",
-   "{ \"@type\": \"Question\", \"name\": \"Are my answers sent anywhere?\", \"acceptedAnswer\": { \"@type\": \"Answer\", \"text\": \"An anonymised copy, yes, and you are told before the result. Everything is calculated in your browser, with no sign-up: your answers are encoded in the page address, and the Excel file is generated on your computer. To show the result, the site keeps an anonymised copy for a study on how domestic work is shared: no names, no address, no email, no IP address. That is the trade-off for a free tool with no sign-up.\" } },"
+   "{ \"@type\": \"Question\", \"name\": \"Mes réponses sont-elles envoyées quelque part ?\", \"acceptedAnswer\": { \"@type\": \"Answer\", \"text\": \"Une copie anonymisée, oui, et c'est annoncé avant le résultat. Tout se calcule dans votre navigateur, sans inscription : vos réponses sont encodées dans l'adresse de la page. Pour afficher le résultat, le site en conserve une copie anonymisée, destinée à une étude sur la répartition domestique : ni prénoms, ni adresse, ni e-mail, ni adresse IP. C'est la contrepartie d'un outil gratuit et sans inscription.\" } },",
+   "{ \"@type\": \"Question\", \"name\": \"Are my answers sent anywhere?\", \"acceptedAnswer\": { \"@type\": \"Answer\", \"text\": \"An anonymised copy, yes, and you are told before the result. Everything is calculated in your browser, with no sign-up: your answers are encoded in the page address. To show the result, the site keeps an anonymised copy for a study on how domestic work is shared: no names, no address, no email, no IP address. That is the trade-off for a free tool with no sign-up.\" } },"
   ],
   [
    "{ \"@type\": \"Question\", \"name\": \"Combien de temps ça prend et à combien ?\", \"acceptedAnswer\": { \"@type\": \"Answer\", \"text\": \"Environ dix minutes, à deux. On indique deux prénoms, sans ordre ni rôle, le genre de chacun, qui remplit, et le nombre d'enfants. Les tâches vont de la plus fréquente à la plus rare, jusqu'à la maison, l'extérieur et les véhicules en fin de liste ; les durées s'affinent après coup, sous le résultat.\" } },",
@@ -142,10 +142,6 @@
   [
    "<a class=\"marque\" href=\"./\">Qui y pense&nbsp;?</a>",
    "<a class=\"marque\" href=\"./\">Who thinks of it?</a>"
-  ],
-  [
-   "<nav class=\"fil\" id=\"fil\" aria-label=\"Étapes\"><span data-n=\"1\"><a href=\"#nomA\" id=\"fil-vous\">Vous</a></span><span data-n=\"2\">Qui y pense</span><span data-n=\"3\">Le résultat</span></nav>",
-   "<nav class=\"fil\" id=\"fil\" aria-label=\"Steps\"><span data-n=\"1\"><a href=\"#nomA\" id=\"fil-vous\">You</a></span><span data-n=\"2\">Who thinks of it</span><span data-n=\"3\">Your results</span></nav>"
   ],
   [
    "<p class=\"lead\">Vous partagez les tâches. Et le fait d'y&nbsp;penser&nbsp;?</p>",
@@ -196,10 +192,6 @@
    "<span>Just being there, per week<small>the older ones are at home, you can do other things; not added to the time</small>"
   ],
   [
-   "<button type=\"button\" data-vers=\"sec-resultat\" aria-current=\"true\">Résultat</button><button type=\"button\" data-vers=\"parcat\">Détail</button><button type=\"button\" data-vers=\"sec-parler\">En parler</button><button type=\"button\" data-vers=\"comparer\">Comparer</button><button type=\"button\" data-vers=\"affiner\">Affiner</button>",
-   "<button type=\"button\" data-vers=\"sec-resultat\" aria-current=\"true\">Result</button><button type=\"button\" data-vers=\"parcat\">Detail</button><button type=\"button\" data-vers=\"sec-parler\">Talk it over</button><button type=\"button\" data-vers=\"comparer\">Compare</button><button type=\"button\" data-vers=\"affiner\">Adjust</button>"
-  ],
-  [
    "<h2 class=\"sec-titre\" id=\"sec-parler\">En parler à deux</h2>",
    "<h2 class=\"sec-titre\" id=\"sec-parler\">Talk it over together</h2>"
   ],
@@ -242,10 +234,6 @@
   [
    "<tr class=\"hors-tot\"><td>Présence auprès des enfants, hors total</td><td>${pa} h</td><td>${pb} h</td></tr>",
    "<tr class=\"hors-tot\"><td>Being there for the children, not in the total</td><td>${pa}h</td><td>${pb}h</td></tr>"
-  ],
-  [
-   "[\"Simple présence auprès des enfants, heures par semaine\",",
-   "[\"Just being there for the children, hours per week\","
   ],
   [
    "<label for=\"agePetit\">Âge du plus jeune</label>",
@@ -440,8 +428,8 @@
    "<details><summary>Where do the figures quoted come from?</summary><p>In the UK, the Office for National Statistics (<a href=\"https://www.ons.gov.uk/employmentandlabourmarket/peopleinwork/earningsandworkinghours/articles/womenshouldertheresponsibilityofunpaidwork/2016-11-10\" target=\"_blank\" rel=\"noopener\">ONS</a>): women did 60% more unpaid work than men in 2015, 26 hours a week against 16; in 2023, among employed adults aged 18 to 64, 2h 37m of unpaid household work a day for women, 2h 02m for men. Invisible Load Index 2024, 6,000 Europeans surveyed: 86% more time spent thinking about tasks than doing them. The default durations of the tasks come from the French time-use survey (INSEE, 2010), the most detailed task by task: an order of magnitude, to adjust to your household in Fine-tune the result.</p></details>"
   ],
   [
-   "<details><summary>Mes réponses sont-elles envoyées quelque part ?</summary><p>Une copie anonymisée, oui, et c'est annoncé avant le résultat. Tout se calcule dans votre navigateur, il n'y a aucune inscription : vos réponses sont encodées dans l'adresse de la page, c'est ce lien que vous partagez, et le fichier Excel se génère sur votre ordinateur. Pour afficher le résultat, le site en conserve une copie anonymisée, destinée à une étude sur la répartition domestique : ni prénoms, ni adresse, ni e-mail, ni adresse IP, rien qui permette de remonter jusqu'à vous. C'est la contrepartie d'un outil gratuit et sans inscription. Les polices sont hébergées avec le site. Une mesure d'audience (Google Analytics) mesure la fréquentation, seulement si vous l'acceptez dans le bandeau, et sans jamais recevoir vos réponses.</p></details>",
-   "<details><summary>Are my answers sent anywhere?</summary><p>An anonymised copy, yes, and you are told before the result. Everything is calculated in your browser and there is no sign-up: your answers are encoded in the page address, which is the link you share, and the Excel file is generated on your computer. To show the result, the site keeps an anonymised copy for a study on how domestic work is shared: no names, no address, no email, no IP address, nothing that could lead back to you. That is the trade-off for a free tool with no sign-up. Fonts are hosted with the site. Audience measurement (Google Analytics) counts visits, only if you accept it in the banner, and never receives your answers.</p></details>"
+   "<details><summary>Mes réponses sont-elles envoyées quelque part ?</summary><p>Une copie anonymisée, oui, et c'est annoncé avant le résultat. Tout se calcule dans votre navigateur, il n'y a aucune inscription : vos réponses sont encodées dans l'adresse de la page, c'est ce lien que vous partagez. Pour afficher le résultat, le site en conserve une copie anonymisée, destinée à une étude sur la répartition domestique : ni prénoms, ni adresse, ni e-mail, ni adresse IP, rien qui permette de remonter jusqu'à vous. C'est la contrepartie d'un outil gratuit et sans inscription. Les polices sont hébergées avec le site. Une mesure d'audience (Google Analytics) mesure la fréquentation, seulement si vous l'acceptez dans le bandeau, et sans jamais recevoir vos réponses.</p></details>",
+   "<details><summary>Are my answers sent anywhere?</summary><p>An anonymised copy, yes, and you are told before the result. Everything is calculated in your browser and there is no sign-up: your answers are encoded in the page address, which is the link you share. To show the result, the site keeps an anonymised copy for a study on how domestic work is shared: no names, no address, no email, no IP address, nothing that could lead back to you. That is the trade-off for a free tool with no sign-up. Fonts are hosted with the site. Audience measurement (Google Analytics) counts visits, only if you accept it in the banner, and never receives your answers.</p></details>"
   ],
   [
    "<details><summary>Combien de temps ça prend, et à combien ?</summary><p>Environ dix minutes, à deux. On indique deux prénoms, sans ordre ni rôle, le genre de chacun, qui remplit, et le nombre d'enfants. Les tâches vont de la plus fréquente à la plus rare, jusqu'à la maison, l'extérieur et les véhicules en fin de liste ; les durées s'affinent après coup, sous le résultat.</p></details>",
@@ -564,12 +552,28 @@
    "<h2>Keep your result</h2>"
   ],
   [
-   "<button class=\"btn\" id=\"sauver\">Sauvegarder</button>",
-   "<button class=\"btn\" id=\"sauver\">Save</button>"
+   "Installer sur mon téléphone",
+   "Install on my phone"
   ],
   [
-   "<button class=\"btn secondary\" id=\"xlsx\">Télécharger en Excel</button>",
-   "<button class=\"btn secondary\" id=\"xlsx\">Download as Excel</button>"
+   "Ouvrez d'abord cette page dans votre navigateur. ",
+   "Open this page in your browser first. "
+  ],
+  [
+   "Touchez Partager, puis « Sur l'écran d'accueil ».",
+   "Tap Share, then “Add to Home Screen”."
+  ],
+  [
+   "Ouvrez le menu du navigateur, puis « Ajouter à l'écran d'accueil ».",
+   "Open the browser menu, then “Add to Home screen”."
+  ],
+  [
+   " L'icône rouvrira ce résultat.",
+   " The icon will reopen this result."
+  ],
+  [
+   "<button class=\"btn\" id=\"sauver\">Sauvegarder</button>",
+   "<button class=\"btn\" id=\"sauver\">Save</button>"
   ],
   [
    "<button class=\"btn secondary\" id=\"back2\">Revenir aux questions</button>",
@@ -660,8 +664,8 @@
    "<h2 id=\"intention-titre\">An online save, not yet</h2>"
   ],
   [
-   "<p>Aujourd'hui, la sauvegarde se fait par le lien de partage et le fichier Excel. On réfléchit à une version payante pour l'enregistrer, le modifier plus tard et recevoir des rappels. Deux questions pour savoir si ça vaut le coup :</p>",
-   "<p>For now, saving works through the share link and the Excel file. We are thinking about a paid version to store your result, edit it later and get reminders. Two questions to find out whether it is worth it:</p>"
+   "<p>Aujourd'hui, la sauvegarde se fait par le lien de partage. On réfléchit à une version payante pour l'enregistrer, le modifier plus tard et recevoir des rappels. Deux questions pour savoir si ça vaut le coup :</p>",
+   "<p>For now, saving works through the share link. We are thinking about a paid version to store your result, edit it later and get reminders. Two questions to find out whether it is worth it:</p>"
   ],
   [
    "<legend>Combien paieriez-vous pour ces fonctions ?</legend>",
@@ -1218,54 +1222,6 @@
   [
    "`${ids.length} tâche${ids.length > 1 ? \"s\" : \"\"}, ${hm(h)} / jour à deux`",
    "`${ids.length} task${ids.length > 1 ? \"s\" : \"\"}, ${hm(h)} / day for both`"
-  ],
-  [
-   "const rows = [[\"Famille\", \"Tâche\", \"S'en occupe\", \"Y pense\", \"Fois\", \"Par\", \"Minutes à chaque fois\", \"Heures par jour\", \"Heures par semaine\"]];",
-   "const rows = [[\"Group\", \"Task\", \"Who does it\", \"Who thinks of it\", \"Times\", \"Per\", \"Minutes each time\", \"Hours per day\", \"Hours per week\"]];"
-  ],
-  [
-   "`les deux (${nomA()} ${partA(st, quoi)} %, ${nomB()} ${100 - partA(st, quoi)} %)`",
-   "`both (${nomA()} ${partA(st, quoi)}%, ${nomB()} ${100 - partA(st, quoi)}%)`"
-  ],
-  [
-   "off ? \"\" : st.p,",
-   "off ? \"\" : [\"day\", \"week\", \"month\", \"year\"][PER.indexOf(st.p)],"
-  ],
-  [
-   "[\"Qui y pense ? Qui fait quoi à la maison, le point sur la charge mentale\", \"\", \"\"]",
-   "[\"Who thinks of it? Who does what at home, taking stock of the mental load\", \"\", \"\"]"
-  ],
-  [
-   "[\"Heures par jour à faire\",",
-   "[\"Hours a day spent doing\","
-  ],
-  [
-   "[\"Heures par semaine à faire\",",
-   "[\"Hours a week spent doing\","
-  ],
-  [
-   "[\"Tâches faites\", r.a.nFait",
-   "[\"Tasks done\", r.a.nFait"
-  ],
-  [
-   "[\"Tâches à garder en tête\", r.a.nPense",
-   "[\"Tasks to keep in mind\", r.a.nPense"
-  ],
-  [
-   "[], [\"Enfants à la maison (à charge)\", S.enfants], [\"Animaux\", S.animaux ? \"oui\" : \"non\"], [\"Généré le\", new Date().toLocaleDateString(\"fr-FR\")], [\"Source\", \"quiypense.org, durées par défaut INSEE Emploi du temps 2010 et Fair Play\"]];",
-   "[], [\"Children at home (dependent)\", S.enfants], [\"Pets\", S.animaux ? \"yes\" : \"no\"], [\"Generated on\", new Date().toLocaleDateString(\"en-GB\")], [\"Source\", \"quiypense.org/en, default durations from the INSEE time-use survey 2010 (France) and Fair Play\"]];"
-  ],
-  [
-   "`qui-y-pense-${",
-   "`who-thinks-of-it-${"
-  ],
-  [
-   "aoa_to_sheet(res), \"Résultats\");",
-   "aoa_to_sheet(res), \"Results\");"
-  ],
-  [
-   "aoa_to_sheet(rowsExport()), \"Tâches\");",
-   "aoa_to_sheet(rowsExport()), \"Tasks\");"
   ],
   [
    "\"Enfants de \" + (e.dataset.recompoNom === \"a\" ? nomA() : nomB())",
@@ -1922,6 +1878,14 @@
   [
    "<p class=\"relue-ligne\">Méthode relue par <a href=\"https://scholar.google.com/citations?user=NvyXlTEAAAAJ&amp;hl=fr\" target=\"_blank\" rel=\"noopener\" data-lien=\"relue-nom\">Marta Domínguez-Folgueras</a>, professeure de sociologie à Sciences Po, spécialiste de la division du travail domestique. <a href=\"methode/\" data-lien=\"relue-methode\">Voir la méthode</a></p>",
    "<p class=\"relue-ligne\">Method reviewed by <a href=\"https://scholar.google.com/citations?user=NvyXlTEAAAAJ&amp;hl=en\" target=\"_blank\" rel=\"noopener\" data-lien=\"relue-nom\">Marta Domínguez-Folgueras</a>, professor of sociology at Sciences Po and a specialist in the division of domestic work. <a href=\"../methode/\" data-lien=\"relue-methode\" hreflang=\"fr\">See the method (in French)</a></p>"
+  ],
+  [
+   "<nav class=\"fil\" id=\"fil\" aria-label=\"Étapes\"><span data-n=\"1\"><a href=\"#nomA\" id=\"fil-vous\">Vous</a></span><span data-n=\"2\">Qui y pense</span><span data-n=\"3\">Le résultat</span></nav>",
+   "<nav class=\"fil\" id=\"fil\" aria-label=\"Steps\"><span data-n=\"1\"><a href=\"#nomA\" id=\"fil-vous\">You</a></span><span data-n=\"2\">Who thinks of it</span><span data-n=\"3\">Your results</span></nav>"
+  ],
+  [
+   "<button type=\"button\" data-vers=\"sec-resultat\" aria-current=\"true\">Résultat</button><button type=\"button\" data-vers=\"parcat\">Détail</button><button type=\"button\" data-vers=\"sec-parler\">En parler</button><button type=\"button\" data-vers=\"comparer\">Comparer</button><button type=\"button\" data-vers=\"affiner\">Affiner</button>",
+   "<button type=\"button\" data-vers=\"sec-resultat\" aria-current=\"true\">Result</button><button type=\"button\" data-vers=\"parcat\">Detail</button><button type=\"button\" data-vers=\"sec-parler\">Talk it over</button><button type=\"button\" data-vers=\"comparer\">Compare</button><button type=\"button\" data-vers=\"affiner\">Adjust</button>"
   ]
  ]
 }

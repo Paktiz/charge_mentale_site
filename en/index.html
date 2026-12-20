@@ -106,7 +106,7 @@ try { if (location.hash.length < 2 && (/[?&]app=1/.test(location.search) || matc
         { "@type": "Question", "name": "What is the mental load?", "acceptedAnswer": { "@type": "Answer", "text": "The mental load is the constant work of managing, organising and planning the smooth running of the home (as defined by Nicole Brais). In practice: noticing that something needs doing, planning it, and checking that it is done, even when someone else carries it out. The term comes from the French sociologist Monique Haicault (1984); Allison Daminger (2019) showed that anticipating and monitoring almost always fall to the same person in the couple." } },
         { "@type": "Question", "name": "How is the result calculated?", "acceptedAnswer": { "@type": "Answer", "text": "For each task, you say who does it and who thinks of it (thinking of it also means having to ask or remind). Hours per day are based on who does it: number of times per period multiplied by the duration, brought back to a single day. The mental load is measured in things to keep in mind, not in hours: a task you think of every week or more counts three times, every month twice, less often once. The default durations come from the INSEE time-use survey in France (2010) and the Fair Play card deck (Eve Rodsky, 2019); you then adjust them to your own reality." } },
         { "@type": "Question", "name": "Where do the figures quoted come from?", "acceptedAnswer": { "@type": "Answer", "text": "In the UK, the Office for National Statistics (ONS): women did 60% more unpaid work than men in 2015, 26 hours a week against 16; in 2023, among employed adults aged 18 to 64, 2h 37m of unpaid household work a day for women, 2h 02m for men. Invisible Load Index 2024, 6,000 Europeans surveyed: 86% more time spent thinking about tasks than doing them. The default durations of the tasks come from the French time-use survey (INSEE, 2010), the most detailed task by task: an order of magnitude, to adjust to your household in Fine-tune the result." } },
-        { "@type": "Question", "name": "Are my answers sent anywhere?", "acceptedAnswer": { "@type": "Answer", "text": "An anonymised copy, yes, and you are told before the result. Everything is calculated in your browser, with no sign-up: your answers are encoded in the page address, and the Excel file is generated on your computer. To show the result, the site keeps an anonymised copy for a study on how domestic work is shared: no names, no address, no email, no IP address. That is the trade-off for a free tool with no sign-up." } },
+        { "@type": "Question", "name": "Are my answers sent anywhere?", "acceptedAnswer": { "@type": "Answer", "text": "An anonymised copy, yes, and you are told before the result. Everything is calculated in your browser, with no sign-up: your answers are encoded in the page address. To show the result, the site keeps an anonymised copy for a study on how domestic work is shared: no names, no address, no email, no IP address. That is the trade-off for a free tool with no sign-up." } },
         { "@type": "Question", "name": "How long does it take, and how many people?", "acceptedAnswer": { "@type": "Answer", "text": "About ten minutes, together. You enter two first names, in no particular order and with no roles, each person's gender, who is filling in, and the number of children. Tasks go from the most frequent to the rarest, with the house, outdoors and vehicles at the end of the list; durations can be fine-tuned afterwards, below the result." } },
         { "@type": "Question", "name": "Is this mental load test reliable?", "acceptedAnswer": { "@type": "Answer", "text": "It is a starting point for a conversation, not a diagnosis or a score. The default times come from the French national time-use survey (INSEE) and can be adjusted task by task; the task list follows the INSEE classification and the Fair Play card game. The method is set out on the Method page (in French)." } },
         { "@type": "Question", "name": "Can we each answer separately?", "acceptedAnswer": { "@type": "Answer", "text": "Yes. Whoever fills it in first sends a link to the other, who answers without seeing the first answers; the result then shows both views side by side." } },
@@ -1095,6 +1095,7 @@ try { if (location.hash.length < 2 && (/[?&]app=1/.test(location.search) || matc
   .prefs .reeq-effet { margin: 1rem 0 0; }
   .prefs > .note { display: block; margin-top: 1.4rem; color: var(--muted); }
   @media (max-width: 640px) { .pf-ligne { grid-template-columns: minmax(0, 1fr); } .pf-suivi .btn { flex: 1; } }
+  .installer-aide { margin: 0; } .installer-aide[hidden], [data-installer][hidden] { display: none; }
   /* « Et maintenant ? » : la suite en trois temps, un seul bouton à la fois */
   .suite { margin: 32px 0; }
   .suite .st { list-style: none; margin: 1rem 0 0; padding: 0; }
@@ -1429,7 +1430,7 @@ try { if (location.hash.length < 2 && (/[?&]app=1/.test(location.search) || matc
       <details><summary>What is the mental load?</summary><p>The constant work of managing, organising and planning the smooth running of the home, as defined by Nicole Brais. In practice: noticing that something needs doing, planning it, checking that it is done, even when someone else carries it out. The term comes from the French sociologist Monique Haicault (1984). Allison Daminger (2019) showed that anticipating and monitoring almost always fall to the same person in the couple, even though decisions are made together.</p></details>
       <details><summary>How is the result calculated?</summary><p>For each task, you say who does it and who thinks of it (thinking of it also means having to ask or remind). Hours per day are based on ‘who does it’: number of times per period, multiplied by the duration, brought back to a single day. The mental load is measured in things to keep in mind, not in hours: no serious survey converts thinking into minutes. A task you think of every week or more counts three times, every month twice, less often once. The default durations come from the INSEE time-use survey in France (2010) and the Fair Play card deck (Eve Rodsky, 2019). You then adjust them to your own reality. Full details: <a href="../methode/" hreflang="fr">the method, in French</a>.</p></details>
       <details><summary>Where do the figures quoted come from?</summary><p>In the UK, the Office for National Statistics (<a href="https://www.ons.gov.uk/employmentandlabourmarket/peopleinwork/earningsandworkinghours/articles/womenshouldertheresponsibilityofunpaidwork/2016-11-10" target="_blank" rel="noopener">ONS</a>): women did 60% more unpaid work than men in 2015, 26 hours a week against 16; in 2023, among employed adults aged 18 to 64, 2h 37m of unpaid household work a day for women, 2h 02m for men. Invisible Load Index 2024, 6,000 Europeans surveyed: 86% more time spent thinking about tasks than doing them. The default durations of the tasks come from the French time-use survey (INSEE, 2010), the most detailed task by task: an order of magnitude, to adjust to your household in Fine-tune the result.</p></details>
-      <details><summary>Are my answers sent anywhere?</summary><p>An anonymised copy, yes, and you are told before the result. Everything is calculated in your browser and there is no sign-up: your answers are encoded in the page address, which is the link you share, and the Excel file is generated on your computer. To show the result, the site keeps an anonymised copy for a study on how domestic work is shared: no names, no address, no email, no IP address, nothing that could lead back to you. That is the trade-off for a free tool with no sign-up. Fonts are hosted with the site. Audience measurement (Google Analytics) counts visits, only if you accept it in the banner, and never receives your answers.</p></details>
+      <details><summary>Are my answers sent anywhere?</summary><p>An anonymised copy, yes, and you are told before the result. Everything is calculated in your browser and there is no sign-up: your answers are encoded in the page address, which is the link you share. To show the result, the site keeps an anonymised copy for a study on how domestic work is shared: no names, no address, no email, no IP address, nothing that could lead back to you. That is the trade-off for a free tool with no sign-up. Fonts are hosted with the site. Audience measurement (Google Analytics) counts visits, only if you accept it in the banner, and never receives your answers.</p></details>
       <details><summary>How long does it take, and how many people?</summary><p>About ten minutes, together. You enter two first names, in no particular order and with no roles, each person's gender, who is filling in, and the number of children. Tasks go from the most frequent to the rarest, with the house, outdoors and vehicles at the end of the list; durations can be fine-tuned afterwards, below the result.</p></details>
       <details><summary>Is this mental load test reliable?</summary><p>It is a starting point for a conversation, not a diagnosis or a score. The default times come from the French national time-use survey (INSEE) and can be adjusted task by task; the task list follows the INSEE classification and the Fair Play card game. The method is set out on the <a href="/methode/" data-lien="faq-methode">Method page (in French)</a>.</p></details>
       <details><summary>Can we each answer separately?</summary><p>Yes. Whoever fills it in first sends a link to the other, who answers without seeing the first answers; the result then shows both views side by side.</p></details>
@@ -1541,7 +1542,7 @@ try { if (location.hash.length < 2 && (/[?&]app=1/.test(location.search) || matc
         <h2>Keep your result</h2>
         <div class="actions">
           <button class="btn" id="sauver">Save</button>
-          <button class="btn secondary" id="xlsx">Download as Excel</button>
+          <button class="btn secondary" type="button" data-installer hidden>Install on my phone</button><p class="small muted installer-aide" hidden></p>
           <button class="btn secondary image-cta" type="button" id="image-ouvrir" aria-haspopup="dialog">Create an image to share</button>
         </div>
         <p class="small muted garde-note">This result is not stored anywhere for you: copy the link or bookmark the page to find it again.</p>
@@ -1607,7 +1608,7 @@ try { if (location.hash.length < 2 && (/[?&]app=1/.test(location.search) || matc
   <div class="modale-boite">
     <button class="modale-fermer" type="button" id="intention-fermer" aria-label="Close">Close</button>
     <h2 id="intention-titre">An online save, not yet</h2>
-    <p>For now, saving works through the share link and the Excel file. We are thinking about a paid version to store your result, edit it later and get reminders. Two questions to find out whether it is worth it:</p>
+    <p>For now, saving works through the share link. We are thinking about a paid version to store your result, edit it later and get reminders. Two questions to find out whether it is worth it:</p>
     <form id="intention-form">
       <fieldset>
         <legend>How much would you pay for these features?</legend>
@@ -1667,6 +1668,7 @@ try { if (location.hash.length < 2 && (/[?&]app=1/.test(location.search) || matc
     <div class="sortie-actions">
       <button class="btn" type="button" id="sortie-copier"><svg aria-hidden="true"><use href="#i-lien"/></svg><span>Copy the link to this result</span></button>
       <p class="small muted" id="sortie-ok">Or bookmark the page: Ctrl + D (⌘ + D on Mac).</p>
+      <button class="btn secondary" type="button" data-installer hidden>Install on my phone</button><p class="small muted installer-aide" hidden></p>
       <button class="btn secondary" type="button" id="sortie-sauver">An online save? Tell us if you are interested</button>
       <a class="btn secondary" id="sortie-soutenir" href="https://ko-fi.com/quiypense?utm_source=quiypense&amp;utm_medium=sortie&amp;utm_campaign=soutenir" target="_blank" rel="noopener"><span>Support the project</span></a>
     </div>
@@ -1906,7 +1908,7 @@ try { if (location.hash.length < 2 && (/[?&]app=1/.test(location.search) || matc
       effacer() { try { localStorage.removeItem(CLE); } catch (e) {} }
     };
   })();
-  let garde = false;   // vrai dès que le compte a été gardé quelque part (lien copié ou envoyé, Excel, intention envoyée) : plus d'avertissement à la sortie
+  let garde = false;   // vrai dès que le compte a été gardé quelque part (lien copié ou envoyé, intention envoyée) : plus d'avertissement à la sortie
 
   function fresh() {
     const s = { nomA: "", nomB: "", genreA: "", genreB: "", enfants: 0, animaux: 0, suivi: 0, presence: 0, ageP: "", midi: "", effort: "", recompo: null, ecran: 1, t: {}, custom: [], revA: null, proA: null, proB: null, proNR: false, foyer: "" };   // foyer : numéro tiré au hasard au premier résultat (30/10/2026) ; proA, proB : heures de travail payé par semaine, null si non indiquées   // revA : part des revenus du foyer de la personne 1, en %, null tant que non réglée   // aucun genre proposé : un défaut gardé par inertie fausserait l'étude (24/09/2026)
@@ -2044,7 +2046,7 @@ try { if (location.hash.length < 2 && (/[?&]app=1/.test(location.search) || matc
   // tâches des enfants que la part de vos enfants communs, au prorata de la présence des enfants ; sans enfant commun,
   // aucune (c'est la lecture « hors tâches des enfants »). On suppose le même partage pour tous les enfants : le
   // questionnaire ne demande pas les tâches enfant par enfant. « Avec les enfants de chacun » : le calcul complet.
-  // L'étude, l'export Excel et l'avis gardent toujours le calcul complet ({ tous: true }).
+  // L'étude et l'avis gardent toujours le calcul complet ({ tous: true }).
   let vueRecompo = "couple";
   function enfantsDeChacun() { const rc = S.recompo; return !!rc && rc.aN + rc.bN > 0; }
   function partCommuns() { const rc = S.recompo; return rc.cN > 0 ? rc.cN / (rc.cN + rc.aN / rc.aP + rc.bN / rc.bP) : 0; }
@@ -2749,7 +2751,7 @@ try { if (location.hash.length < 2 && (/[?&]app=1/.test(location.search) || matc
   // Travail rémunéré (demande du 13/10/2026, après les commentaires « et le travail ? ») : facultatif,
   // saisi en fin d'étape 2 (il part alors avec la copie de l'étude) ou sur la page du compte (affichage seulement).
   // Il ne change ni le compte ni le verdict : il pose à côté la charge totale par semaine, travail payé plus maison,
-  // comme l'enquête Emploi du temps de l'INSEE. Ni dans les images à partager, ni dans l'Excel.
+  // comme l'enquête Emploi du temps de l'INSEE. Ni dans les images à partager.
   function renderPro(r) {
     document.querySelectorAll("[data-nom=a]").forEach(e => e.textContent = nomA());
     document.querySelectorAll("[data-nom=b]").forEach(e => e.textContent = nomB());
@@ -2959,51 +2961,6 @@ try { if (location.hash.length < 2 && (/[?&]app=1/.test(location.search) || matc
     });
   }
 
-  /* ---------- export Excel ---------- */
-  function loadXlsx() {
-    return new Promise((ok, ko) => {
-      if (window.XLSX) return ok(window.XLSX);
-      const s = document.createElement("script");
-      s.src = "https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js";
-      s.onload = () => ok(window.XLSX); s.onerror = ko; document.head.appendChild(s);
-    });
-  }
-  function rowsExport() {
-    const rows = [["Group", "Task", "Who does it", "Who thinks of it", "Times", "Per", "Minutes each time", "Hours per day", "Hours per week"]];
-    for (const t of allTasks()) {
-      const st = S.t[t.id]; if (!st.fait) continue;
-      const off = st.fait === "other";
-      const lib = (k, quoi) => k === "both" && partA(st, quoi) !== 50 ? `both (${nomA()} ${partA(st, quoi)}%, ${nomB()} ${100 - partA(st, quoi)}%)` : label(k);
-      rows.push([t.catNom, t.nom, lib(st.fait, "fait"), off ? "" : lib(penseOf(st, t), "pense"), off ? "" : st.n, off ? "" : ["day", "week", "month", "year"][PER.indexOf(st.p)], off ? "" : st.d, off ? "" : +hj(st).toFixed(3), off ? "" : +(hj(st) * 7).toFixed(2)]);
-    }
-    return rows;
-  }
-  async function exportXlsx() {
-    garde = true;
-    if (window.__ga) gtag("event", "export_excel");
-    const r = compute({ tous: true });
-    const res = [["Who thinks of it? Who does what at home, taking stock of the mental load", "", ""], [],
-      ["", nomA(), nomB()],
-      ["Hours a day spent doing", +r.a.h.toFixed(2), +r.b.h.toFixed(2)],
-      ["Hours a week spent doing", +(r.a.h * 7).toFixed(1), +(r.b.h * 7).toFixed(1)],
-      ["Tasks done", r.a.nFait, r.b.nFait],
-      ["Tasks to keep in mind", r.a.nPense, r.b.nPense],
-      ...(presenceDe() ? [["Just being there for the children, hours per week", +presenceDe().a.toFixed(1), +presenceDe().b.toFixed(1)]] : []),
-      [], ["Children at home (dependent)", S.enfants], ["Pets", S.animaux ? "yes" : "no"], ["Generated on", new Date().toLocaleDateString("en-GB")], ["Source", "quiypense.org/en, default durations from the INSEE time-use survey 2010 (France) and Fair Play"]];
-    const nomFichier = `who-thinks-of-it-${(nomA() + "-" + nomB()).toLowerCase().replace(/[^a-z0-9-]+/g, "")}`;
-    try {
-      const X = await loadXlsx();
-      const wb = X.utils.book_new();
-      X.utils.book_append_sheet(wb, X.utils.aoa_to_sheet(res), "Results");
-      X.utils.book_append_sheet(wb, X.utils.aoa_to_sheet(rowsExport()), "Tasks");
-      X.writeFile(wb, nomFichier + ".xlsx");
-    } catch (e) {
-      // repli sans réseau : CSV, qu'Excel ouvre aussi
-      const csv = [...res, [], ...rowsExport()].map(r => r.map(v => `"${String(v ?? "").replace(/"/g, '""')}"`).join(";")).join("\n");
-      const a = document.createElement("a"); a.href = URL.createObjectURL(new Blob(["﻿" + csv], { type: "text/csv;charset=utf-8" })); a.download = nomFichier + ".csv"; a.click();
-    }
-  }
-
   /* ---------- mise à jour globale ---------- */
   function update() {
     document.querySelectorAll("[data-recompo-nom]").forEach(e => { e.textContent = (e.dataset.recompoNom === "a" ? nomA() : nomB()) + "'s children"; });
@@ -3181,7 +3138,6 @@ try { if (location.hash.length < 2 && (/[?&]app=1/.test(location.search) || matc
   document.getElementById("go3").addEventListener("click", voirCompte);
   document.getElementById("suiviBtn").addEventListener("click", voirCompte);
   document.getElementById("back2").addEventListener("click", () => show(2));
-  document.getElementById("xlsx").addEventListener("click", exportXlsx);
   // « Send this result to your partner », remonté sous le résultat (26/09/2026) : le choix du canal s'ouvre en modale.
   (function envoi() {
     const m = document.getElementById("envoi");
@@ -3471,7 +3427,7 @@ try { if (location.hash.length < 2 && (/[?&]app=1/.test(location.search) || matc
   (function sortie() {
     // Une seule modale « sauvegarder », ouverte de deux façons (23/09/2026) :
     // - le bouton « Sauvegarder » du compte, à chaque clic ;
-    // - l'intention de sortie, si rien n'a été gardé (lien copié ou envoyé, Excel, intention envoyée) : sur
+    // - l'intention de sortie, si rien n'a été gardé (lien copié ou envoyé, intention envoyée) : sur
     //   desktop, la souris qui file vers le haut ouvre une fois la modale ; partout, la fermeture de l'onglet
     //   déclenche l'avertissement natif du navigateur.
     // La sauvegarde, pour l'instant, c'est le lien. Le vote sur une sauvegarde en ligne payante se fait en deux
@@ -3848,6 +3804,14 @@ try { if (location.hash.length < 2 && (/[?&]app=1/.test(location.search) || matc
     const integre = /FBAN|FBAV|Instagram|LinkedInApp|Snapchat|musical_ly|BytedanceWebview|Line\//.test(ua);
     let invite = null, montre = false, minuterie = null;
     window.addEventListener("beforeinstallprompt", e => { invite = e; });
+    // « Install on my phone » parmi les façons de garder le résultat (demande du 20/12/2026) : sur Android la
+    // fenêtre de Chrome quand elle est disponible, sinon la marche à suivre ; sur iPhone, toujours la marche à suivre.
+    document.querySelectorAll("[data-installer]").forEach(b => { b.hidden = false; b.addEventListener("click", async () => {
+      mesure("installer_clic", { appareil: ios ? "ios" : "android", invite: invite ? "oui" : "non" });
+      if (invite) { try { await invite.prompt(); const c = await invite.userChoice; mesure("barre_app_choix", { choix: c.outcome }); } catch (e) {} invite = null; return; }
+      const p = b.nextElementSibling;
+      p.textContent = (integre ? "Open this page in your browser first. " : "") + (ios ? "Tap Share, then “Add to Home Screen”." : "Open the browser menu, then “Add to Home screen”.") + " The icon will reopen this result.";
+      p.hidden = false; }); });
     window.addEventListener("appinstalled", () => { cacher(); noter("installee"); mesure("app_installee"); });
     const e3 = document.getElementById("e3");
     function cacher() { barre.classList.remove("on"); clearTimeout(minuterie); setTimeout(() => { barre.hidden = true; }, 400); }

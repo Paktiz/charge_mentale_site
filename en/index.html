@@ -366,7 +366,6 @@ try { if (location.hash.length < 2 && (/[?&]app=1/.test(location.search) || matc
   .repart .q { grid-column: 1 / -1; color: var(--muted); }
   .repart-bloc { grid-column: 1 / -1; }
   .repart-bloc .repart + .repart { margin-top: .35rem; }
-    color: var(--muted); text-decoration: underline; text-underline-offset: 3px; cursor: pointer; text-align: left; }
   .repart .pa { color: var(--a); font-weight: 600; white-space: nowrap; font-variant-numeric: tabular-nums; }
   .repart .pb { color: var(--b); font-weight: 600; white-space: nowrap; font-variant-numeric: tabular-nums; }
   .repart .d { text-align: right; }
@@ -2241,9 +2240,10 @@ try { if (location.hash.length < 2 && (/[?&]app=1/.test(location.search) || matc
   function regletteUne(t, st, quoi, onChange, titre, apres) {
     {
       // Sept crans, départ au centre (retour du 25/09/2026) : 50/50, puis 60/40, 75/25, 90/10 de chaque côté.
-      // Couple femme-homme : la femme à gauche, quel que soit l'ordre des prénoms ; sinon la personne 1 à gauche.
+      // La personne 1 à gauche, comme dans les boutons « Qui s'en occupe ? » (retour du 20/12/2026 ; avant, la
+      // femme passait à gauche dans un couple femme-homme, ce qui inversait les prénoms entre les boutons et la réglette).
       const CRANS = [10, 25, 40, 50, 60, 75, 90];   // part de la personne de gauche, du cran 0 au cran 6
-      const gaucheB = S.genreA === "h" && S.genreB === "f";
+      const gaucheB = false;
       const [ng, nd, cg, cd] = gaucheB ? [nomB(), nomA(), "pb", "pa"] : [nomA(), nomB(), "pa", "pb"];
       const pg = () => gaucheB ? 100 - partA(st, quoi) : partA(st, quoi);
       const cran = v => CRANS.reduce((m, c, i) => Math.abs(c - v) < Math.abs(CRANS[m] - v) ? i : m, 3);
@@ -2889,13 +2889,13 @@ try { if (location.hash.length < 2 && (/[?&]app=1/.test(location.search) || matc
   // Revenus du foyer (demande du 12/10/2026) : une donnée annexe, affichée sur la page du compte seulement
   // (ni dans les images à partager, ni dans l'étude). La règle proposée pour le budget commun est la participation
   // au prorata des revenus : la part de chacun dans les dépenses communes est sa part dans les revenus du foyer.
-  // Réglette de 0 à 100 % par pas de 5 ; couple femme-homme : la femme à gauche, comme les réglettes « les deux ».
+  // Réglette de 0 à 100 % par pas de 5 ; la personne 1 à gauche, comme les réglettes « les deux » (20/12/2026).
   // Masqué le 13/10/2026 (décision interne) : le bloc reste dans la page avec l'attribut hidden ; pour le remettre,
   // passer AFFICHER_REVENUS à true. Le champ 11 du lien continue d'être lu et écrit.
   const AFFICHER_REVENUS = false;
   document.getElementById("budget").hidden = !AFFICHER_REVENUS;
   function renderBudget(r) {
-    const gaucheB = S.genreA === "h" && S.genreB === "f";
+    const gaucheB = false;
     const [ng, nd, cg, cd] = gaucheB ? [nomB(), nomA(), "pb", "pa"] : [nomA(), nomB(), "pa", "pb"];
     const box = document.getElementById("budget-reglette"), inp = document.getElementById("budget-range");
     const sg = box.querySelector(".g"), sd = box.querySelector(".d"), txt = document.getElementById("budget-txt");
@@ -2927,7 +2927,7 @@ try { if (location.hash.length < 2 && (/[?&]app=1/.test(location.search) || matc
   {
     const inp = document.getElementById("budget-range");
     inp.addEventListener("input", () => {
-      const vg = +inp.value * 5, gaucheB = S.genreA === "h" && S.genreB === "f";
+      const vg = +inp.value * 5, gaucheB = false;
       S.revA = gaucheB ? 100 - vg : vg; renderBudget(compute()); save();
     });
     inp.addEventListener("change", () => { if (window.__ga) gtag("event", "revenus_regles"); });

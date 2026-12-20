@@ -2658,6 +2658,7 @@ h2{font:600 19px Georgia,serif;margin:0}.tot{color:#6B5F53;font-size:14px;margin
         lignes += ligne("Temps total, travail payé compris", Math.round(100 * w0 / wt0), Math.round(100 * w1 / wt1)); }
       html += `<div class="reeq-effet" aria-live="polite"><strong>Part de ${nomA()}, aujourd'hui et avec ce partage</strong>${lignes}</div>`;
       const col = (cls, titre, k) => { const xs = ts.filter(x => PF.place[x.t.id] === k).sort((u, v) => v.h - u.h);
+        if (k === "tour" && !xs.length) return "";   // colonne vide : pas de « Rien ici »
         const tot = xs.reduce((s, x) => s + (k === "tour" ? x.h / 2 : x.h), 0);
         const item = x => `<li><button type="button" data-pf="bouge" data-id="${x.t.id}" title="Déplacer"><span>${x.t.nom}</span><span class="h">${hm5(x.h)}/j</span></button></li>`;
         const nv = x => k === "tour" ? x.st.fait !== "both" : x.st.fait !== "both" && x.st.fait !== k, ch = xs.filter(nv), meme = xs.filter(x => !nv(x));
@@ -2673,7 +2674,7 @@ h2{font:600 19px Georgia,serif;margin:0}.tot{color:#6B5F53;font-size:14px;margin
           + (window.PREPROD ? `<div class="pf-partenaire">Préprod : emplacement prévu pour l'offre d'un partenaire (parcours service à domicile), affiché seulement ici, avec la mention « partenaire », et seulement quand une tâche de son périmètre n'est voulue par personne.</div>` : "") + `</div>`;
       }
       html += `<div class="pf-actions"><button class="btn" type="button" data-pf="garder" aria-expanded="${!!PF.garder}" aria-controls="pf-garder">Garder ce partage</button><button class="btn secondary" type="button" data-pf="fermer">Revenir au résultat</button></div>
-        <div class="pf-garder" id="pf-garder"${PF.garder ? "" : " hidden"}><button class="btn secondary" type="button" data-pf="copier">Copier</button><button class="btn secondary" type="button" data-pf="pmail">Par e-mail</button>${navigator.share ? `<button class="btn secondary" type="button" data-pf="partager">${PF.distant ? `Envoyer à ${pfNom(PF.premier)}` : "Envoyer"}</button>` : ""}<button class="btn secondary" type="button" data-pf="fichier">Enregistrer</button></div><p class="small muted" id="pf-copie" hidden>Copié. Collez-le dans votre conversation ou une note.</p>
+        <div class="pf-garder" id="pf-garder"${PF.garder ? "" : " hidden"}><button class="btn secondary" type="button" data-pf="copier">Copier</button><button class="btn secondary" type="button" data-pf="pmail">Par e-mail</button>${navigator.share ? `<button class="btn secondary" type="button" data-pf="partager">${PF.distant ? `Envoyer à ${pfNom(PF.premier)}` : "Envoyer"}</button>` : ""}<button class="btn secondary" type="button" data-pf="fichier">Enregistrer</button>${window.__installer ? `<button class="btn secondary" type="button" data-installer="partage">Installer sur mon téléphone</button>` : ""}</div><p class="small muted installer-aide" id="pf-installer-aide" hidden></p><p class="small muted" id="pf-copie" hidden>Copié. Collez-le dans votre conversation ou une note.</p>
         <p class="small pf-liens"><button class="pf-lien" type="button" data-pf="auto">Revenir à la proposition</button> · <button class="pf-lien" type="button" data-pf="refaire">Refaire les préférences</button> · <a href="blog/parler-repartition-couple.html" data-lien="parler-prefs" target="_blank" rel="noopener">En parler sans dispute</a></p>
         <section class="pf-app" aria-labelledby="pf-app-titre"><p class="pf-app-sur">L'application</p><h3 id="pf-app-titre">Ce partage, dans votre poche</h3>
         ${!PF.app ? `<ul><li>Des rappels pour les tâches de chacun</li><li>Une liste commune, à cocher à deux</li><li>Refaire le partage dans trois mois, en un geste</li></ul>
@@ -4195,12 +4196,14 @@ h2{font:600 19px Georgia,serif;margin:0}.tot{color:#6B5F53;font-size:14px;margin
     window.addEventListener("beforeinstallprompt", e => { invite = e; });
     // « Installer sur mon téléphone » parmi les façons de garder le résultat (demande du 20/12/2026) : sur Android la
     // fenêtre de Chrome quand elle est disponible, sinon la marche à suivre ; sur iPhone, toujours la marche à suivre.
-    document.querySelectorAll("[data-installer]").forEach(b => { b.hidden = false; b.addEventListener("click", async () => {
-      mesure("installer_clic", { appareil: ios ? "ios" : "android", invite: invite ? "oui" : "non" });
+    // Délégation : le bouton du bloc « Garder ce partage » (répartir autrement) est dessiné plus tard, à la demande.
+    document.querySelectorAll("[data-installer]").forEach(b => { b.hidden = false; }); window.__installer = true;
+    document.addEventListener("click", async ev => { const b = ev.target.closest("[data-installer]"); if (!b) return;
+      mesure("installer_clic", { appareil: ios ? "ios" : "android", invite: invite ? "oui" : "non", origine: b.dataset.installer || "garder" });
       if (invite) { try { await invite.prompt(); const c = await invite.userChoice; mesure("barre_app_choix", { choix: c.outcome }); } catch (e) {} invite = null; return; }
-      const p = b.nextElementSibling;
+      const p = b.nextElementSibling && b.nextElementSibling.classList.contains("installer-aide") ? b.nextElementSibling : document.getElementById("pf-installer-aide");
       p.textContent = (integre ? "Ouvrez d'abord cette page dans votre navigateur. " : "") + (ios ? "Touchez Partager, puis « Sur l'écran d'accueil »." : "Ouvrez le menu du navigateur, puis « Ajouter à l'écran d'accueil ».") + " L'icône rouvrira ce résultat.";
-      p.hidden = false; }); });
+      p.hidden = false; });
     window.addEventListener("appinstalled", () => { cacher(); noter("installee"); mesure("app_installee"); });
     const e3 = document.getElementById("e3");
     function cacher() { barre.classList.remove("on"); clearTimeout(minuterie); setTimeout(() => { barre.hidden = true; }, 400); }

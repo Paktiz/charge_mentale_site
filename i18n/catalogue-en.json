@@ -53,6 +53,7 @@
     "mode-garde": { "nom": "Organise childcare", "aide": "childminder, nursery, after-school club, grandparents, school holidays" },
     "anniversaires-enfants": { "nom": "Organise birthday parties", "aide": "your children's, and their friends': invitations, presents, being there" },
     "ecrans-regles": { "nom": "Set and keep the rules with the children", "aide": "screens, sleep, discipline, the difficult conversations" },
+    "education": { "nom": "Read up on raising the children and their wellbeing", "aide": "reading, listening, comparing approaches and trying them, spotting when something is wrong, from pregnancy onwards" },
     "souvenirs": { "nom": "Keep the family memories", "aide": "photos, albums, drawings, red book (child health record)" },
 
     "factures": { "nom": "Manage the household money", "aide": "bills, accounts, budget, savings" },

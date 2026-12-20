@@ -16,6 +16,8 @@
     gtag('config', 'G-NYTV9VXCBN', { send_page_view: false });
     if (window.__pageEtape) window.__pageEtape(true);
     if (window.__cmpOuvert) gtag('event', 'comparer_ouvert');   // lien « chacun de son côté » ouvert (11/11/2026)
+    if (window.__cmpAccueilPasse) gtag('event', 'comparer_accueil');   // écran d'accueil de la personne invitée passé (20/12/2026)
+    if (window.__cmpReprise) gtag('event', 'comparer_reprise', { faites: window.__cmpReprise });   // lien d'invitation rouvert, réponses reprises
     if (window.__repriseProposee) gtag('event', 'reprise_proposee', { faites: window.__repriseProposee });   // questionnaire commencé, reprise proposée (27/11/2026)
   }
 </script>
@@ -621,6 +623,17 @@ try { if (location.hash.length < 2 && (/[?&]app=1/.test(location.search) || matc
   .consent-actions { display: flex; gap: .7rem; margin-top: 1.2rem; }
   .consent-actions .btn { flex: 1; text-align: center; }
   body.consent-ouvert { overflow: hidden; }
+  /* accueil de la personne invitée (20/12/2026) : un écran plein sous l'en-tête du site, avant la première tâche et avant le consentement */
+  .inv-accueil { position: fixed; inset: 0; z-index: 50; background: var(--bg); display: flex; padding: 68px 20px 18px; overflow: auto; -webkit-overflow-scrolling: touch; }
+  .inv-accueil[hidden] { display: none; }
+  .inv-boite { margin: auto; max-width: 34rem; width: 100%; }
+  .inv-boite h2 { font-family: var(--serif); font-weight: 500; font-size: clamp(1.65rem, 6.4vw, 2.5rem); line-height: 1.1; margin: 0 0 .7rem; }
+  .inv-chapo { margin: 0 0 1.1rem; }
+  .inv-points { list-style: none; margin: 0 0 1.3rem; padding: 0; display: grid; gap: .7rem; font-size: .95rem; line-height: 1.4; }
+  .inv-points li { padding-left: 1rem; border-left: 3px solid var(--border); color: var(--muted); }
+  .inv-points strong { display: block; color: var(--ink); }
+  .inv-boite .btn { width: 100%; text-align: center; }
+  .inv-pied { margin: .8rem 0 0; font-size: .88rem; color: var(--muted); text-align: center; }
   /* partage : icônes fonctionnelles (le picto porte le sens), boutons ronds à bordure, jamais dans un CTA */
   .fin { margin-top: 2.4rem; padding-top: 1.6rem; border-top: 1.5px solid var(--ink); }
   .fin .actions { margin-top: 1rem; gap: .6rem; }
@@ -1713,6 +1726,19 @@ try { if (location.hash.length < 2 && (/[?&]app=1/.test(location.search) || matc
   </div>
 </div>
 
+<div class="inv-accueil" id="inv-accueil" role="dialog" aria-modal="true" aria-labelledby="inv-titre" hidden>
+  <div class="inv-boite">
+    <h2 id="inv-titre"></h2>
+    <p class="inv-chapo" id="inv-chapo"></p>
+    <ul class="inv-points">
+      <li><strong>This is not a test.</strong> No right answer, no score, no comparison with a norm.</li>
+      <li><strong>What you do has its full place here.</strong> The time you spend on it, and what you keep in mind.</li>
+      <li id="inv-secret"></li>
+    </ul>
+    <button class="btn" type="button" id="inv-go">Give my view</button>
+    <p class="inv-pied">Ten minutes, no sign-up. You can stop and pick up again with the same link.</p>
+  </div>
+</div>
 <div class="consent" id="consent" role="dialog" aria-modal="true" aria-labelledby="consent-titre" hidden>
   <div class="consent-boite">
     <h2 id="consent-titre">Audience measurement, with your consent</h2>
@@ -1866,13 +1892,43 @@ try { if (location.hash.length < 2 && (/[?&]app=1/.test(location.search) || matc
   // Prototype « chacun de son côté, puis on compare » (11/11/2026). Le lien d'invitation porte « ?comparer=a » (ou b : la
   // personne qui a déjà rempli) et ses réponses. On les met de côté dans S.cmp, on vide les réponses, et la seconde personne
   // remplit à l'aveugle ; son résultat affiche les deux regards. Les durées, le foyer et le profil sont repris.
+  // Appareil de la personne invitée (20/12/2026). Le lien reçu dans la messagerie est son seul chemin de retour, et le
+  // rouvrir effaçait ses réponses : l'appareil garde donc le lien d'origine et l'adresse en cours (localStorage, cette
+  // page seulement, 30 jours), et le même lien reprend où elle en était. « env » : ses deux regards sont repartis.
+  const INV = (() => {
+    const CLE = "invitation:" + location.pathname, TRENTE_JOURS = 1000 * 60 * 60 * 24 * 30;
+    const lire = () => { try { const v = JSON.parse(localStorage.getItem(CLE) || "null"); return v && v.src && Date.now() - v.t < TRENTE_JOURS ? v : null; } catch (e) { return null; } };
+    const ecrire = v => { try { localStorage.setItem(CLE, JSON.stringify(v)); } catch (e) {} };
+    const ici = () => { const v = lire(); return v && S.cmp && v.par === S.cmp.par && v.rep === S.cmp.rep ? v : null; };
+    return {
+      lire, ici,
+      ouvrir(src) { ecrire({ src, par: S.cmp.par, rep: S.cmp.rep, h: "", t: Date.now() }); },
+      garder() { const v = ici(); if (v) ecrire(Object.assign(v, { h: encode(), t: Date.now() })); },
+      marquer(cle) { const v = ici(); if (v) ecrire(Object.assign(v, { [cle]: 1 })); },
+      effacer() { try { localStorage.removeItem(CLE); } catch (e) {} }
+    };
+  })();
   (function invitation() {
     const par = new URLSearchParams(location.search).get("comparer");
     if (!/^[ab]$/.test(par || "") || !location.hash || S.cmp) return;
+    const src = location.hash.slice(1), deja = INV.lire();
+    if (deja && deja.src === src && deja.h) {   // lien rouvert : on reprend, on n'efface rien
+      history.replaceState(null, "", location.pathname + "#" + deja.h);
+      const s = load();
+      if (s && s.cmp) {
+        S = s; window.__cmpOuvert = true;
+        window.__cmpReprise = Object.values(S.t).filter(x => x && x.fait).length || 1;
+        try { sessionStorage.setItem("saisie", par === "a" ? "b" : "a"); } catch (e) {}
+        return;
+      }
+      history.replaceState(null, "", location.pathname + location.search + "#" + src); S = load() || fresh();
+    }
     const rep = ordreLien().map(id => lettre(S.t[id] || {})).join("").replace(/0+$/, "");
     for (const t of catTasks()) Object.assign(S.t[t.id], { fait: null, pense: null, pf: undefined, pp: undefined });
     S.custom = []; S.cmp = { par, rep, etat: "", repB: "" }; S.ecran = 2;
     window.__cmpOuvert = true;   // mesuré une fois GA chargé
+    window.__cmpAccueil = true;   // écran d'accueil de la personne invitée, avant la première tâche et avant le consentement
+    INV.ouvrir(src);
     try { sessionStorage.setItem("saisie", par === "a" ? "b" : "a"); } catch (e) {}
     history.replaceState(null, "", location.pathname + "#" + encode());
   })();
@@ -1918,6 +1974,8 @@ try { if (location.hash.length < 2 && (/[?&]app=1/.test(location.search) || matc
       effacer() { try { localStorage.removeItem(CLE); } catch (e) {} }
     };
   })();
+  // Message prérempli de l'invitation (20/12/2026) : dit l'intention et la durée, plutôt qu'une convocation.
+  const INVITATION = "I've taken stock of who does what at home. I'd love your view, we probably don't see the same things. Ten minutes, on your own, and we compare afterwards.";
   let garde = false;   // vrai dès que le compte a été gardé quelque part (lien copié ou envoyé, intention envoyée) : plus d'avertissement à la sortie
 
   function fresh() {
@@ -2010,7 +2068,7 @@ try { if (location.hash.length < 2 && (/[?&]app=1/.test(location.search) || matc
       const f = fresh(); return { ...f, animaux: 1, ...s, t: { ...f.t, ...(s.t || {}) }, custom: s.custom || [] };   // complète les tâches absentes
     } catch (e) { return null; }
   }
-  function save() { history.replaceState(null, "", "#" + encode()); if (S.ecran === 3) dernier.garder(); }
+  function save() { history.replaceState(null, "", "#" + encode()); if (S.ecran === 3) dernier.garder(); if (S.cmp) INV.garder(); }
 
   function visibleCats() { return C.categories.filter(c => (S.enfants > 0 || !FAMILLES_ENFANTS.has(c.id)) && (S.animaux > 0 || !FAMILLES_ANIMAUX.has(c.id))); }
   function visibleTasks(cat) { return [...cat.taches.filter(t => S.enfants > 0 || !TACHES_ENFANTS.has(t.id)), ...S.custom.filter(c => c.cat === cat.id)]; }
@@ -2486,7 +2544,8 @@ try { if (location.hash.length < 2 && (/[?&]app=1/.test(location.search) || matc
     // « Send this result to your partner » reste visible juste dessous, en bouton secondaire. Rempli à deux, ou seconde
     // personne : l'envoi et « Partager à ma moitié » restent l'action principale.
     const barreTxt = document.querySelector("#barre-partage .texte"), btnEnvoi = document.getElementById("envoyer");
-    const actionEnvoi = () => { envoiBloc.hidden = false; btnEnvoi.classList.remove("secondary"); barre.dataset.mode = ""; barre.textContent = "Share with my other half"; barreTxt.textContent = "This result is best read together."; };
+    const actionEnvoi = () => { envoiBloc.hidden = false; btnEnvoi.classList.remove("secondary"); if (barre.dataset.mode === "suite") return;   // la barre suit « Et maintenant ? »
+      barre.dataset.mode = ""; barre.textContent = "Share with my other half"; barreTxt.textContent = "This result is best read together."; };
     let qui = ""; try { qui = sessionStorage.getItem("saisie") || ""; } catch (e) {}
     if (!S.cmp) {
       box.hidden = true;
@@ -2500,8 +2559,8 @@ try { if (location.hash.length < 2 && (/[?&]app=1/.test(location.search) || matc
       inv.querySelector("#cmp-inviter").addEventListener("click", async () => {
         const url = location.origin + location.pathname + "?comparer=" + moi + "#" + encode(), ok = inv.querySelector("#cmp-ok");
         if (window.__ga) gtag("event", "comparer_invite", { origine: "bloc" });
-        try { if (navigator.share) { await navigator.share({ title: "Qui y pense ?", text: "Your turn to answer, on your own. We compare afterwards.", url }); if (window.__ga) gtag("event", "comparer_envoye", { canal: "natif", origine: "bloc" }); return; } } catch (e) { if (e && e.name === "AbortError") return; }
-        try { await navigator.clipboard.writeText(url); ok.textContent = `Link copied: send it to ${autre}.`; if (window.__ga) gtag("event", "comparer_envoye", { canal: "copie", origine: "bloc" }); } catch (e) { ok.textContent = url; }
+        try { if (navigator.share) { await navigator.share({ title: "Qui y pense ?", text: INVITATION, url }); if (window.__ga) gtag("event", "comparer_envoye", { canal: "natif", origine: "bloc" }); return; } } catch (e) { if (e && e.name === "AbortError") return; }
+        try { await navigator.clipboard.writeText(INVITATION + " " + url); ok.textContent = `Message and link copied: paste them into a message to ${autre}.`; if (window.__ga) gtag("event", "comparer_envoye", { canal: "copie", origine: "bloc" }); } catch (e) { ok.textContent = url; }
         ok.hidden = false;
       });
       return;
@@ -3168,7 +3227,7 @@ try { if (location.hash.length < 2 && (/[?&]app=1/.test(location.search) || matc
   document.getElementById("reset").addEventListener("click", (e) => {
     e.preventDefault();
     if (!confirm("Clear everything and start again?")) return;
-    S = fresh(); iA.value = iB.value = ""; iE.value = "0"; iAn.value = "0"; location.hash = ""; reprise.effacer(); dernier.effacer(); show(1);
+    S = fresh(); iA.value = iB.value = ""; iE.value = "0"; iAn.value = "0"; location.hash = ""; reprise.effacer(); dernier.effacer(); INV.effacer(); show(1);
   });
 
   // Reprise dans l'onglet (27/11/2026) : une page rouverte sur l'étape 2 repart de la première tâche sans réponse, pas de la première.
@@ -3852,6 +3911,25 @@ try { if (location.hash.length < 2 && (/[?&]app=1/.test(location.search) || matc
     document.getElementById("barre-app-fermer").addEventListener("click", () => { cacher(); noter("refuse"); mesure("barre_app_clic", { action: "fermer" }); });
   })();
 
+  /* ---------- accueil de la personne invitée (20/12/2026) ----------
+     28 % des personnes invitées repartaient sans répondre à une tâche : elles arrivaient sur la fenêtre de consentement,
+     puis sur la première tâche, sans un mot. Un écran les accueille d'abord ; le consentement vient après leur clic. */
+  (function accueilInvite() {
+    const box = document.getElementById("inv-accueil"); if (!box || !window.__cmpAccueil || !S.cmp) return;
+    const p1 = S.cmp.par === "a" ? nomA() : nomB(), p2 = S.cmp.par === "a" ? nomB() : nomA(), go = document.getElementById("inv-go");
+    document.getElementById("inv-titre").textContent = `${p2}, ${p1} would love your view.`;
+    document.getElementById("inv-chapo").textContent = `${p1} has taken stock of who does what at home. Only your view is missing: two people never see quite the same things.`;
+    const li = document.getElementById("inv-secret"), fort = document.createElement("strong");
+    fort.textContent = "You answer on your own."; li.append(fort, ` You don't see ${p1}'s answers, and ${p1} will only see yours if you send them.`);
+    box.hidden = false; document.body.classList.add("consent-ouvert"); go.focus();
+    box.addEventListener("keydown", e => { if (e.key === "Tab") { e.preventDefault(); go.focus(); } });
+    go.addEventListener("click", () => {
+      box.hidden = true; document.body.classList.remove("consent-ouvert"); window.__cmpAccueil = false; window.__cmpAccueilPasse = true;
+      if (window.__ga) gtag("event", "comparer_accueil");
+      window.scrollTo(0, 0);
+      if (window.__consentSuite) window.__consentSuite();
+    });
+  })();
   /* ---------- consentement ---------- */
   (function consentement() {
     const CLE = "consent-ga", SIX_MOIS = 1000 * 60 * 60 * 24 * 182;
@@ -3865,7 +3943,7 @@ try { if (location.hash.length < 2 && (/[?&]app=1/.test(location.search) || matc
     document.getElementById("consent-lien").addEventListener("click", e => { e.preventDefault(); ouvrir(); });
     boite.addEventListener("keydown", e => { if (e.key === "Tab") { const b = boite.querySelectorAll("button"); const first = b[0], last = b[b.length - 1]; if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); } else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); } } });
     const choix = lire();
-    if (choix === true) chargerGA(); else if (choix === null) ouvrir();
+    if (choix === true) chargerGA(); else if (choix === null) { if (window.__cmpAccueil) window.__consentSuite = ouvrir; else ouvrir(); }   // personne invitée : l'accueil d'abord
   })();
 })();
 </script>

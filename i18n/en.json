@@ -1636,14 +1636,6 @@
    "id=\"cmp-inviter\">Invite ${autre} to answer</button>"
   ],
   [
-   "text: \"À ton tour de répondre, de ton côté. On compare après.\"",
-   "text: \"Your turn to answer, on your own. We compare afterwards.\""
-  ],
-  [
-   "ok.textContent = `Lien copié : envoyez-le à ${autre}.`;",
-   "ok.textContent = `Link copied: send it to ${autre}.`;"
-  ],
-  [
    "<h3>Votre version commune</h3><p>Vous aviez répondu chacun de votre côté, puis vous vous êtes mis d'accord sur les ${diff.length} tâches où vos réponses différaient. Le résultat ci-dessous est le vôtre, à deux.</p>",
    "<h3>Your shared version</h3><p>You each answered on your own, then agreed on the ${diff.length} tasks where your answers differed. The result below is yours, together.</p>"
   ],
@@ -1886,6 +1878,46 @@
   [
    "<p class=\"pied-sources\">Le lien de partage contient vos réponses, rien d'autre. Sources : <a href=\"https://www.insee.fr/fr/statistiques/2123967\">INSEE, Emploi du temps 2010</a>, <a href=\"https://www.ined.fr/fr/premiers-resultats-enquete-famemp\">INED, FAMEMP</a>, <a href=\"https://journals.sagepub.com/doi/10.1177/0003122419859007\">Daminger 2019</a>, <a href=\"https://www.fairplaylife.com/the-book\">Fair Play</a>.</p>",
    "<p class=\"pied-sources\">The share link contains your answers, nothing else. Sources: <a href=\"https://www.ons.gov.uk/employmentandlabourmarket/peopleinwork/earningsandworkinghours/articles/womenshouldertheresponsibilityofunpaidwork/2016-11-10\">ONS, unpaid work 2015</a>, <a href=\"https://www.ons.gov.uk/peoplepopulationandcommunity/personalandhouseholdfinances/incomeandwealth/bulletins/timeuseintheuk/march2023\">ONS, Time use in the UK 2023</a>, <a href=\"https://www.insee.fr/fr/statistiques/2123967\">INSEE, time-use survey 2010 (France, default durations)</a>, <a href=\"https://journals.sagepub.com/doi/10.1177/0003122419859007\">Daminger 2019</a>, <a href=\"https://www.fairplaylife.com/the-book\">Fair Play</a>.</p>"
+  ],
+  [
+   "const INVITATION = \"J'ai fait le point sur qui fait quoi à la maison. J'aimerais avoir ton regard, on ne voit sûrement pas les mêmes choses. Dix minutes, de ton côté, et on compare après.\"",
+   "const INVITATION = \"I've taken stock of who does what at home. I'd love your view, we probably don't see the same things. Ten minutes, on your own, and we compare afterwards.\""
+  ],
+  [
+   "`Message et lien copiés : collez-les dans un message à ${autre}.`",
+   "`Message and link copied: paste them into a message to ${autre}.`"
+  ],
+  [
+   "<li><strong>Ce n'est pas un test.</strong> Ni bonne réponse, ni note, ni comparaison à une norme.</li>",
+   "<li><strong>This is not a test.</strong> No right answer, no score, no comparison with a norm.</li>"
+  ],
+  [
+   "<li><strong>Ce que vous faites y a toute sa place.</strong> Le temps que vous y passez, et ce que vous gardez en tête.</li>",
+   "<li><strong>What you do has its full place here.</strong> The time you spend on it, and what you keep in mind.</li>"
+  ],
+  [
+   "id=\"inv-go\">Donner mon regard</button>",
+   "id=\"inv-go\">Give my view</button>"
+  ],
+  [
+   "<p class=\"inv-pied\">Dix minutes, sans inscription. Vous pouvez vous arrêter et reprendre avec le même lien.</p>",
+   "<p class=\"inv-pied\">Ten minutes, no sign-up. You can stop and pick up again with the same link.</p>"
+  ],
+  [
+   "`${p2}, ${p1} aimerait votre regard.`",
+   "`${p2}, ${p1} would love your view.`"
+  ],
+  [
+   "`${p1} a fait le point sur qui fait quoi à la maison. Il ne manque que votre regard : à deux, on ne voit jamais tout à fait les mêmes choses.`",
+   "`${p1} has taken stock of who does what at home. Only your view is missing: two people never see quite the same things.`"
+  ],
+  [
+   "fort.textContent = \"Vous répondez de votre côté.\"",
+   "fort.textContent = \"You answer on your own.\""
+  ],
+  [
+   "` Vous ne voyez pas les réponses de ${p1}, et ${p1} ne verra les vôtres que si vous les lui envoyez.`",
+   "` You don't see ${p1}'s answers, and ${p1} will only see yours if you send them.`"
   ]
  ]
 }

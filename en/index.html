@@ -3817,12 +3817,14 @@ try { if (location.hash.length < 2 && (/[?&]app=1/.test(location.search) || matc
     window.addEventListener("beforeinstallprompt", e => { invite = e; });
     // « Install on my phone » parmi les façons de garder le résultat (demande du 20/12/2026) : sur Android la
     // fenêtre de Chrome quand elle est disponible, sinon la marche à suivre ; sur iPhone, toujours la marche à suivre.
-    document.querySelectorAll("[data-installer]").forEach(b => { b.hidden = false; b.addEventListener("click", async () => {
-      mesure("installer_clic", { appareil: ios ? "ios" : "android", invite: invite ? "oui" : "non" });
+    // Délégation : le bouton du bloc « Garder ce partage » (répartir autrement) est dessiné plus tard, à la demande.
+    document.querySelectorAll("[data-installer]").forEach(b => { b.hidden = false; }); window.__installer = true;
+    document.addEventListener("click", async ev => { const b = ev.target.closest("[data-installer]"); if (!b) return;
+      mesure("installer_clic", { appareil: ios ? "ios" : "android", invite: invite ? "oui" : "non", origine: b.dataset.installer || "garder" });
       if (invite) { try { await invite.prompt(); const c = await invite.userChoice; mesure("barre_app_choix", { choix: c.outcome }); } catch (e) {} invite = null; return; }
-      const p = b.nextElementSibling;
+      const p = b.nextElementSibling && b.nextElementSibling.classList.contains("installer-aide") ? b.nextElementSibling : document.getElementById("pf-installer-aide");
       p.textContent = (integre ? "Open this page in your browser first. " : "") + (ios ? "Tap Share, then “Add to Home Screen”." : "Open the browser menu, then “Add to Home screen”.") + " The icon will reopen this result.";
-      p.hidden = false; }); });
+      p.hidden = false; });
     window.addEventListener("appinstalled", () => { cacher(); noter("installee"); mesure("app_installee"); });
     const e3 = document.getElementById("e3");
     function cacher() { barre.classList.remove("on"); clearTimeout(minuterie); setTimeout(() => { barre.hidden = true; }, 400); }

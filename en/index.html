@@ -1777,6 +1777,16 @@ try { if (location.hash.length < 2 && (/[?&]app=1/.test(location.search) || matc
   })();
 </script>
 <script>
+// Liens qui sortent du parcours (demande du 20/12/2026) : ils s'ouvrent dans un nouvel onglet, pour que le questionnaire
+// et le résultat restent ouverts. Restent dans l'onglet : les ancres de la page, le logo, le changement de langue,
+// les liens d'appel, d'e-mail et de message, et les téléchargements.
+document.addEventListener("click", e => {
+  const a = e.target.closest && e.target.closest("a[href]");
+  if (!a || a.target || a.hasAttribute("download") || a.classList.contains("marque") || a.classList.contains("langue")) return;
+  let u; try { u = new URL(a.href, location.href); } catch (x) { return; }
+  if (!/^https?:$/.test(u.protocol) || (u.origin === location.origin && u.pathname === location.pathname)) return;
+  a.target = "_blank"; a.rel = ((a.rel || "") + " noopener").trim();
+}, true);
 (function () {
   const C = window.CATALOGUE;
   /* ---------- Mouvement (25/11/2026) ---------- */

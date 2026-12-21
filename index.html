@@ -699,6 +699,29 @@ try { if (location.hash.length < 2 && (/[?&]app=1/.test(location.search) || matc
   .avis-cafe-lien { margin: .9rem 0 0; font-size: .9rem; }
   .avis-cafe-lien a { color: var(--ink); font-weight: 600; text-underline-offset: 3px; }
   @media print { .amis { display: none; } }
+  /* Défi « trois couples d'amis » (21/12/2026) : trois pastilles, remplies quand un couple arrivé par le lien a fait le point. */
+  .defi { margin: 1rem 0 0; padding-top: .9rem; border-top: 1px solid var(--line); }
+  .defi[hidden] { display: none; }
+  .defi-ligne { display: flex; align-items: center; gap: .8rem; margin: 0; }
+  .defi-pastilles { display: flex; gap: .4rem; flex: none; }
+  .defi-pastilles i { width: 18px; height: 18px; border-radius: 50%; border: 1.5px solid var(--ink); background: var(--paper); }
+  .defi-pastilles i.plein { background: var(--a); border-color: var(--a); }
+  .defi-txt { margin: 0; font-size: .92rem; }
+  .defi-suivi { margin: .5rem 0 0; font-size: .88rem; color: var(--muted); }
+  .defi-suivi a { color: var(--ink); text-underline-offset: 3px; }
+  /* « Comment avez-vous connu Qui y pense ? » (21/12/2026) : une question facultative, pour qui arrive sans source. */
+  .connu { margin-top: 2rem; padding: 1.2rem 1.3rem; background: var(--bg-2); border-radius: var(--r); }
+  .connu[hidden], .connu-suite[hidden] { display: none; }
+  .connu h3 { margin-bottom: .2rem; }
+  .connu-choix { display: flex; flex-wrap: wrap; gap: .4rem; margin-top: .7rem; }
+  .connu-choix .g { padding: .5rem .8rem; border: 1.5px solid var(--line); border-radius: 99px; background: var(--paper); color: var(--ink); font: inherit; font-size: .92rem; cursor: pointer; min-height: 44px; }
+  .connu-choix .g:hover { border-color: var(--border); }
+  .connu-choix .g[aria-pressed="true"] { border-color: var(--ink); background: var(--ink); color: var(--bg); }
+  .connu-suite label { display: block; margin-top: .8rem; font-weight: 600; font-size: .95rem; }
+  .connu-suite label span { font-weight: 400; color: var(--muted); }
+  .connu-suite input { display: block; width: 100%; margin-top: .4rem; padding: .55rem .7rem; border: 1.5px solid var(--border); border-radius: var(--r); background: var(--paper); color: var(--ink); font: inherit; }
+  .connu-merci { margin: .7rem 0 0; font-weight: 600; }
+  @media print { .connu { display: none; } }
   .rs { display: flex; gap: .6rem; flex-wrap: wrap; margin: .7rem 0 0; }
   .rs a, .rs button { display: inline-flex; align-items: center; gap: .45rem; padding: .5rem .85rem .5rem .7rem; border-radius: 999px; border: 1.5px solid var(--border); background: var(--paper); color: var(--ink); text-decoration: none; font: inherit; font-size: .9rem; cursor: pointer; }
   .rs a:hover, .rs button:hover { border-color: var(--ink); }
@@ -1546,6 +1569,14 @@ try { if (location.hash.length < 2 && (/[?&]app=1/.test(location.search) || matc
           <p class="jauge-txt"><strong>Plus de 33&nbsp;000 foyers</strong> ont fait le point. Nous en espérons 50&nbsp;000 avant le baromètre 2027&nbsp;: chaque couple à qui vous l'envoyez nous en rapproche.</p>
         </div>
         <div class="amis-place" data-amis="resultat"></div>
+        <div class="defi" id="defi" hidden></div>
+      </section>
+      <section class="connu" id="connu" aria-labelledby="connu-titre" hidden>
+        <h3 id="connu-titre">Comment avez-vous connu Qui y pense&nbsp;?</h3>
+        <p class="small muted">Un clic nous aide à savoir qui passe le mot. Facultatif et anonyme&nbsp;: la réponse rejoint la copie pour l'étude.</p>
+        <div class="connu-choix" id="connu-choix" role="group" aria-labelledby="connu-titre"></div>
+        <div class="connu-suite" id="connu-suite" hidden><label for="connu-texte"><span id="connu-question">Lequel&nbsp;?</span> <span>(facultatif)</span></label><input type="text" id="connu-texte" maxlength="80" autocomplete="off"></div>
+        <p class="connu-merci" id="connu-merci" role="status" hidden>Merci, c'est noté.</p>
       </section>
       <section class="avis" id="avis" aria-labelledby="avis-titre">
         <h3 id="avis-titre">Votre avis</h3>
@@ -1606,7 +1637,7 @@ try { if (location.hash.length < 2 && (/[?&]app=1/.test(location.search) || matc
 
 
   <footer>
-    <div class="pied-cols c4"><div class="pied-marque"><a class="marque" href="./">Qui y pense&nbsp;?</a><p>Né d'un tableur tenu à deux, à la maison. Un projet indépendant, gratuit et sans inscription.</p><p class="pied-reseaux"><a href="https://www.instagram.com/quiypense/" target="_blank" rel="noopener me"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill-rule="evenodd" d="M7 2h10a5 5 0 0 1 5 5v10a5 5 0 0 1-5 5H7a5 5 0 0 1-5-5V7a5 5 0 0 1 5-5zm0 2a3 3 0 0 0-3 3v10a3 3 0 0 0 3 3h10a3 3 0 0 0 3-3V7a3 3 0 0 0-3-3H7zm5 3.5a4.5 4.5 0 1 1 0 9 4.5 4.5 0 0 1 0-9zm0 2a2.5 2.5 0 1 0 0 5 2.5 2.5 0 0 0 0-5zM17.5 5.3a1.2 1.2 0 1 1 0 2.4 1.2 1.2 0 0 1 0-2.4z"/></svg>Instagram</a><a href="https://www.facebook.com/profile.php?id=61596506253068" target="_blank" rel="noopener me"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/></svg>Facebook</a></p></div><div><p class="pied-titre">Pour votre foyer</p><a href="en-parler/">Oser en parler</a><a href="livre/">Le livre</a><a href="blog/charge-mentale-definition.html">La charge mentale</a><a href="guides/" data-lien="guides-pied">Guides pratiques</a><a href="blog/">Articles</a><a href="chiffres/">Chiffres</a><a href="methode/">Méthode</a></div><div><p class="pied-titre">Pour les pros</p><a href="professionnels/" data-lien="pro-pied">Professionnels</a><a href="entreprises/">Entreprises</a><a href="partenaires/">Partenaires</a><a href="presse/">Presse</a></div><div><p class="pied-titre">Le projet</p><a href="charte/">Charte</a><a href="soutenir/" data-lien="soutenir-pied" data-soutenir="pied">Soutenir</a><a href="mailto:contact@quiypense.org">Contact</a><button type="button" id="pied-partager" aria-expanded="false" aria-controls="pied-partage"><svg aria-hidden="true"><use href="#i-partager"/></svg>Partager le site</button></div></div>
+    <div class="pied-cols c4"><div class="pied-marque"><a class="marque" href="./">Qui y pense&nbsp;?</a><p>Né d'un tableur tenu à deux, à la maison. Un projet indépendant, gratuit et sans inscription.</p><p class="pied-reseaux"><a href="https://www.instagram.com/quiypense/" target="_blank" rel="noopener me"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill-rule="evenodd" d="M7 2h10a5 5 0 0 1 5 5v10a5 5 0 0 1-5 5H7a5 5 0 0 1-5-5V7a5 5 0 0 1 5-5zm0 2a3 3 0 0 0-3 3v10a3 3 0 0 0 3 3h10a3 3 0 0 0 3-3V7a3 3 0 0 0-3-3H7zm5 3.5a4.5 4.5 0 1 1 0 9 4.5 4.5 0 0 1 0-9zm0 2a2.5 2.5 0 1 0 0 5 2.5 2.5 0 0 0 0-5zM17.5 5.3a1.2 1.2 0 1 1 0 2.4 1.2 1.2 0 0 1 0-2.4z"/></svg>Instagram</a><a href="https://www.facebook.com/profile.php?id=61596506253068" target="_blank" rel="noopener me"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/></svg>Facebook</a></p></div><div><p class="pied-titre">Pour votre foyer</p><a href="en-parler/">Oser en parler</a><a href="livre/">Le livre</a><a href="blog/charge-mentale-definition.html">La charge mentale</a><a href="guides/" data-lien="guides-pied">Guides pratiques</a><a href="blog/">Articles</a><a href="chiffres/">Chiffres</a><a href="methode/">Méthode</a></div><div><p class="pied-titre">Pour les pros</p><a href="professionnels/" data-lien="pro-pied">Professionnels</a><a href="entreprises/">Entreprises</a><a href="partenaires/">Partenaires</a><a href="presse/">Presse</a></div><div><p class="pied-titre">Le projet</p><a href="charte/">Charte</a><a href="soutenir/" data-lien="soutenir-pied" data-soutenir="pied">Soutenir</a><a href="passer-le-mot/">Passer le mot</a><a href="mailto:contact@quiypense.org">Contact</a><button type="button" id="pied-partager" aria-expanded="false" aria-controls="pied-partage"><svg aria-hidden="true"><use href="#i-partager"/></svg>Partager le site</button></div></div>
     <div class="rs rs-pied" id="pied-partage" data-partage="site" hidden></div>
     <p class="pied-bas"><span>© Qui y pense&nbsp;?</span><a href="confidentialite/">Confidentialité</a><a href="conditions/">Conditions</a><a href="#" id="consent-lien">Cookies</a><a class="langue" href="en/" hreflang="en" lang="en">English</a></p>
     <p class="pied-sources">Le lien de partage contient vos réponses, rien d'autre. Sources : <a href="https://www.insee.fr/fr/statistiques/2123967">INSEE, Emploi du temps 2010</a>, <a href="https://www.ined.fr/fr/premiers-resultats-enquete-famemp">INED, FAMEMP</a>, <a href="https://journals.sagepub.com/doi/10.1177/0003122419859007">Daminger 2019</a>, <a href="https://www.fairplaylife.com/the-book">Fair Play</a>.</p>
@@ -2185,6 +2216,7 @@ document.addEventListener("click", e => {
     if (n === 3) renderAffiner();
     update();
     if (n === 3) dernier.garder();
+    if (n === 3) setTimeout(() => { connu(); defi(); }, 0);   // après le premier passage du script : leurs constantes sont plus bas
     window.scrollTo(0, 0);
     pageEtape();
   }
@@ -2880,6 +2912,20 @@ td.o{text-align:center;font-size:16px}td.o.a{color:#1F6F6B}td.o.b{color:#645195}
     try { if (navigator.share) { await navigator.share({ title: "Qui y pense ?", text: "J'ai répondu de mon côté. Voici nos deux regards, côte à côte. On en parle ?", url }); fait("natif"); return; } } catch (x) { if (x && x.name === "AbortError") return; }
     try { await navigator.clipboard.writeText(url); suiteMot = `Lien copié : envoyez-le à ${e.autre}.`; fait("copie"); } catch (x) { const ok = document.getElementById("suite-ok"); ok.textContent = url; ok.hidden = false; }
   }
+  // Rendez-vous « refaire le point » dans trois mois (21/12/2026) : un fichier d'agenda fabriqué dans le navigateur, avec le
+  // lien de ce résultat. Rien n'est envoyé, aucune adresse demandée.
+  function agenda() {
+    const d = new Date(); d.setMonth(d.getMonth() + 3);
+    const j = d.getFullYear() + String(d.getMonth() + 1).padStart(2, "0") + String(d.getDate()).padStart(2, "0");
+    const lien = location.origin + location.pathname + "?utm_source=agenda&utm_medium=rappel" + location.hash;
+    const ech = t => t.replace(/[\\;,]/g, m => "\\" + m);
+    const ics = ["BEGIN:VCALENDAR", "VERSION:2.0", "PRODID:-//Qui y pense//FR", "BEGIN:VEVENT", "UID:" + j + "-" + Math.random().toString(36).slice(2) + "@quiypense.org",
+      "DTSTAMP:" + new Date().toISOString().replace(/[-:]|\.\d+/g, ""), "DTSTART:" + j + "T200000", "DTEND:" + j + "T203000",
+      "SUMMARY:" + ech("Refaire le point à deux (Qui y pense ?)"), "DESCRIPTION:" + ech("Trois mois ont passé : dix minutes à deux pour voir ce qui a bougé. Votre résultat d'aujourd'hui : " + lien), "URL:" + lien,
+      "BEGIN:VALARM", "ACTION:DISPLAY", "DESCRIPTION:" + ech("Refaire le point à deux"), "TRIGGER:-PT1H", "END:VALARM", "END:VEVENT", "END:VCALENDAR"].join("\r\n");
+    const a = document.createElement("a"); a.href = URL.createObjectURL(new Blob([ics], { type: "text/calendar;charset=utf-8" })); a.download = "refaire-le-point.ics";
+    document.body.appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(a.href), 5000);
+  }
   function suiteAction(origine) {
     const e = suiteEtat(), pas = e.pas === 3 && !e.possible ? 4 : e.pas;
     pfGa("suite_clic", { origine: origine + "-" + (pas === 2 ? (e.renvoyer ? "renvoyer" : "inviter") : pas === 3 ? "repartir" : "sauvegarder") });
@@ -2902,7 +2948,7 @@ td.o{text-align:center;font-size:16px}td.o.a{color:#1F6F6B}td.o.b{color:#645195}
       ? li(3, "Répartir autrement", `<p>Chacun dit ce qui lui pèse, sans que l'autre le voie. Le site propose un partage où personne ne récupère ce qu'il n'aime pas. Deux minutes chacun.</p><button class="btn" type="button" data-suite="action">Commencer</button>`)
       : pas > 3 ? li(3, "Votre nouveau partage est prêt", `<p class="st-alt"><button type="button" data-suite="revoir">Le revoir</button></p>`)
       : li(3, "Répartir autrement", `<p>Chacun dit ce qui lui pèse, le site propose un partage.</p>`);
-    html += li(e.possible ? 4 : 3, "Garder ce résultat", pas === 4 ? `<p>Il n'est gardé nulle part. Sauvegardez son lien, et refaites le point dans trois mois pour voir ce qui a bougé.</p><button class="btn" type="button" data-suite="action">Sauvegarder</button>` : `<p>Et refaire le point dans trois mois.</p>`);
+    html += li(e.possible ? 4 : 3, "Garder ce résultat", pas === 4 ? `<p>Il n'est gardé nulle part. Sauvegardez son lien, et refaites le point dans trois mois pour voir ce qui a bougé.</p><button class="btn" type="button" data-suite="action">Sauvegarder</button><p class="st-alt">Pour y repenser&nbsp;: <button type="button" data-suite="agenda">posez le rendez-vous dans votre agenda</button></p>` : `<p>Et refaire le point dans trois mois.</p>`);
     box.innerHTML = html + `</ol>`; box.hidden = false;
     if (!e.possible) box.querySelectorAll(".st > li").forEach((l, i) => { const s = l.querySelector(".st-n"); if (i === 2 && !l.classList.contains("fait")) s.textContent = 3; });
     const barre = document.getElementById("barre-envoyer"), txt = document.querySelector("#barre-partage .texte");
@@ -2939,6 +2985,7 @@ td.o{text-align:center;font-size:16px}td.o.a{color:#1F6F6B}td.o.b{color:#645195}
     document.getElementById("suite").addEventListener("click", e => {
       const b = e.target.closest("[data-suite]"); if (!b) return;
       if (b.dataset.suite === "action") suiteAction("carte");
+      else if (b.dataset.suite === "agenda") { pfGa("suite_clic", { origine: "carte-agenda" }); agenda(); }
       else if (b.dataset.suite === "ensemble") { pfGa("suite_clic", { origine: "carte-ensemble" }); PF.ensemble = true; renderSuite(); }
       else if (b.dataset.suite === "revoir") { pfGa("suite_clic", { origine: "carte-revoir" }); pfOuvrir(); }
     });
@@ -3699,17 +3746,88 @@ td.o{text-align:center;font-size:16px}td.o.a{color:#1F6F6B}td.o.b{color:#645195}
     const q = `?utm_source=${source}&utm_medium=${compte ? "envoi" : "partage"}`;
     return compte ? location.origin + location.pathname + q + location.hash : SITE + q;
   }
+  // « Passer le mot » (21/12/2026) : chaque navigateur tire un code au hasard (pm- et six caractères), gardé sur
+  // l'appareil. Il part dans les liens envoyés aux amis (?pm=) ; l'étude le note pour le foyer qui arrive par ce lien, et
+  // rend à celui qui a passé le mot le nombre de foyers venus grâce à lui. Aucun nom, aucune adresse.
+  const PM_RE = /^pm-[a-z0-9]{6}$/;
+  function pmCode() {
+    try {
+      let c = localStorage.getItem("pm-code");
+      if (!PM_RE.test(c || "")) { c = "pm-" + Array.from(crypto.getRandomValues(new Uint8Array(6)), x => "abcdefghjkmnpqrstuvwxyz23456789"[x % 31]).join(""); localStorage.setItem("pm-code", c); }
+      return c;
+    } catch (e) { return ""; }
+  }
+  // Le code du lien par lequel on est arrivé : gardé dans l'onglet, jamais le sien.
+  function pmArrivee() {
+    let c = new URLSearchParams(location.search).get("pm") || "";
+    try { if (PM_RE.test(c)) sessionStorage.setItem("pm-arrivee", c); else c = sessionStorage.getItem("pm-arrivee") || ""; } catch (e) {}
+    let mien = ""; try { mien = localStorage.getItem("pm-code") || ""; } catch (e) {}
+    return PM_RE.test(c) && c !== mien ? c : "";
+  }
+  pmArrivee();
+  // Le compteur, demandé au plus une fois par demi-heure et seulement à qui a déjà passé le mot.
+  function pmCompteur(suite) {
+    let g = null; try { g = JSON.parse(localStorage.getItem("pm-compteur") || "null"); } catch (e) {}
+    if (g && Date.now() - g.t < 18e5) return suite(g.n);
+    const code = pmCode(); if (!code || !/^https:\/\/script\.google\.com\//.test(ETUDE_URL)) return suite(g ? g.n : 0);
+    fetch(ETUDE_URL + "?compteur=" + code, { credentials: "omit" }).then(r => r.json()).then(d => {
+      const n = Math.max(0, Number(d.n) || 0); try { localStorage.setItem("pm-compteur", JSON.stringify({ n, t: Date.now() })); } catch (e) {}
+      suite(n);
+    }).catch(() => suite(g ? g.n : 0));
+  }
+  // Défi « trois couples d'amis » : affiché une fois le premier message parti, puis à chaque retour sur le résultat.
+  function defi() {
+    const box = document.getElementById("defi"); if (!box) return;
+    let lance = false; try { lance = localStorage.getItem("pm-lance") === "1"; } catch (e) {}
+    if (!lance) return;
+    const dessine = n => {
+      const txt = n >= 3 ? `Défi tenu&nbsp;: ${n} couples ont fait le point grâce à vous. Merci.` : n > 0 ? `${n} sur 3&nbsp;: ${n === 1 ? "un couple a" : "deux couples ont"} fait le point grâce à vous.` : "Trois couples d'amis&nbsp;? Une pastille se remplit chaque fois que l'un d'eux a fait le point.";
+      box.innerHTML = `<div class="defi-ligne"><span class="defi-pastilles" role="img" aria-label="${Math.min(n, 3)} sur 3">${[0, 1, 2].map(i => `<i${i < n ? ' class="plein"' : ""}></i>`).join("")}</span><p class="defi-txt">${txt}</p></div><p class="defi-suivi">Rien n'est gardé sur vous&nbsp;: le total est lié à cet appareil. <a href="passer-le-mot/" data-lien="passer-le-mot-resultat" target="_blank" rel="noopener">Suivre mon lien et l'imprimer<span class="sr"> (nouvel onglet)</span></a></p>`;
+      box.hidden = false;
+    };
+    dessine(0); pmCompteur(dessine);
+  }
+  function defiLance() { try { if (localStorage.getItem("pm-lance") !== "1") { localStorage.setItem("pm-lance", "1"); defi(); } } catch (e) {} }
+  // « Comment avez-vous connu Qui y pense ? » (21/12/2026) : posée au résultat, dans l'onglet où la copie vient de partir,
+  // à qui est arrivé sans source dans l'adresse. Sert à savoir quels tiers (lettres, médias, employeurs) passent le mot.
+  const CONNU = [["proche", "Un proche", ""], ["travail", "Mon travail (employeur, CSE, collègue)", "Quelle structure\u00a0?"], ["lettre", "Une lettre d'information", "Laquelle\u00a0?"],
+    ["media", "Un article, une émission, un podcast", "Lequel\u00a0?"], ["reseaux", "Les réseaux sociaux", ""], ["recherche", "Une recherche sur internet", ""],
+    ["pro", "Un professionnel (conseil conjugal, santé, social)", ""], ["autre", "Autrement", "Comment\u00a0?"]];
+  function connuReponse() {
+    try { const r = JSON.parse(sessionStorage.getItem("connu") || "null"); return r && r.c ? { connu: r.c, connu_texte: String(r.t || "").slice(0, 80) } : {}; } catch (e) { return {}; }
+  }
+  function connu() {
+    const box = document.getElementById("connu"); if (!box) return;
+    const q = new URLSearchParams(location.search);
+    let copieFaite = false; try { copieFaite = !!sessionStorage.getItem("etude-maj"); } catch (e) {}
+    box.hidden = !(S.ecran === 3 && copieFaite && !q.get("utm_source") && !q.get("pm") && !S.cmp);
+    if (box.hidden || box.dataset.pret) return;
+    box.dataset.pret = "1";
+    const choix = document.getElementById("connu-choix"), suite = document.getElementById("connu-suite"), texte = document.getElementById("connu-texte"), merci = document.getElementById("connu-merci");
+    choix.innerHTML = CONNU.map(([v, l]) => `<button type="button" class="g" value="${v}" aria-pressed="false">${l}</button>`).join("");
+    let r = { c: "", t: "" };
+    const garde = () => { try { sessionStorage.setItem("connu", JSON.stringify(r)); } catch (e) {} etude.maj(); };
+    choix.addEventListener("click", e => {
+      const b = e.target.closest("button.g"); if (!b) return;
+      r = { c: b.value, t: "" }; texte.value = "";
+      choix.querySelectorAll(".g").forEach(x => x.setAttribute("aria-pressed", String(x === b)));
+      const question = CONNU.find(x => x[0] === b.value)[2];
+      suite.hidden = !question; document.getElementById("connu-question").textContent = question;
+      merci.hidden = false; pfGa("connu", { choix: b.value }); garde();
+    });
+    texte.addEventListener("change", () => { r.t = texte.value.trim().slice(0, 80); garde(); });
+  }
   // « Envoyez-le à un couple d'amis » (27/11/2026) : sous l'envoi à l'autre, et dans le merci d'un avis de 9 ou 10.
   // utm_medium=amis, pour lire dans l'étude les foyers arrivés par cette demande ; GA : partage, campagne « amis ».
   const AMIS_TEXTE = "On vient de faire le point à deux sur qui fait quoi à la maison, et surtout qui y pense : 50 tâches, une dizaine de minutes, gratuit et sans inscription. Essayez, vous nous direz : ";
   function amis(place, origine) {
-    const L = src => SITE + `?utm_source=${src}&utm_medium=amis`, enc = encodeURIComponent;
+    const L = src => SITE + `?utm_source=${src}&utm_medium=amis` + (pmCode() ? `&pm=${pmCode()}` : ""), enc = encodeURIComponent;
     const msg = document.createElement("p"); msg.className = "amis-msg"; msg.textContent = AMIS_TEXTE + SITE;
     const rs = document.createElement("div"); rs.className = "rs";
     const items = [["whatsapp", "WhatsApp", `https://wa.me/?text=${enc(AMIS_TEXTE + L("whatsapp"))}`]];
     if (matchMedia("(pointer: coarse)").matches) items.push(["sms", "SMS", `sms:?&body=${enc(AMIS_TEXTE + L("sms"))}`]);
     items.push(["mail", "E-mail", `mailto:?subject=${enc("Qui y pense ? Qui fait quoi à la maison")}&body=${enc(AMIS_TEXTE + L("email"))}`]);
-    const mesure = canal => { if (window.__ga) gtag("event", "partage", { canal, campagne: "amis", origine }); };
+    const mesure = canal => { if (window.__ga) gtag("event", "partage", { canal, campagne: "amis", origine }); defiLance(); };
     rs.innerHTML = items.map(([ic, nom, href]) => `<a href="${href}" ${ic === "sms" ? "" : 'target="_blank" rel="noopener" '}data-canal="${ic}" aria-label="Envoyer par ${nom}">${ic === "sms" ? "" : `<svg><use href="#i-${ic}"/></svg>`}${nom}</a>`).join("");
     rs.querySelectorAll("a").forEach(a => a.addEventListener("click", () => mesure(a.dataset.canal)));
     const copier = document.createElement("button"); copier.type = "button"; copier.innerHTML = `<svg><use href="#i-lien"/></svg>Copier le message`;
@@ -3727,6 +3845,8 @@ td.o{text-align:center;font-size:16px}td.o.a{color:#1F6F6B}td.o.b{color:#645195}
     place.replaceChildren(msg, rs);
   }
   document.querySelectorAll("[data-amis]").forEach(p => amis(p, p.dataset.amis));
+  defi();
+  connu();
   function renderPartage() {
     document.querySelectorAll(".rs[data-partage]").forEach(box => {
       const compte = box.dataset.partage === "compte", pied = box.classList.contains("rs-pied");
@@ -3843,7 +3963,9 @@ td.o{text-align:center;font-size:16px}td.o.a{color:#1F6F6B}td.o.b{color:#645195}
         foyer: S.foyer || "",   // numéro de foyer tiré au hasard (30/10/2026) : la feuille n'en garde que l'empreinte
         ajouts: S.custom.map(c => c.nom).join(" | ").slice(0, 600),
         page: location.origin + location.pathname, source: new URLSearchParams(location.search).get("utm_source") || "",
-        medium: new URLSearchParams(location.search).get("utm_medium") || ""   // envoi, partage… (16/11/2026)
+        medium: new URLSearchParams(location.search).get("utm_medium") || "",   // envoi, partage… (16/11/2026)
+        ...connuReponse(),   // « Comment avez-vous connu ? » (21/12/2026) : vide tant que la question n'a pas de réponse
+        parrain: pmArrivee()   // code du lien « Passer le mot » par lequel on est arrivé (21/12/2026), sinon vide
       });
       return data;
     }
@@ -3913,6 +4035,7 @@ td.o{text-align:center;font-size:16px}td.o.a{color:#1F6F6B}td.o.b{color:#645195}
     document.getElementById("etude-retour").addEventListener("click", () => fermerModale(m));
     document.addEventListener("keydown", e => { if (e.key === "Escape" && !m.hidden) fermerModale(m); });   // échap : on referme, on reste sur la liste
     return {
+      maj,   // la réponse à « Comment avez-vous connu ? » part tout de suite, sans attendre que la page se ferme
       dejaPasse: () => passe,   // accepté dans cet onglet, envoi fait ou impossible : on ne redemande pas
       // Version commune (11/11/2026) : un nouveau résultat, donc une nouvelle copie, sous le même numéro de foyer. La copie de
       // la seconde personne n'est plus mise à jour : sa perception reste telle qu'elle l'a donnée.

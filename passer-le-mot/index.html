@@ -1,0 +1,200 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Passer le mot | Qui y pense ?</title>
+<meta name="description" content="Votre lien pour faire connaître Qui y pense ?, des messages prêts à envoyer, un QR code à imprimer, et le nombre de couples qui ont fait le point grâce à vous.">
+<link rel="canonical" href="https://quiypense.org/passer-le-mot/">
+<link rel="alternate" hreflang="fr" href="https://quiypense.org/passer-le-mot/">
+<link rel="alternate" hreflang="en" href="https://quiypense.org/en/pass-it-on/">
+<link rel="alternate" hreflang="x-default" href="https://quiypense.org/passer-le-mot/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Qui y pense ?">
+<meta property="og:locale" content="fr_FR">
+<meta property="og:title" content="Passer le mot | Qui y pense ?">
+<meta property="og:description" content="Votre lien pour faire connaître Qui y pense ?, des messages prêts à envoyer, un QR code à imprimer, et le nombre de couples qui ont fait le point grâce à vous.">
+<meta property="og:url" content="https://quiypense.org/passer-le-mot/">
+<meta property="og:image" content="https://quiypense.org/img/apercu-2026-12c.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="icon" href="/img/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/img/icon-96.png" sizes="96x96" type="image/png">
+<link rel="apple-touch-icon" href="/img/icon-180.png">
+<link rel="preload" href="/fonts/Instrument_Sans-pxiTypc9vsFDm051Uf6KVwgkfoSxQ0GsQv8ToedPibnr0SZe1Q.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/fonts/Fraunces-6NU78FyLNQOQZAnv9bYEvDiIdE9Ea92uemAk_WBq8U_9v0c2Wa0KxC9TeA.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/fonts/fonts.css">
+<link rel="stylesheet" href="/blog/blog.css?v=2026121201">
+<script src="/mesure.js?v=2026120302" defer></script>
+<style>
+  .pm-compteur { margin: 1.4rem 0 2rem; padding: 1.4rem 1.4rem 1.2rem; background: var(--bg-2); border-radius: 14px; }
+  .pm-compteur h2 { margin: 0 0 .3rem; font-size: 1rem; font-family: inherit; font-weight: 600; color: var(--muted); }
+  .pm-total { display: flex; align-items: baseline; flex-wrap: wrap; gap: .2rem .7rem; margin: 0; }
+  .pm-total strong { font-family: var(--serif); font-size: 3.4rem; line-height: 1; color: var(--a); }
+  .pm-total span { font-size: 1.1rem; }
+  .pm-zero { margin: .2rem 0 0; font-size: 1.05rem; }
+  .pm-paliers { display: flex; gap: .4rem; margin: 1.1rem 0 .5rem; padding: 0; list-style: none; }
+  .pm-paliers li { flex: 1; padding-top: .45rem; border-top: 4px solid var(--line); font-size: .85rem; color: var(--muted); }
+  .pm-paliers li.fait { border-color: var(--a); color: var(--ink); font-weight: 600; }
+  .pm-note { margin: .4rem 0 0; font-size: .88rem; color: var(--muted); }
+  .pm-lien { display: flex; flex-wrap: wrap; align-items: center; gap: .6rem 1rem; margin: .8rem 0 2rem; padding: .9rem 1.1rem; background: var(--paper); border: 1.5px solid var(--line); border-radius: 12px; }
+  .pm-lien code { flex: 1 1 16rem; font-size: .95rem; word-break: break-all; }
+  .pm-msg { margin: 0 0 1rem; padding: 1rem 1.1rem; background: var(--paper); border: 1.5px solid var(--line); border-radius: 12px; }
+  .pm-msg h3 { margin: 0 0 .4rem; font-size: 1.05rem; }
+  .pm-msg p { margin: 0 0 .8rem; font-size: .95rem; }
+  .pm-actions { display: flex; flex-wrap: wrap; gap: .5rem .6rem; }
+  .pm-actions a, .pm-actions button, .pm-lien button, .pm-qr-actions button { font: inherit; font-size: .92rem; font-weight: 600; padding: .55rem .9rem; min-height: 44px; border: 1.5px solid var(--ink); border-radius: 10px; background: var(--paper); color: var(--ink); text-decoration: none; cursor: pointer; display: inline-flex; align-items: center; }
+  .pm-actions .plein, .pm-lien button { background: var(--ink); color: var(--bg); }
+  .pm-qr { display: flex; flex-wrap: wrap; gap: 1.2rem 1.6rem; align-items: center; margin: .8rem 0 2rem; }
+  .pm-qr canvas { width: 168px; height: 168px; border: 1px solid var(--line); border-radius: 8px; background: #fff; }
+  .pm-qr > div { flex: 1 1 16rem; }
+  .pm-qr-actions { display: flex; flex-wrap: wrap; gap: .5rem .6rem; margin-top: .8rem; }
+  .pm-prive li { margin-bottom: .45rem; }
+  .pm-prive a { word-break: break-all; }
+  .cta { display: flex; flex-wrap: wrap; align-items: center; gap: .8rem 1.2rem; margin: 1.6rem 0 2rem; padding: 1.2rem 1.3rem; background: var(--bg-2); border-radius: 12px; }
+  .cta p { margin: 0; flex: 1 1 14rem; }
+  .date { font-size: .9rem; color: var(--muted); }
+  .pm-affiche { display: none; }
+  @media print {
+    .haut, .pied, main.article > *:not(.pm-affiche) { display: none !important; }
+    .pm-affiche { display: block; text-align: center; padding-top: 3cm; }
+    .pm-affiche h2 { font-size: 34pt; margin: 0 0 .6cm; }
+    .pm-affiche p { font-size: 15pt; margin: 0 auto 1.2cm; max-width: 13cm; }
+    .pm-affiche img { width: 8cm; height: 8cm; }
+    .pm-affiche .pm-affiche-pied { margin-top: 1cm; font-family: var(--serif); font-size: 20pt; font-weight: 600; }
+  }
+</style>
+</head>
+<body>
+<header class="haut">
+  <a class="marque" href="/">Qui y pense&nbsp;?</a>
+  <a class="btn petit haut-go" href="/">Faire le point</a>
+  <button type="button" class="burger" aria-expanded="false" aria-controls="menu"><span class="sr">Menu</span><i aria-hidden="true"></i></button>
+  <nav class="menu" id="menu" aria-label="Navigation"><div class="menu-appel"><a class="btn" href="/" data-go>Faire le point</a><span>Gratuit et sans inscription</span></div><div class="menu-g menu-foyer"><p class="menu-titre">Pour votre foyer</p><div class="sous"><button type="button" class="sous-btn" aria-expanded="false" aria-controls="menu-guides">Guides</button><div class="sous-liste" id="menu-guides"><a href="/guides/#garde">Faire garder les enfants</a><a href="/guides/#maison">Se faire aider à la maison</a><a href="/guides/#proches">Aider un proche</a><a href="/guides/#sante">Santé du foyer</a><a href="/guides/#papiers">Papiers et budget</a><a href="/guides/#quotidien">Organiser le quotidien</a><a class="tous" href="/guides/"><span class="l-b">Tous les guides</span><span class="l-m">Guides pratiques</span></a></div></div><a href="/blog/">Articles</a><a href="/chiffres/">Chiffres</a></div><div class="menu-g menu-pros"><p class="menu-titre">Pour les pros</p><div class="sous"><button type="button" class="sous-btn" aria-expanded="false" aria-controls="menu-pros">Pour les pros</button><div class="sous-liste large" id="menu-pros"><a href="/professionnels/">Professionnels<small>Du couple et de la famille&nbsp;: affiche et cartes à remettre</small></a><a href="/entreprises/">Entreprises<small>Parler de la charge mentale au travail</small></a><a href="/partenaires/">Partenaires<small>Soutenir le baromètre 2027</small></a><a href="/presse/">Presse<small>Dossier et chiffres</small></a></div></div></div><div class="menu-g menu-projet"><p class="menu-titre">Le projet</p><div class="sous"><button type="button" class="sous-btn" aria-expanded="false" aria-controls="menu-projet">À propos</button><div class="sous-liste" id="menu-projet"><a href="/methode/">Méthode</a><a href="/charte/">Charte</a><a href="/soutenir/" data-soutenir="menu">Soutenir</a><a href="mailto:contact@quiypense.org">Contact</a></div></div></div><a class="btn petit menu-go" href="/" data-go>Faire le point</a><div class="menu-bas"><span class="menu-reseaux"><a href="https://www.instagram.com/quiypense/" aria-label="Instagram" target="_blank" rel="noopener me"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill-rule="evenodd" d="M7 2h10a5 5 0 0 1 5 5v10a5 5 0 0 1-5 5H7a5 5 0 0 1-5-5V7a5 5 0 0 1 5-5zm0 2a3 3 0 0 0-3 3v10a3 3 0 0 0 3 3h10a3 3 0 0 0 3-3V7a3 3 0 0 0-3-3H7zm5 3.5a4.5 4.5 0 1 1 0 9 4.5 4.5 0 0 1 0-9zm0 2a2.5 2.5 0 1 0 0 5 2.5 2.5 0 0 0 0-5zM17.5 5.3a1.2 1.2 0 1 1 0 2.4 1.2 1.2 0 0 1 0-2.4z"/></svg></a><a href="https://www.facebook.com/profile.php?id=61596506253068" aria-label="Facebook" target="_blank" rel="noopener me"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/></svg></a></span><a class="langue" href="/en/pass-it-on/" hreflang="en" lang="en">English</a></div></nav>
+</header>
+
+<main class="article">
+  <p class="fil"><a href="/">Qui y pense&nbsp;?</a> › Passer le mot</p>
+  <h1>Passer le mot</h1>
+  <p class="chapo">Qui y pense&nbsp;? se fait connaître de proche en proche&nbsp;: un couple l'envoie à un autre, une sage-femme le glisse en fin de séance, un collègue en parle à la pause. Voici votre lien. Il nous dit combien de couples ont fait le point grâce à vous, sans rien savoir de vous.</p>
+
+  <section class="pm-compteur" aria-labelledby="pm-compteur-titre">
+    <h2 id="pm-compteur-titre">Grâce à vous</h2>
+    <p class="pm-total" id="pm-total" hidden><strong>0</strong> <span></span></p>
+    <p class="pm-zero" id="pm-zero">Pas encore de couple arrivé par votre lien. Le premier message est le plus dur à envoyer.</p>
+    <ol class="pm-paliers" id="pm-paliers" aria-hidden="true"><li>3</li><li>10</li><li>50</li><li>100</li></ol>
+    <p class="pm-note" id="pm-palier"></p>
+    <p class="pm-note" id="pm-maj">Mis à jour toutes les dix minutes environ. Un foyer n'apparaît qu'une fois, quand il est allé jusqu'au résultat.</p>
+  </section>
+
+  <h2>Votre lien</h2>
+  <div class="pm-lien"><code id="pm-url"></code><button type="button" id="pm-copier">Copier le lien</button></div>
+
+  <h2>Trois messages prêts à envoyer</h2>
+  <div class="pm-msg" data-msg="amis"><h3>À un couple d'amis</h3><p>On vient de faire le point à deux sur qui fait quoi à la maison, et surtout qui y pense : 50 tâches, une dizaine de minutes, gratuit et sans inscription. Essayez, vous nous direz : </p><div class="pm-actions"><button type="button" class="plein" data-pm="copier">Copier le message</button><a data-pm="whatsapp" href="#" target="_blank" rel="noopener">WhatsApp</a><a data-pm="email" href="#">E-mail</a></div></div>
+  <div class="pm-msg" data-msg="travail"><h3>À des collègues, ou pour la lettre interne</h3><p>Qui pense à quoi à la maison ? Rendez-vous médicaux, courses, cartable, papiers : Qui y pense ? permet de faire le point à deux sur 50 tâches du foyer, en dix minutes, gratuitement et sans inscription. Le résultat distingue qui fait et qui y pense, sans juger personne. À essayer ce soir : </p><div class="pm-actions"><button type="button" class="plein" data-pm="copier">Copier le message</button><a data-pm="whatsapp" href="#" target="_blank" rel="noopener">WhatsApp</a><a data-pm="email" href="#">E-mail</a></div></div>
+  <div class="pm-msg" data-msg="linkedin"><h3>Sur LinkedIn ou un autre réseau</h3><p>J'ai fait le point sur la répartition des tâches à la maison avec Qui y pense ?, un outil gratuit et sans inscription. Dix minutes, 50 tâches, et un résultat qui distingue ce que chacun fait de ce que chacun garde en tête. Je le recommande : </p><div class="pm-actions"><button type="button" class="plein" data-pm="copier">Copier le message</button><a data-pm="linkedin" href="#" target="_blank" rel="noopener">LinkedIn</a></div></div>
+
+  <h2>Un QR code à imprimer</h2>
+  <div class="pm-qr">
+    <canvas id="pm-qr" width="168" height="168" role="img" aria-label="QR code de votre lien"></canvas>
+    <div><p>Pour une salle d'attente, un panneau d'affichage, la porte du bureau du CSE ou le frigo de la salle de pause. Il porte votre lien&nbsp;: chaque couple qui le scanne s'ajoute à votre compteur.</p>
+      <div class="pm-qr-actions"><button type="button" id="pm-qr-dl">Télécharger le QR code</button><button type="button" id="pm-qr-print">Imprimer l'affichette</button></div></div>
+  </div>
+  <p>Vous accompagnez des couples ou des familles&nbsp;? La page <a href="/professionnels/">Professionnels</a> propose aussi une affiche A4 et des cartes à remettre.</p>
+
+  <h2>Ce que nous savons de vous&nbsp;: rien</h2>
+  <ul class="pm-prive">
+    <li>Votre lien porte un code tiré au hasard par votre navigateur (<code id="pm-code"></code>). Il est gardé sur cet appareil, pas chez nous.</li>
+    <li>Quand un couple arrive par ce lien et va jusqu'au résultat, sa copie anonymisée pour l'étude porte ce code. Le compteur additionne ces copies, rien d'autre.</li>
+    <li>Pas de nom, pas d'adresse, pas de classement&nbsp;: vous êtes la seule personne à voir votre total.</li>
+    <li>Pour retrouver votre compteur sur un autre appareil, ouvrez-y cette adresse&nbsp;: <a id="pm-retrouver" href="#"></a></li>
+  </ul>
+
+  <div class="cta"><p>Pas encore fait le point chez vous&nbsp;?</p><a class="btn" href="/">Faire le point</a></div>
+  <p class="date">Page publiée le 21 décembre 2026.</p>
+
+  <div class="pm-affiche" aria-hidden="true"><h2>Qui pense à quoi à la maison&nbsp;?</h2><p>Faites le point à deux sur 50 tâches du foyer. Dix minutes, gratuit, sans inscription.</p><img id="pm-affiche-qr" alt="" width="300" height="300"><p class="pm-affiche-pied">quiypense.org</p></div>
+</main>
+
+<footer class="pied">
+  <div class="pied-cols c4"><div class="pied-marque"><a class="marque" href="/">Qui y pense&nbsp;?</a><p>Né d'un tableur tenu à deux, à la maison. Un projet indépendant, gratuit et sans inscription.</p><a class="btn petit secondary" href="/">Faire le point</a><p class="pied-reseaux"><a href="https://www.instagram.com/quiypense/" target="_blank" rel="noopener me"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill-rule="evenodd" d="M7 2h10a5 5 0 0 1 5 5v10a5 5 0 0 1-5 5H7a5 5 0 0 1-5-5V7a5 5 0 0 1 5-5zm0 2a3 3 0 0 0-3 3v10a3 3 0 0 0 3 3h10a3 3 0 0 0 3-3V7a3 3 0 0 0-3-3H7zm5 3.5a4.5 4.5 0 1 1 0 9 4.5 4.5 0 0 1 0-9zm0 2a2.5 2.5 0 1 0 0 5 2.5 2.5 0 0 0 0-5zM17.5 5.3a1.2 1.2 0 1 1 0 2.4 1.2 1.2 0 0 1 0-2.4z"/></svg>Instagram</a><a href="https://www.facebook.com/profile.php?id=61596506253068" target="_blank" rel="noopener me"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/></svg>Facebook</a></p></div><div><p class="pied-titre">Pour votre foyer</p><a href="/">Faire le point</a><a href="/en-parler/">Oser en parler</a><a href="/blog/charge-mentale-definition.html">La charge mentale</a><a href="/guides/">Guides pratiques</a><a href="/blog/">Articles</a><a href="/chiffres/">Chiffres</a><a href="/methode/">Méthode</a></div><div><p class="pied-titre">Pour les pros</p><a href="/professionnels/">Professionnels</a><a href="/entreprises/">Entreprises</a><a href="/partenaires/">Partenaires</a><a href="/presse/">Presse</a></div><div><p class="pied-titre">Le projet</p><a href="/charte/">Charte</a><a href="/soutenir/" data-soutenir="pied">Soutenir</a><a href="/passer-le-mot/" aria-current="page">Passer le mot</a><a href="mailto:contact@quiypense.org">Contact</a></div></div>
+  <p class="pied-bas"><span>© Qui y pense&nbsp;?</span><a href="/confidentialite/">Confidentialité</a><a href="/conditions/">Conditions</a><a href="#cookies" data-cookies>Cookies</a><a class="langue" href="/en/pass-it-on/" hreflang="en" lang="en">English</a></p>
+</footer>
+<script src="/passer-le-mot/qrcode.js"></script>
+<script>
+(function () {
+  var T = {"copier": "Copier le lien", "copie": "Lien copié", "copier_msg": "Copier le message", "copie_msg": "Message copié", "objet": "Qui y pense ? Qui fait quoi à la maison", "un": "couple a fait le point grâce à vous", "plusieurs": "couples ont fait le point grâce à vous", "palier": "Prochain palier&nbsp;: ", "palier_fin": "Tous les paliers sont passés. Merci, vraiment.", "indispo": "Le compteur n'a pas répondu. Il reviendra au prochain passage.", "paliers_label": "couples"}, ETUDE = "https://script.google.com/macros/s/AKfycbyk8TDF1GhBwTm6lantMqRlig0cPWCFl3j2yC4ow_5Qknlxvd0Jmf-F_4dTEJqneFlJ/exec", ACCUEIL = "https://quiypense.org/", RE = /^pm-[a-z0-9]{6}$/;
+  var $ = function (id) { return document.getElementById(id); };
+  function code() {
+    var c = "";
+    try {
+      var h = location.hash.slice(1);
+      if (RE.test(h)) { localStorage.setItem("pm-code", h); localStorage.removeItem("pm-compteur"); history.replaceState(null, "", location.pathname); }
+      c = localStorage.getItem("pm-code") || "";
+      if (!RE.test(c)) {
+        var a = crypto.getRandomValues(new Uint8Array(6)), al = "abcdefghjkmnpqrstuvwxyz23456789"; c = "pm-";
+        for (var i = 0; i < 6; i++) c += al[a[i] % 31];
+        localStorage.setItem("pm-code", c);
+      }
+    } catch (e) {}
+    return RE.test(c) ? c : "";
+  }
+  var C = code();
+  function lien(canal) { return ACCUEIL + "?utm_source=passer-le-mot&utm_medium=" + canal + (C ? "&pm=" + C : ""); }
+  function mesure(action, canal) { try { localStorage.setItem("pm-lance", "1"); } catch (e) {} if (window.gtag && window.__ga) gtag("event", "passer_le_mot", { action: action, canal: canal || "" }); }
+  function copier(texte, bouton, avant, apres, action, canal) {
+    mesure(action, canal);
+    var fin = function () { bouton.textContent = apres; setTimeout(function () { bouton.textContent = avant; }, 2000); };
+    if (navigator.clipboard) navigator.clipboard.writeText(texte).then(fin, function () { prompt(avant, texte); }); else prompt(avant, texte);
+  }
+  // le lien
+  $("pm-url").textContent = lien("copie").replace("https://", "");
+  $("pm-copier").addEventListener("click", function () { copier(lien("copie"), this, T.copier, T.copie, "lien", "copie"); });
+  if ($("pm-code")) $("pm-code").textContent = C || "-";
+  var r = $("pm-retrouver"); if (r && C) { var u = location.origin + location.pathname + "#" + C; r.href = u; r.textContent = u.replace("https://", ""); }
+  // les messages
+  document.querySelectorAll(".pm-msg").forEach(function (m) {
+    var cle = m.getAttribute("data-msg"), texte = m.querySelector("p").textContent, enc = encodeURIComponent;
+    m.querySelector("[data-pm=copier]").addEventListener("click", function () { copier(texte + lien(cle === "linkedin" ? "linkedin" : "copie"), this, T.copier_msg, T.copie_msg, "message-" + cle, "copie"); });
+    var w = m.querySelector("[data-pm=whatsapp]"); if (w) { w.href = "https://wa.me/?text=" + enc(texte + lien("whatsapp")); w.addEventListener("click", function () { mesure("message-" + cle, "whatsapp"); }); }
+    var e = m.querySelector("[data-pm=email]"); if (e) { e.href = "mailto:?subject=" + enc(T.objet) + "&body=" + enc(texte + lien("email")); e.addEventListener("click", function () { mesure("message-" + cle, "email"); }); }
+    var l = m.querySelector("[data-pm=linkedin]"); if (l) { l.href = "https://www.linkedin.com/sharing/share-offsite/?url=" + enc(lien("linkedin")); l.addEventListener("click", function () { mesure("message-" + cle, "linkedin"); }); }
+  });
+  // le QR code
+  var toile = $("pm-qr");
+  function qr(canal, taille) {
+    var q = qrcode(0, "M"); q.addData(lien(canal)); q.make();
+    var n = q.getModuleCount(), marge = 4, pas = Math.floor(taille / (n + 2 * marge)), c = document.createElement("canvas");
+    c.width = c.height = pas * (n + 2 * marge); var x = c.getContext("2d");
+    x.fillStyle = "#fff"; x.fillRect(0, 0, c.width, c.height); x.fillStyle = "#2B2420";
+    for (var i = 0; i < n; i++) for (var j = 0; j < n; j++) if (q.isDark(i, j)) x.fillRect((j + marge) * pas, (i + marge) * pas, pas, pas);
+    return c;
+  }
+  if (toile && window.qrcode) {
+    var q = qr("qr", 672); toile.width = q.width; toile.height = q.height; toile.getContext("2d").drawImage(q, 0, 0);
+    $("pm-qr-dl").addEventListener("click", function () { mesure("qr", "telechargement"); var a = document.createElement("a"); a.href = qr("qr", 1200).toDataURL("image/png"); a.download = "qui-y-pense-qr.png"; document.body.appendChild(a); a.click(); a.remove(); });
+    $("pm-qr-print").addEventListener("click", function () { mesure("qr", "affichette"); $("pm-affiche-qr").src = qr("affiche", 1200).toDataURL("image/png"); setTimeout(function () { window.print(); }, 50); });
+  }
+  // le compteur
+  var PALIERS = [3, 10, 50, 100];
+  function dessine(n) {
+    var total = $("pm-total"), zero = $("pm-zero");
+    total.hidden = n === 0; zero.hidden = n !== 0;
+    total.querySelector("strong").textContent = n; total.querySelector("span").textContent = n === 1 ? T.un : T.plusieurs;
+    document.querySelectorAll("#pm-paliers li").forEach(function (li, i) { li.classList.toggle("fait", n >= PALIERS[i]); });
+    var suivant = PALIERS.filter(function (p) { return p > n; })[0];
+    $("pm-palier").innerHTML = suivant ? T.palier + suivant + " " + T.paliers_label + "." : T.palier_fin;
+  }
+  var garde = null; try { garde = JSON.parse(localStorage.getItem("pm-compteur") || "null"); } catch (e) {}
+  dessine(garde ? garde.n : 0);
+  if (C && /^https:/.test(ETUDE) && !(garde && Date.now() - garde.t < 6e5)) {
+    fetch(ETUDE + "?compteur=" + C, { credentials: "omit" }).then(function (r) { return r.json(); }).then(function (d) {
+      var n = Math.max(0, Number(d.n) || 0); try { localStorage.setItem("pm-compteur", JSON.stringify({ n: n, t: Date.now() })); } catch (e) {}
+      dessine(n);
+    }).catch(function () { $("pm-maj").textContent = T.indispo; });
+  }
+})();
+</script>
+</body>
+</html>

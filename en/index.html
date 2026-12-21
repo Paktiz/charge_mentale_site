@@ -3756,17 +3756,16 @@ td.o{text-align:center;font-size:16px}td.o.a{color:#1F6F6B}td.o.b{color:#645195}
       suite(n);
     }).catch(() => suite(g ? g.n : 0));
   }
-  // Défi « trois couples d'amis » : affiché une fois le premier message parti, puis à chaque retour sur le résultat.
+  // Défi « trois couples d'amis » : affiché dès le résultat, sous le message qui porte le lien personnel.
   function defi() {
     const box = document.getElementById("defi"); if (!box) return;
     let lance = false; try { lance = localStorage.getItem("pm-lance") === "1"; } catch (e) {}
-    if (!lance) return;
     const dessine = n => {
-      const txt = n >= 3 ? `Challenge met: ${n} couples have taken stock thanks to you. Thank you.` : n > 0 ? `${n} of 3: ${n === 1 ? "one couple has" : "two couples have"} taken stock thanks to you.` : "Three couples of friends? A dot fills in each time one of them has taken stock.";
+      const txt = n >= 3 ? `Challenge met: ${n} couples have taken stock thanks to you. Thank you.` : n > 0 ? `${n} of 3: ${n === 1 ? "one couple has" : "two couples have"} taken stock thanks to you.` : "This link is yours. Three couples of friends? A dot fills in each time one of them has taken stock.";
       box.innerHTML = `<div class="defi-ligne"><span class="defi-pastilles" role="img" aria-label="${Math.min(n, 3)} of 3">${[0, 1, 2].map(i => `<i${i < n ? ' class="plein"' : ""}></i>`).join("")}</span><p class="defi-txt">${txt}</p></div><p class="defi-suivi">Nothing is kept about you: the total is tied to this device. <a href="pass-it-on/" data-lien="passer-le-mot-resultat" target="_blank" rel="noopener">Follow my link and print it<span class="sr"> (new tab)</span></a></p>`;
       box.hidden = false;
     };
-    dessine(0); pmCompteur(dessine);
+    dessine(0); if (lance) pmCompteur(dessine);   // le compteur n'est demandé qu'à qui a déjà envoyé le message
   }
   function defiLance() { try { if (localStorage.getItem("pm-lance") !== "1") { localStorage.setItem("pm-lance", "1"); defi(); } } catch (e) {} }
   // « Comment avez-vous connu Qui y pense ? » (21/12/2026) : posée au résultat, dans l'onglet où la copie vient de partir,
@@ -3803,7 +3802,7 @@ td.o{text-align:center;font-size:16px}td.o.a{color:#1F6F6B}td.o.b{color:#645195}
   const AMIS_TEXTE = "We just took stock together of who does what at home, and above all who thinks of it: 50 tasks, about ten minutes, free and with no sign-up. Give it a go and tell us what you think: ";
   function amis(place, origine) {
     const L = src => SITE + `?utm_source=${src}&utm_medium=amis` + (pmCode() ? `&pm=${pmCode()}` : ""), enc = encodeURIComponent;
-    const msg = document.createElement("p"); msg.className = "amis-msg"; msg.textContent = AMIS_TEXTE + SITE;
+    const msg = document.createElement("p"); msg.className = "amis-msg"; msg.textContent = AMIS_TEXTE + SITE + (pmCode() ? "?pm=" + pmCode() : "");   // le lien personnel, visible dès le message (demande du 21/12/2026)
     const rs = document.createElement("div"); rs.className = "rs";
     const items = [["whatsapp", "WhatsApp", `https://wa.me/?text=${enc(AMIS_TEXTE + L("whatsapp"))}`]];
     if (matchMedia("(pointer: coarse)").matches) items.push(["sms", "SMS", `sms:?&body=${enc(AMIS_TEXTE + L("sms"))}`]);

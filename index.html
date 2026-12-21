@@ -3775,17 +3775,16 @@ td.o{text-align:center;font-size:16px}td.o.a{color:#1F6F6B}td.o.b{color:#645195}
       suite(n);
     }).catch(() => suite(g ? g.n : 0));
   }
-  // Défi « trois couples d'amis » : affiché une fois le premier message parti, puis à chaque retour sur le résultat.
+  // Défi « trois couples d'amis » : affiché dès le résultat, sous le message qui porte le lien personnel.
   function defi() {
     const box = document.getElementById("defi"); if (!box) return;
     let lance = false; try { lance = localStorage.getItem("pm-lance") === "1"; } catch (e) {}
-    if (!lance) return;
     const dessine = n => {
-      const txt = n >= 3 ? `Défi tenu&nbsp;: ${n} couples ont fait le point grâce à vous. Merci.` : n > 0 ? `${n} sur 3&nbsp;: ${n === 1 ? "un couple a" : "deux couples ont"} fait le point grâce à vous.` : "Trois couples d'amis&nbsp;? Une pastille se remplit chaque fois que l'un d'eux a fait le point.";
+      const txt = n >= 3 ? `Défi tenu&nbsp;: ${n} couples ont fait le point grâce à vous. Merci.` : n > 0 ? `${n} sur 3&nbsp;: ${n === 1 ? "un couple a" : "deux couples ont"} fait le point grâce à vous.` : "Ce lien est le vôtre. Trois couples d'amis&nbsp;? Une pastille se remplit chaque fois que l'un d'eux a fait le point.";
       box.innerHTML = `<div class="defi-ligne"><span class="defi-pastilles" role="img" aria-label="${Math.min(n, 3)} sur 3">${[0, 1, 2].map(i => `<i${i < n ? ' class="plein"' : ""}></i>`).join("")}</span><p class="defi-txt">${txt}</p></div><p class="defi-suivi">Rien n'est gardé sur vous&nbsp;: le total est lié à cet appareil. <a href="passer-le-mot/" data-lien="passer-le-mot-resultat" target="_blank" rel="noopener">Suivre mon lien et l'imprimer<span class="sr"> (nouvel onglet)</span></a></p>`;
       box.hidden = false;
     };
-    dessine(0); pmCompteur(dessine);
+    dessine(0); if (lance) pmCompteur(dessine);   // le compteur n'est demandé qu'à qui a déjà envoyé le message
   }
   function defiLance() { try { if (localStorage.getItem("pm-lance") !== "1") { localStorage.setItem("pm-lance", "1"); defi(); } } catch (e) {} }
   // « Comment avez-vous connu Qui y pense ? » (21/12/2026) : posée au résultat, dans l'onglet où la copie vient de partir,
@@ -3822,7 +3821,7 @@ td.o{text-align:center;font-size:16px}td.o.a{color:#1F6F6B}td.o.b{color:#645195}
   const AMIS_TEXTE = "On vient de faire le point à deux sur qui fait quoi à la maison, et surtout qui y pense : 50 tâches, une dizaine de minutes, gratuit et sans inscription. Essayez, vous nous direz : ";
   function amis(place, origine) {
     const L = src => SITE + `?utm_source=${src}&utm_medium=amis` + (pmCode() ? `&pm=${pmCode()}` : ""), enc = encodeURIComponent;
-    const msg = document.createElement("p"); msg.className = "amis-msg"; msg.textContent = AMIS_TEXTE + SITE;
+    const msg = document.createElement("p"); msg.className = "amis-msg"; msg.textContent = AMIS_TEXTE + SITE + (pmCode() ? "?pm=" + pmCode() : "");   // le lien personnel, visible dès le message (demande du 21/12/2026)
     const rs = document.createElement("div"); rs.className = "rs";
     const items = [["whatsapp", "WhatsApp", `https://wa.me/?text=${enc(AMIS_TEXTE + L("whatsapp"))}`]];
     if (matchMedia("(pointer: coarse)").matches) items.push(["sms", "SMS", `sms:?&body=${enc(AMIS_TEXTE + L("sms"))}`]);

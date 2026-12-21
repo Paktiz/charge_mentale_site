@@ -3869,6 +3869,7 @@ td.o{text-align:center;font-size:16px}td.o.a{color:#1F6F6B}td.o.b{color:#645195}
      un id devient une propriété de window et masquerait l'API. */
   const turnstilePret = () => window.turnstile && typeof window.turnstile.render === "function";
   const enAttenteTurnstile = [];
+  window.__qypAvecTurnstile = fn => avecTurnstile(fn);   // le livre (livre.js, 21/12/2026) passe par ce chargeur : un seul script Cloudflare
   let turnstileEchec = false;
   function avecTurnstile(fn) {
     if (turnstilePret()) return fn();
@@ -4507,5 +4508,6 @@ td.o{text-align:center;font-size:16px}td.o.a{color:#1F6F6B}td.o.b{color:#645195}
 </script>
 <script>/* App installable (29/11/2026) : service worker réseau d'abord, copie de secours hors connexion (sw.js). */
 if ("serviceWorker" in navigator) addEventListener("load", () => navigator.serviceWorker.register("/sw.js").catch(() => {}));</script>
+<script src="/livre.js?v=20261221" defer></script>
 </body>
 </html>

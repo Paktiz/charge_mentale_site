@@ -2346,8 +2346,8 @@
    "`${n} of 3: ${n === 1 ? \"one couple has\" : \"two couples have\"} taken stock thanks to you.`"
   ],
   [
-   "\"Trois couples d'amis&nbsp;? Une pastille se remplit chaque fois que l'un d'eux a fait le point.\"",
-   "\"Three couples of friends? A dot fills in each time one of them has taken stock.\""
+   "\"Ce lien est le vôtre. Trois couples d'amis&nbsp;? Une pastille se remplit chaque fois que l'un d'eux a fait le point.\"",
+   "\"This link is yours. Three couples of friends? A dot fills in each time one of them has taken stock.\""
   ],
   [
    "aria-label=\"${Math.min(n, 3)} sur 3\"",

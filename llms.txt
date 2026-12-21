@@ -78,6 +78,7 @@ Outils : afficher_questionnaire (le questionnaire dans la conversation, pour les
 
 ## Pages
 - [Faire le point](https://quiypense.org/) : l'outil, en trois étapes (le foyer, qui y pense, le résultat)
+- [Je n'ose pas en parler](https://quiypense.org/en-parler/) : quand on sent le partage déséquilibré sans oser l'aborder ; faire le point seul, préparer la conversation, se faire aider
 - [Méthode](https://quiypense.org/methode/) : comment le résultat est calculé, les durées par défaut et leurs sources (INSEE), la liste complète des tâches, les limites
 - [Professionnels](https://quiypense.org/professionnels/) : conseil conjugal et familial, thérapie de couple, médiation, ateliers parentalité ; le test comme support de séance ou d'atelier ([English](https://quiypense.org/en/professionals/))
 - [Entreprises](https://quiypense.org/entreprises/) : un message prêt à coller pour proposer le test aux salariés ; l'entreprise ne voit aucun résultat

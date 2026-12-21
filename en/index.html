@@ -699,6 +699,29 @@ try { if (location.hash.length < 2 && (/[?&]app=1/.test(location.search) || matc
   .avis-cafe-lien { margin: .9rem 0 0; font-size: .9rem; }
   .avis-cafe-lien a { color: var(--ink); font-weight: 600; text-underline-offset: 3px; }
   @media print { .amis { display: none; } }
+  /* Défi « trois couples d'amis » (21/12/2026) : trois pastilles, remplies quand un couple arrivé par le lien a fait le point. */
+  .defi { margin: 1rem 0 0; padding-top: .9rem; border-top: 1px solid var(--line); }
+  .defi[hidden] { display: none; }
+  .defi-ligne { display: flex; align-items: center; gap: .8rem; margin: 0; }
+  .defi-pastilles { display: flex; gap: .4rem; flex: none; }
+  .defi-pastilles i { width: 18px; height: 18px; border-radius: 50%; border: 1.5px solid var(--ink); background: var(--paper); }
+  .defi-pastilles i.plein { background: var(--a); border-color: var(--a); }
+  .defi-txt { margin: 0; font-size: .92rem; }
+  .defi-suivi { margin: .5rem 0 0; font-size: .88rem; color: var(--muted); }
+  .defi-suivi a { color: var(--ink); text-underline-offset: 3px; }
+  /* « Comment avez-vous connu Qui y pense ? » (21/12/2026) : une question facultative, pour qui arrive sans source. */
+  .connu { margin-top: 2rem; padding: 1.2rem 1.3rem; background: var(--bg-2); border-radius: var(--r); }
+  .connu[hidden], .connu-suite[hidden] { display: none; }
+  .connu h3 { margin-bottom: .2rem; }
+  .connu-choix { display: flex; flex-wrap: wrap; gap: .4rem; margin-top: .7rem; }
+  .connu-choix .g { padding: .5rem .8rem; border: 1.5px solid var(--line); border-radius: 99px; background: var(--paper); color: var(--ink); font: inherit; font-size: .92rem; cursor: pointer; min-height: 44px; }
+  .connu-choix .g:hover { border-color: var(--border); }
+  .connu-choix .g[aria-pressed="true"] { border-color: var(--ink); background: var(--ink); color: var(--bg); }
+  .connu-suite label { display: block; margin-top: .8rem; font-weight: 600; font-size: .95rem; }
+  .connu-suite label span { font-weight: 400; color: var(--muted); }
+  .connu-suite input { display: block; width: 100%; margin-top: .4rem; padding: .55rem .7rem; border: 1.5px solid var(--border); border-radius: var(--r); background: var(--paper); color: var(--ink); font: inherit; }
+  .connu-merci { margin: .7rem 0 0; font-weight: 600; }
+  @media print { .connu { display: none; } }
   .rs { display: flex; gap: .6rem; flex-wrap: wrap; margin: .7rem 0 0; }
   .rs a, .rs button { display: inline-flex; align-items: center; gap: .45rem; padding: .5rem .85rem .5rem .7rem; border-radius: 999px; border: 1.5px solid var(--border); background: var(--paper); color: var(--ink); text-decoration: none; font: inherit; font-size: .9rem; cursor: pointer; }
   .rs a:hover, .rs button:hover { border-color: var(--ink); }
@@ -1538,6 +1561,14 @@ try { if (location.hash.length < 2 && (/[?&]app=1/.test(location.search) || matc
           <p class="jauge-txt"><strong>Over 33,000 households</strong> have taken stock. We hope to reach 50,000 before the 2027 barometer: every couple you send it to brings us closer.</p>
         </div>
         <div class="amis-place" data-amis="resultat"></div>
+        <div class="defi" id="defi" hidden></div>
+      </section>
+      <section class="connu" id="connu" aria-labelledby="connu-titre" hidden>
+        <h3 id="connu-titre">How did you hear about Who thinks of it?</h3>
+        <p class="small muted">One click helps us know who is passing the word on. Optional and anonymous: your answer joins the copy for the study.</p>
+        <div class="connu-choix" id="connu-choix" role="group" aria-labelledby="connu-titre"></div>
+        <div class="connu-suite" id="connu-suite" hidden><label for="connu-texte"><span id="connu-question">Which one?</span> <span>(optional)</span></label><input type="text" id="connu-texte" maxlength="80" autocomplete="off"></div>
+        <p class="connu-merci" id="connu-merci" role="status" hidden>Thank you, noted.</p>
       </section>
       <section class="avis" id="avis" aria-labelledby="avis-titre">
         <h3 id="avis-titre">Your feedback</h3>
@@ -1598,7 +1629,7 @@ try { if (location.hash.length < 2 && (/[?&]app=1/.test(location.search) || matc
 
 
   <footer>
-    <div class="pied-cols c3"><div class="pied-marque"><a class="marque" href="./">Who thinks of it?</a><p>Started as a spreadsheet kept by two people, at home. An independent project, free and with no sign-up.</p><p class="pied-reseaux"><a href="https://www.instagram.com/quiypense/" target="_blank" rel="noopener me"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill-rule="evenodd" d="M7 2h10a5 5 0 0 1 5 5v10a5 5 0 0 1-5 5H7a5 5 0 0 1-5-5V7a5 5 0 0 1 5-5zm0 2a3 3 0 0 0-3 3v10a3 3 0 0 0 3 3h10a3 3 0 0 0 3-3V7a3 3 0 0 0-3-3H7zm5 3.5a4.5 4.5 0 1 1 0 9 4.5 4.5 0 0 1 0-9zm0 2a2.5 2.5 0 1 0 0 5 2.5 2.5 0 0 0 0-5zM17.5 5.3a1.2 1.2 0 1 1 0 2.4 1.2 1.2 0 0 1 0-2.4z"/></svg>Instagram</a><a href="https://www.facebook.com/profile.php?id=61596506253068" target="_blank" rel="noopener me"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/></svg>Facebook</a></p></div><div><p class="pied-titre">The site</p><a href="blog/">Resources</a><a href="figures/">Figures</a><a href="professionals/" data-lien="pro-pied">Professionals</a><a href="../methode/" hreflang="fr" lang="fr">Method (in French)</a></div><div><p class="pied-titre">The project</p><a href="https://ko-fi.com/quiypense?utm_source=quiypense&amp;utm_medium=pied-en&amp;utm_campaign=soutenir" data-soutenir="pied" target="_blank" rel="noopener">Support</a><a href="mailto:contact@quiypense.org">Contact</a><button type="button" id="pied-partager" aria-expanded="false" aria-controls="pied-partage"><svg aria-hidden="true"><use href="#i-partager"/></svg>Share the site</button></div></div>
+    <div class="pied-cols c3"><div class="pied-marque"><a class="marque" href="./">Who thinks of it?</a><p>Started as a spreadsheet kept by two people, at home. An independent project, free and with no sign-up.</p><p class="pied-reseaux"><a href="https://www.instagram.com/quiypense/" target="_blank" rel="noopener me"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill-rule="evenodd" d="M7 2h10a5 5 0 0 1 5 5v10a5 5 0 0 1-5 5H7a5 5 0 0 1-5-5V7a5 5 0 0 1 5-5zm0 2a3 3 0 0 0-3 3v10a3 3 0 0 0 3 3h10a3 3 0 0 0 3-3V7a3 3 0 0 0-3-3H7zm5 3.5a4.5 4.5 0 1 1 0 9 4.5 4.5 0 0 1 0-9zm0 2a2.5 2.5 0 1 0 0 5 2.5 2.5 0 0 0 0-5zM17.5 5.3a1.2 1.2 0 1 1 0 2.4 1.2 1.2 0 0 1 0-2.4z"/></svg>Instagram</a><a href="https://www.facebook.com/profile.php?id=61596506253068" target="_blank" rel="noopener me"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/></svg>Facebook</a></p></div><div><p class="pied-titre">The site</p><a href="blog/">Resources</a><a href="figures/">Figures</a><a href="professionals/" data-lien="pro-pied">Professionals</a><a href="../methode/" hreflang="fr" lang="fr">Method (in French)</a></div><div><p class="pied-titre">The project</p><a href="https://ko-fi.com/quiypense?utm_source=quiypense&amp;utm_medium=pied-en&amp;utm_campaign=soutenir" data-soutenir="pied" target="_blank" rel="noopener">Support</a><a href="pass-it-on/">Pass it on</a><a href="mailto:contact@quiypense.org">Contact</a><button type="button" id="pied-partager" aria-expanded="false" aria-controls="pied-partage"><svg aria-hidden="true"><use href="#i-partager"/></svg>Share the site</button></div></div>
     <div class="rs rs-pied" id="pied-partage" data-partage="site" hidden></div>
     <p class="pied-bas"><span>© Who thinks of it?</span><a href="privacy/">Privacy</a><a href="terms/">Terms</a><a href="#" id="consent-lien">Cookies</a><a class="langue" href="../" hreflang="fr" lang="fr">Français</a></p>
     <p class="pied-sources">The share link contains your answers, nothing else. Sources: <a href="https://www.ons.gov.uk/employmentandlabourmarket/peopleinwork/earningsandworkinghours/articles/womenshouldertheresponsibilityofunpaidwork/2016-11-10">ONS, unpaid work 2015</a>, <a href="https://www.ons.gov.uk/peoplepopulationandcommunity/personalandhouseholdfinances/incomeandwealth/bulletins/timeuseintheuk/march2023">ONS, Time use in the UK 2023</a>, <a href="https://www.insee.fr/fr/statistiques/2123967">INSEE, time-use survey 2010 (France, default durations)</a>, <a href="https://journals.sagepub.com/doi/10.1177/0003122419859007">Daminger 2019</a>, <a href="https://www.fairplaylife.com/the-book">Fair Play</a>.</p>
@@ -2177,6 +2208,7 @@ document.addEventListener("click", e => {
     if (n === 3) renderAffiner();
     update();
     if (n === 3) dernier.garder();
+    if (n === 3) setTimeout(() => { connu(); defi(); }, 0);   // après le premier passage du script : leurs constantes sont plus bas
     window.scrollTo(0, 0);
     pageEtape();
   }
@@ -2872,6 +2904,20 @@ td.o{text-align:center;font-size:16px}td.o.a{color:#1F6F6B}td.o.b{color:#645195}
     try { if (navigator.share) { await navigator.share({ title: "Who thinks of it?", text: "I've answered on my side. Here are our two views, side by side. Shall we talk about it?", url }); fait("natif"); return; } } catch (x) { if (x && x.name === "AbortError") return; }
     try { await navigator.clipboard.writeText(url); suiteMot = `Link copied: send it to ${e.autre}.`; fait("copie"); } catch (x) { const ok = document.getElementById("suite-ok"); ok.textContent = url; ok.hidden = false; }
   }
+  // Rendez-vous « refaire le point » dans trois mois (21/12/2026) : un fichier d'agenda fabriqué dans le navigateur, avec le
+  // lien de ce résultat. Rien n'est envoyé, aucune adresse demandée.
+  function agenda() {
+    const d = new Date(); d.setMonth(d.getMonth() + 3);
+    const j = d.getFullYear() + String(d.getMonth() + 1).padStart(2, "0") + String(d.getDate()).padStart(2, "0");
+    const lien = location.origin + location.pathname + "?utm_source=agenda&utm_medium=rappel" + location.hash;
+    const ech = t => t.replace(/[\\;,]/g, m => "\\" + m);
+    const ics = ["BEGIN:VCALENDAR", "VERSION:2.0", "PRODID:-//Who thinks of it//EN", "BEGIN:VEVENT", "UID:" + j + "-" + Math.random().toString(36).slice(2) + "@quiypense.org",
+      "DTSTAMP:" + new Date().toISOString().replace(/[-:]|\.\d+/g, ""), "DTSTART:" + j + "T200000", "DTEND:" + j + "T203000",
+      "SUMMARY:" + ech("Take stock together again (Who thinks of it?)"), "DESCRIPTION:" + ech("Three months on: ten minutes together to see what has changed. Your result from today: " + lien), "URL:" + lien,
+      "BEGIN:VALARM", "ACTION:DISPLAY", "DESCRIPTION:" + ech("Take stock together again"), "TRIGGER:-PT1H", "END:VALARM", "END:VEVENT", "END:VCALENDAR"].join("\r\n");
+    const a = document.createElement("a"); a.href = URL.createObjectURL(new Blob([ics], { type: "text/calendar;charset=utf-8" })); a.download = "take-stock-again.ics";
+    document.body.appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(a.href), 5000);
+  }
   function suiteAction(origine) {
     const e = suiteEtat(), pas = e.pas === 3 && !e.possible ? 4 : e.pas;
     pfGa("suite_clic", { origine: origine + "-" + (pas === 2 ? (e.renvoyer ? "renvoyer" : "inviter") : pas === 3 ? "repartir" : "sauvegarder") });
@@ -2894,7 +2940,7 @@ td.o{text-align:center;font-size:16px}td.o.a{color:#1F6F6B}td.o.b{color:#645195}
       ? li(3, "Share things out differently", `<p>Each of you says what weighs on you, without the other seeing. The site suggests a split where nobody picks up what they dislike. Two minutes each.</p><button class="btn" type="button" data-suite="action">Start</button>`)
       : pas > 3 ? li(3, "Your new split is ready", `<p class="st-alt"><button type="button" data-suite="revoir">See it again</button></p>`)
       : li(3, "Share things out differently", `<p>Each of you says what weighs on you, the site suggests a split.</p>`);
-    html += li(e.possible ? 4 : 3, "Keep these results", pas === 4 ? `<p>They aren't stored anywhere. Save the link, and take stock again in three months to see what has changed.</p><button class="btn" type="button" data-suite="action">Save</button>` : `<p>And take stock again in three months.</p>`);
+    html += li(e.possible ? 4 : 3, "Keep these results", pas === 4 ? `<p>They aren't stored anywhere. Save the link, and take stock again in three months to see what has changed.</p><button class="btn" type="button" data-suite="action">Save</button><p class="st-alt">To keep it in mind: <button type="button" data-suite="agenda">put the date in your calendar</button></p>` : `<p>And take stock again in three months.</p>`);
     box.innerHTML = html + `</ol>`; box.hidden = false;
     if (!e.possible) box.querySelectorAll(".st > li").forEach((l, i) => { const s = l.querySelector(".st-n"); if (i === 2 && !l.classList.contains("fait")) s.textContent = 3; });
     const barre = document.getElementById("barre-envoyer"), txt = document.querySelector("#barre-partage .texte");
@@ -2931,6 +2977,7 @@ td.o{text-align:center;font-size:16px}td.o.a{color:#1F6F6B}td.o.b{color:#645195}
     document.getElementById("suite").addEventListener("click", e => {
       const b = e.target.closest("[data-suite]"); if (!b) return;
       if (b.dataset.suite === "action") suiteAction("carte");
+      else if (b.dataset.suite === "agenda") { pfGa("suite_clic", { origine: "carte-agenda" }); agenda(); }
       else if (b.dataset.suite === "ensemble") { pfGa("suite_clic", { origine: "carte-ensemble" }); PF.ensemble = true; renderSuite(); }
       else if (b.dataset.suite === "revoir") { pfGa("suite_clic", { origine: "carte-revoir" }); pfOuvrir(); }
     });
@@ -3680,17 +3727,88 @@ td.o{text-align:center;font-size:16px}td.o.a{color:#1F6F6B}td.o.b{color:#645195}
     const q = `?utm_source=${source}&utm_medium=${compte ? "envoi" : "partage"}`;
     return compte ? location.origin + location.pathname + q + location.hash : SITE + q;
   }
+  // « Passer le mot » (21/12/2026) : chaque navigateur tire un code au hasard (pm- et six caractères), gardé sur
+  // l'appareil. Il part dans les liens envoyés aux amis (?pm=) ; l'étude le note pour le foyer qui arrive par ce lien, et
+  // rend à celui qui a passé le mot le nombre de foyers venus grâce à lui. Aucun nom, aucune adresse.
+  const PM_RE = /^pm-[a-z0-9]{6}$/;
+  function pmCode() {
+    try {
+      let c = localStorage.getItem("pm-code");
+      if (!PM_RE.test(c || "")) { c = "pm-" + Array.from(crypto.getRandomValues(new Uint8Array(6)), x => "abcdefghjkmnpqrstuvwxyz23456789"[x % 31]).join(""); localStorage.setItem("pm-code", c); }
+      return c;
+    } catch (e) { return ""; }
+  }
+  // Le code du lien par lequel on est arrivé : gardé dans l'onglet, jamais le sien.
+  function pmArrivee() {
+    let c = new URLSearchParams(location.search).get("pm") || "";
+    try { if (PM_RE.test(c)) sessionStorage.setItem("pm-arrivee", c); else c = sessionStorage.getItem("pm-arrivee") || ""; } catch (e) {}
+    let mien = ""; try { mien = localStorage.getItem("pm-code") || ""; } catch (e) {}
+    return PM_RE.test(c) && c !== mien ? c : "";
+  }
+  pmArrivee();
+  // Le compteur, demandé au plus une fois par demi-heure et seulement à qui a déjà passé le mot.
+  function pmCompteur(suite) {
+    let g = null; try { g = JSON.parse(localStorage.getItem("pm-compteur") || "null"); } catch (e) {}
+    if (g && Date.now() - g.t < 18e5) return suite(g.n);
+    const code = pmCode(); if (!code || !/^https:\/\/script\.google\.com\//.test(ETUDE_URL)) return suite(g ? g.n : 0);
+    fetch(ETUDE_URL + "?compteur=" + code, { credentials: "omit" }).then(r => r.json()).then(d => {
+      const n = Math.max(0, Number(d.n) || 0); try { localStorage.setItem("pm-compteur", JSON.stringify({ n, t: Date.now() })); } catch (e) {}
+      suite(n);
+    }).catch(() => suite(g ? g.n : 0));
+  }
+  // Défi « trois couples d'amis » : affiché une fois le premier message parti, puis à chaque retour sur le résultat.
+  function defi() {
+    const box = document.getElementById("defi"); if (!box) return;
+    let lance = false; try { lance = localStorage.getItem("pm-lance") === "1"; } catch (e) {}
+    if (!lance) return;
+    const dessine = n => {
+      const txt = n >= 3 ? `Challenge met: ${n} couples have taken stock thanks to you. Thank you.` : n > 0 ? `${n} of 3: ${n === 1 ? "one couple has" : "two couples have"} taken stock thanks to you.` : "Three couples of friends? A dot fills in each time one of them has taken stock.";
+      box.innerHTML = `<div class="defi-ligne"><span class="defi-pastilles" role="img" aria-label="${Math.min(n, 3)} of 3">${[0, 1, 2].map(i => `<i${i < n ? ' class="plein"' : ""}></i>`).join("")}</span><p class="defi-txt">${txt}</p></div><p class="defi-suivi">Nothing is kept about you: the total is tied to this device. <a href="pass-it-on/" data-lien="passer-le-mot-resultat" target="_blank" rel="noopener">Follow my link and print it<span class="sr"> (new tab)</span></a></p>`;
+      box.hidden = false;
+    };
+    dessine(0); pmCompteur(dessine);
+  }
+  function defiLance() { try { if (localStorage.getItem("pm-lance") !== "1") { localStorage.setItem("pm-lance", "1"); defi(); } } catch (e) {} }
+  // « Comment avez-vous connu Qui y pense ? » (21/12/2026) : posée au résultat, dans l'onglet où la copie vient de partir,
+  // à qui est arrivé sans source dans l'adresse. Sert à savoir quels tiers (lettres, médias, employeurs) passent le mot.
+  const CONNU = [["proche", "Someone close to me", ""], ["travail", "My workplace (employer, colleague)", "Which organisation?"], ["lettre", "A newsletter", "Which one?"],
+    ["media", "An article, a programme, a podcast", "Which one?"], ["reseaux", "Social media", ""], ["recherche", "An online search", ""],
+    ["pro", "A professional (counselling, health, social work)", ""], ["autre", "Another way", "How?"]];
+  function connuReponse() {
+    try { const r = JSON.parse(sessionStorage.getItem("connu") || "null"); return r && r.c ? { connu: r.c, connu_texte: String(r.t || "").slice(0, 80) } : {}; } catch (e) { return {}; }
+  }
+  function connu() {
+    const box = document.getElementById("connu"); if (!box) return;
+    const q = new URLSearchParams(location.search);
+    let copieFaite = false; try { copieFaite = !!sessionStorage.getItem("etude-maj"); } catch (e) {}
+    box.hidden = !(S.ecran === 3 && copieFaite && !q.get("utm_source") && !q.get("pm") && !S.cmp);
+    if (box.hidden || box.dataset.pret) return;
+    box.dataset.pret = "1";
+    const choix = document.getElementById("connu-choix"), suite = document.getElementById("connu-suite"), texte = document.getElementById("connu-texte"), merci = document.getElementById("connu-merci");
+    choix.innerHTML = CONNU.map(([v, l]) => `<button type="button" class="g" value="${v}" aria-pressed="false">${l}</button>`).join("");
+    let r = { c: "", t: "" };
+    const garde = () => { try { sessionStorage.setItem("connu", JSON.stringify(r)); } catch (e) {} etude.maj(); };
+    choix.addEventListener("click", e => {
+      const b = e.target.closest("button.g"); if (!b) return;
+      r = { c: b.value, t: "" }; texte.value = "";
+      choix.querySelectorAll(".g").forEach(x => x.setAttribute("aria-pressed", String(x === b)));
+      const question = CONNU.find(x => x[0] === b.value)[2];
+      suite.hidden = !question; document.getElementById("connu-question").textContent = question;
+      merci.hidden = false; pfGa("connu", { choix: b.value }); garde();
+    });
+    texte.addEventListener("change", () => { r.t = texte.value.trim().slice(0, 80); garde(); });
+  }
   // « Envoyez-le à un couple d'amis » (27/11/2026) : sous l'envoi à l'autre, et dans le merci d'un avis de 9 ou 10.
   // utm_medium=amis, pour lire dans l'étude les foyers arrivés par cette demande ; GA : partage, campagne « amis ».
   const AMIS_TEXTE = "We just took stock together of who does what at home, and above all who thinks of it: 50 tasks, about ten minutes, free and with no sign-up. Give it a go and tell us what you think: ";
   function amis(place, origine) {
-    const L = src => SITE + `?utm_source=${src}&utm_medium=amis`, enc = encodeURIComponent;
+    const L = src => SITE + `?utm_source=${src}&utm_medium=amis` + (pmCode() ? `&pm=${pmCode()}` : ""), enc = encodeURIComponent;
     const msg = document.createElement("p"); msg.className = "amis-msg"; msg.textContent = AMIS_TEXTE + SITE;
     const rs = document.createElement("div"); rs.className = "rs";
     const items = [["whatsapp", "WhatsApp", `https://wa.me/?text=${enc(AMIS_TEXTE + L("whatsapp"))}`]];
     if (matchMedia("(pointer: coarse)").matches) items.push(["sms", "SMS", `sms:?&body=${enc(AMIS_TEXTE + L("sms"))}`]);
     items.push(["mail", "Email", `mailto:?subject=${enc("Who thinks of it? Who does what at home")}&body=${enc(AMIS_TEXTE + L("email"))}`]);
-    const mesure = canal => { if (window.__ga) gtag("event", "partage", { canal, campagne: "amis", origine }); };
+    const mesure = canal => { if (window.__ga) gtag("event", "partage", { canal, campagne: "amis", origine }); defiLance(); };
     rs.innerHTML = items.map(([ic, nom, href]) => `<a href="${href}" ${ic === "sms" ? "" : 'target="_blank" rel="noopener" '}data-canal="${ic}" aria-label="Send via ${nom}">${ic === "sms" ? "" : `<svg><use href="#i-${ic}"/></svg>`}${nom}</a>`).join("");
     rs.querySelectorAll("a").forEach(a => a.addEventListener("click", () => mesure(a.dataset.canal)));
     const copier = document.createElement("button"); copier.type = "button"; copier.innerHTML = `<svg><use href="#i-lien"/></svg>Copy the message`;
@@ -3708,6 +3826,8 @@ td.o{text-align:center;font-size:16px}td.o.a{color:#1F6F6B}td.o.b{color:#645195}
     place.replaceChildren(msg, rs);
   }
   document.querySelectorAll("[data-amis]").forEach(p => amis(p, p.dataset.amis));
+  defi();
+  connu();
   function renderPartage() {
     document.querySelectorAll(".rs[data-partage]").forEach(box => {
       const compte = box.dataset.partage === "compte", pied = box.classList.contains("rs-pied");
@@ -3823,7 +3943,9 @@ td.o{text-align:center;font-size:16px}td.o.a{color:#1F6F6B}td.o.b{color:#645195}
         foyer: S.foyer || "",   // numéro de foyer tiré au hasard (30/10/2026) : la feuille n'en garde que l'empreinte
         ajouts: S.custom.map(c => c.nom).join(" | ").slice(0, 600),
         page: location.origin + location.pathname, source: new URLSearchParams(location.search).get("utm_source") || "",
-        medium: new URLSearchParams(location.search).get("utm_medium") || ""   // envoi, partage… (16/11/2026)
+        medium: new URLSearchParams(location.search).get("utm_medium") || "",   // envoi, partage… (16/11/2026)
+        ...connuReponse(),   // « Comment avez-vous connu ? » (21/12/2026) : vide tant que la question n'a pas de réponse
+        parrain: pmArrivee()   // code du lien « Passer le mot » par lequel on est arrivé (21/12/2026), sinon vide
       });
       return data;
     }
@@ -3893,6 +4015,7 @@ td.o{text-align:center;font-size:16px}td.o.a{color:#1F6F6B}td.o.b{color:#645195}
     document.getElementById("etude-retour").addEventListener("click", () => fermerModale(m));
     document.addEventListener("keydown", e => { if (e.key === "Escape" && !m.hidden) fermerModale(m); });   // échap : on referme, on reste sur la liste
     return {
+      maj,   // la réponse à « Comment avez-vous connu ? » part tout de suite, sans attendre que la page se ferme
       dejaPasse: () => passe,   // accepté dans cet onglet, envoi fait ou impossible : on ne redemande pas
       // Version commune (11/11/2026) : un nouveau résultat, donc une nouvelle copie, sous le même numéro de foyer. La copie de
       // la seconde personne n'est plus mise à jour : sa perception reste telle qu'elle l'a donnée.

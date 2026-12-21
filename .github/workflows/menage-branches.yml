@@ -1,0 +1,44 @@
+# Ménage des branches déjà fusionnées (21/12/2026). Lancé à la main uniquement, jamais par un push.
+# La liste (.github/menage/branches-fusionnees.txt : nom, puis sha relevé le 21/12/2026) ne contient que des
+# branches dont le contenu est identique à celui de leur PR fusionnée. Une branche n'est supprimée que si elle
+# n'a pas bougé depuis le relevé et si toutes ses PR sont fusionnées. Par défaut, rien n'est supprimé : essai à blanc.
+name: menage-branches
+on:
+  workflow_dispatch:
+    inputs:
+      supprimer:
+        description: "Écrire OUI pour supprimer vraiment (sinon essai à blanc)"
+        required: false
+        default: "non"
+permissions:
+  contents: write
+  pull-requests: read
+jobs:
+  menage:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Supprimer les branches fusionnées
+        env:
+          GH_TOKEN: ${{ github.token }}
+          REPO: ${{ github.repository }}
+          OWNER: ${{ github.repository_owner }}
+          SUPPRIMER: ${{ inputs.supprimer }}
+        run: |
+          ok=0; saute=0
+          while IFS=$'\t' read -r branche sha; do
+            [ -z "$branche" ] && continue
+            if [ "$branche" = "main" ]; then continue; fi
+            actuel=$(gh api "repos/$REPO/git/ref/heads/$branche" --jq .object.sha 2>/dev/null || true)
+            if [ -z "$actuel" ]; then echo "déjà absente : $branche"; continue; fi
+            if [ "$actuel" != "$sha" ]; then echo "GARDÉE (a bougé depuis le relevé) : $branche"; saute=$((saute+1)); continue; fi
+            non_fusionnees=$(gh api "repos/$REPO/pulls?state=all&head=$OWNER:$branche&per_page=100" --jq '[.[] | select(.merged_at == null)] | length')
+            total=$(gh api "repos/$REPO/pulls?state=all&head=$OWNER:$branche&per_page=100" --jq 'length')
+            if [ "$total" = "0" ] || [ "$non_fusionnees" != "0" ]; then echo "GARDÉE (PR absente ou non fusionnée) : $branche"; saute=$((saute+1)); continue; fi
+            if [ "$SUPPRIMER" = "OUI" ]; then
+              gh api -X DELETE "repos/$REPO/git/refs/heads/$branche" >/dev/null && echo "supprimée : $branche" && ok=$((ok+1))
+            else
+              echo "serait supprimée : $branche"; ok=$((ok+1))
+            fi
+          done < .github/menage/branches-fusionnees.txt
+          echo "Bilan : $ok branche(s) $([ "$SUPPRIMER" = "OUI" ] && echo supprimées || echo "à supprimer (essai à blanc)"), $saute gardée(s)."

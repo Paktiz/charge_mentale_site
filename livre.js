@@ -55,6 +55,17 @@
   .lv-ok { font-weight: 600; }
   .lv-cf:empty { display: none; }
   .lv-cf { margin-top: .5rem; }
+  .lv-barre { position: fixed; left: 0; right: 0; bottom: 0; z-index: 40; background: var(--paper); border-top: 1px solid var(--border); box-shadow: 0 -6px 18px rgba(42,33,24,.08); padding: .75rem 1rem calc(.75rem + env(safe-area-inset-bottom)); transform: translateY(110%); transition: transform .25s ease; }
+  .lv-barre.visible { transform: none; }
+  .lv-barre > div { max-width: 44rem; margin: 0 auto; }
+  .lv-barre .lv-actions { margin: 0; }
+  .lv-barre .lv-prix, .lv-barre .lv-boutons + .lv-form { margin: 0 0 .5rem; }
+  .lv-barre .lv-form label { font-size: .95rem; margin-bottom: .35rem; }
+  .lv-barre .lv-ligne { flex-wrap: nowrap; }
+  .lv-barre .lv-ligne input { flex: 1 1 auto; }
+  .lv-barre .lv-ligne .btn { white-space: nowrap; }
+  .lv-barre .lv-note { font-size: .8rem; margin-top: .35rem; }
+  @media (prefers-reduced-motion: reduce) { .lv-barre { transition: none; } }
   @media (max-width: 560px) { .lv-carte { grid-template-columns: 76px 1fr; gap: 0 1rem; padding: 1.1rem; } .lv-carte > a:first-child { grid-row: auto; } .lv-carte > .lv-tete { align-self: center; } .lv-carte > .lv-txt, .lv-carte > .lv-actions { grid-column: 1 / -1; } .lv-carte > .lv-txt { margin-top: .8rem; } }`;
   document.head.appendChild(style);
 
@@ -74,7 +85,7 @@
     chargeur.push(fn);
   }
 
-  function html(origine) {
+  function html(origine, compact) {
     const boutons = [];
     if (EBOOK) boutons.push(`<a class="btn" href="${versAmazon(EBOOK, origine)}" target="_blank" rel="noopener" data-lv="ebook">Lire l'ebook, ${PRIX_EBOOK}</a>`);
     if (BROCHE) boutons.push(`<a class="btn${EBOOK ? " secondary" : ""}" href="${versAmazon(BROCHE, origine)}" target="_blank" rel="noopener" data-lv="broche">Le livre papier, ${PRIX_BROCHE}</a>`);
@@ -82,14 +93,14 @@
     if (EBOOK && BROCHE) return h + `<p class="lv-prix small muted">Sur Amazon.</p>`;
     const format = EBOOK ? "broche" : "tous";
     const libelle = EBOOK ? `Le livre papier (${PRIX_BROCHE}) arrive en janvier. Être prévenu de sa sortie&nbsp;:` : `Être prévenu de la sortie&nbsp;:`;
-    const id = "lv-email-" + origine;
-    h += (boutons.length ? "" : `<p class="lv-prix">En ebook à ${PRIX_EBOOK} dans les prochains jours, en livre papier à ${PRIX_BROCHE} en janvier.</p>`) + `
+    const id = "lv-email-" + origine + (compact ? "-barre" : "");
+    h += (boutons.length || compact ? "" : `<p class="lv-prix">En ebook à ${PRIX_EBOOK} dans les prochains jours, en livre papier à ${PRIX_BROCHE} en janvier.</p>`) + `
       <form class="lv-form" novalidate data-format="${format}">
         <label for="${id}">${libelle}</label>
         <div class="lv-ligne"><input type="email" id="${id}" name="email" required autocomplete="email" placeholder="votre@adresse.fr" maxlength="254"><button class="btn" type="submit">Me prévenir</button></div>
         <div class="lv-cf"></div>
         <p class="lv-msg" aria-live="polite"></p>
-        <p class="lv-note">Un seul e-mail, à la sortie, puis votre adresse est effacée. Elle ne part jamais avec vos réponses. <a href="/confidentialite/">Confidentialité</a></p>
+        <p class="lv-note">${compact ? "Un seul e-mail, à la sortie, puis votre adresse est effacée." : "Un seul e-mail, à la sortie, puis votre adresse est effacée. Elle ne part jamais avec vos réponses."} <a href="/confidentialite/">Confidentialité</a></p>
       </form>`;
     return h;
   }
@@ -124,7 +135,10 @@
       o.envoye = true; o.jeton = null;
       if (ETUDE_URL) { try { fetch(ETUDE_URL, { method: "POST", body: data, keepalive: true, mode: "no-cors", credentials: "omit" }).catch(() => {}); } catch (e) {} }
       ga("livre_alerte", { origine, format: f.dataset.format });
-      f.innerHTML = `<p class="lv-msg lv-ok" aria-live="polite">C'est noté. Vous recevrez un seul e-mail, le jour de la sortie${f.dataset.format === "broche" ? " du livre papier" : ""}.</p>`;
+      const ok = `<p class="lv-msg lv-ok" aria-live="polite">C'est noté. Vous recevrez un seul e-mail, le jour de la sortie${f.dataset.format === "broche" ? " du livre papier" : ""}.</p>`;
+      document.querySelectorAll(".lv-form").forEach(x => { if (x.closest("[data-livre-actions],.lv-barre") && boite.closest("[data-livre-actions],.lv-barre")) x.innerHTML = ok; });
+      f.innerHTML = ok;
+      document.dispatchEvent(new Event("livre-inscrit"));
     }
     f.addEventListener("submit", e => {
       e.preventDefault();
@@ -151,5 +165,31 @@
     const origine = boite.getAttribute("data-livre-actions") || "page";
     boite.innerHTML = `<div class="lv-actions">${html(origine)}</div>`;
     brancher(boite, origine);
+    if (boite.hasAttribute("data-livre-collant")) barre(boite, origine);
   });
+
+  // Page /livre/ (21/12/2026, demande de Charles) : la saisie de l'e-mail reste à portée de main. Une barre en bas de
+  // l'écran apparaît dès que le formulaire du haut est sorti de l'écran, et se retire au pied de page et après l'envoi.
+  function barre(haut, origine) {
+    if (!haut.querySelector(".lv-form") || !("IntersectionObserver" in window)) return;
+    const b = document.createElement("div");
+    b.className = "lv-barre"; b.setAttribute("role", "region"); b.setAttribute("aria-label", "Être prévenu de la sortie du livre");
+    b.innerHTML = `<div><div class="lv-actions">${html(origine, true)}</div></div>`;
+    document.body.appendChild(b);
+    brancher(b, origine);
+    const pied = document.querySelector("footer");
+    let hautVu = true, piedVu = false, fini = false, fige = false;
+    const maj = () => {
+      const montrer = !fini && (fige || (!hautVu && haut.getBoundingClientRect().top < 0 && !piedVu));
+      b.classList.toggle("visible", montrer);
+      b.inert = !montrer;
+    };
+    // Tant que le champ de la barre a le focus ou un texte, elle reste (le clavier du téléphone fait défiler la page).
+    b.addEventListener("focusin", () => { fige = true; maj(); });
+    b.addEventListener("focusout", () => { setTimeout(() => { const c = b.querySelector("input"); fige = !!(c && (c === document.activeElement || c.value.trim())); maj(); }, 0); });
+    new IntersectionObserver(e => { hautVu = e[0].isIntersecting; maj(); }).observe(haut);
+    if (pied) new IntersectionObserver(e => { piedVu = e[0].isIntersecting; maj(); }).observe(pied);
+    document.addEventListener("livre-inscrit", () => { setTimeout(() => { fini = true; fige = false; maj(); }, 2500); });
+    maj();
+  }
 })();

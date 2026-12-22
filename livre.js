@@ -168,7 +168,7 @@
     if (boite.hasAttribute("data-livre-collant")) barre(boite, origine);
   });
 
-  // Page /livre/ (21/12/2026, demande de Charles) : la saisie de l'e-mail reste à portée de main. Une barre en bas de
+  // Page /livre/ (21/12/2026) : la saisie de l'e-mail reste à portée de main. Une barre en bas de
   // l'écran apparaît dès que le formulaire du haut est sorti de l'écran, et se retire au pied de page et après l'envoi.
   function barre(haut, origine) {
     if (!haut.querySelector(".lv-form") || !("IntersectionObserver" in window)) return;

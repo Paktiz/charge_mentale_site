@@ -154,7 +154,8 @@
     return RE.test(c) ? c : "";
   }
   var C = code();
-  function lien(canal) { return ACCUEIL + "?utm_source=passer-le-mot&utm_medium=" + canal + (C ? "&pm=" + C : ""); }
+  // Lien court (22/12/2026) : le code personnel est la source, « amis » ou « qr » le support. Les anciens liens (?pm=) restent lus par le site.
+  function lien(canal) { var m = canal === "qr" || canal === "affiche" ? "qr" : "amis"; return ACCUEIL + (C ? "?utm_source=" + C + "&utm_medium=" + m : "?utm_source=passer-le-mot&utm_medium=" + m); }
   function mesure(action, canal) { try { localStorage.setItem("pm-lance", "1"); } catch (e) {} if (window.gtag && window.__ga) gtag("event", "passer_le_mot", { action: action, canal: canal || "" }); }
   function copier(texte, bouton, avant, apres, action, canal) {
     mesure(action, canal);

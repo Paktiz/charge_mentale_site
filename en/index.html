@@ -1798,7 +1798,7 @@ try { if (location.hash.length < 2 && (/[?&]app=1/.test(location.search) || matc
   <button class="btn" type="button" id="barre-envoyer" aria-haspopup="dialog">Share with my other half</button>
 </div></div>
 
-<script src="../catalogue-en.js?v=20261220a"></script>
+<script src="../catalogue-en.js?v=20261221a"></script>
 <script src="../reperes.js?v=20261221"></script>
 <script>
   // bouton collant « Faire le point » : visible dès que le formulaire est sorti de l'écran par le haut
@@ -2063,10 +2063,14 @@ document.addEventListener("click", e => {
     const vh = v => v === null || v === undefined ? "" : v, pro = vh(S.proA) === "" && vh(S.proB) === "" ? (S.proNR ? "nr" : "") : vh(S.proA) + "_" + vh(S.proB);   // « nr » : préfère ne pas répondre (18/12/2026)
     // numéro de foyer (30/10/2026) : champ 13, 32 caractères hexadécimaux tirés au hasard, relie les passages d'un même foyer dans l'étude
     // suivi médical d'un enfant (09/11/2026) : champ 14, « 1 » si la case est cochée ; jamais repris dans la copie de l'étude
-    return ["8", esc(S.nomA), esc(S.nomB), S.enfants, S.ecran, rep, regl, ajouts, S.animaux ? 1 : 0, genres, partages, rev, pro, S.foyer || "", S.suivi ? 1 : "", S.recompo ? [S.recompo.aN, S.recompo.aP, S.recompo.bN, S.recompo.bP, S.recompo.cN].join("") : "", S.cmp ? S.cmp.par + S.cmp.rep + (S.cmp.etat ? "." + S.cmp.etat + S.cmp.repB : "") : "", S.presence ? esc(S.presence) : "", S.ageP, S.midi, S.effort].join("~").replace(/~+$/, "");   // 17 : heures de simple présence auprès des enfants par semaine (13/11/2026)
+    return ["9", esc(S.nomA), esc(S.nomB), S.enfants, S.ecran, rep, regl, ajouts, S.animaux ? 1 : 0, genres, partages, rev, pro, S.foyer || "", S.suivi ? 1 : "", S.recompo ? [S.recompo.aN, S.recompo.aP, S.recompo.bN, S.recompo.bP, S.recompo.cN].join("") : "", S.cmp ? S.cmp.par + S.cmp.rep + (S.cmp.etat ? "." + S.cmp.etat + S.cmp.repB : "") : "", S.presence ? esc(S.presence) : "", S.ageP, S.midi, S.effort].join("~").replace(/~+$/, "");   // 17 : heures de simple présence auprès des enfants par semaine (13/11/2026)
   }
+  // Format 9 (21/12/2026) : même lien, nouvelles durées par défaut des enfants (DREES, Études et Résultats 841). Le lien ne
+  // contient que les durées modifiées : un lien antérieur se lit donc avec les valeurs d'avant, son résultat ne bouge pas.
   function decode2(h, ordre) {
     const f = h.split("~"), s = fresh();
+    const avant = { "matin": [1, "jour", 30], "trajets": [1, "jour", 15], "recuperer": [1, "jour", 15], "gouter-devoirs": [1, "jour", 30], "garde": [1, "semaine", 180] };
+    if (+f[0] < 9) for (const [id, [n, p, d]] of Object.entries(avant)) if (s.t[id]) Object.assign(s.t[id], { n, p, d });
     s.nomA = unesc(f[1] || ""); s.nomB = unesc(f[2] || ""); s.enfants = +f[3] || 0; s.ecran = +f[4] || 1;
     s.animaux = f[8] === undefined ? 1 : (+f[8] || 0);   // anciens liens sans le champ : la famille Animaux restait visible
     const g = f[9];   // genres, ajoutés le 22/09/2026 : un lien antérieur n'a pas le champ et se lit avec un genre vide
@@ -2105,7 +2109,7 @@ document.addEventListener("click", e => {
   function load() {
     try {
       const h = location.hash.slice(1); if (!h) return null;
-      if (h.startsWith("8~")) return decode2(h, ordreLien());
+      if (h.startsWith("9~") || h.startsWith("8~")) return decode2(h, ordreLien());
       if (h.startsWith("7~")) return v7Liste(decode2(h, ORDRE_V7));
       if (h.startsWith("6~")) return decode2(h, ORDRE_V6);
       if (h.startsWith("5~")) return decode2(h, ORDRE_V5);
@@ -3586,12 +3590,12 @@ td.o{text-align:center;font-size:16px}td.o.a{color:#1F6F6B}td.o.b{color:#645195}
   // bouge pas : on ne remplace que la valeur préremplie précédente.
   // Simple présence jamais préremplie (13/11/2026) : l'ATUS en mesure environ 35 h par semaine et par adulte, un chiffre
   // qu'on n'impose pas ; chacun la saisit s'il le souhaite.
-  const GARDE_AGE = { "": { att: 3, pres: 0 }, "0": { att: 15, pres: 0 }, "3": { att: 8, pres: 0 }, "6": { att: 3, pres: 0 }, "11": { att: 0, pres: 0 } };
+  const GARDE_AGE = { "": { att: 1, avant: 3, pres: 0 }, "0": { att: 8, avant: 15, pres: 0 }, "3": { att: 4, avant: 8, pres: 0 }, "6": { att: 1, avant: 3, pres: 0 }, "11": { att: 0, avant: 0, pres: 0 } };   // avant : valeurs préremplies jusqu'au 21/12/2026, reconnues dans un ancien lien
   const iAge = document.getElementById("agePetit"), boxAge = document.getElementById("ageBox");
   iAge.value = S.ageP || "";
   iAge.addEventListener("change", () => {
     const av = GARDE_AGE[S.ageP || ""], ap = GARDE_AGE[iAge.value] || GARDE_AGE[""], st = S.t.garde;
-    if (st && Math.abs(st.n * st.d / 60 * 7 / J[st.p] - av.att) < .01) { st.n = 1; st.p = "semaine"; st.d = ap.att * 60; }
+    if (st && [av.att, av.avant].some(v => Math.abs(st.n * st.d / 60 * 7 / J[st.p] - v) < .01)) { st.n = 1; st.p = "semaine"; st.d = ap.att * 60; }
     if ((S.presence || 0) === av.pres) S.presence = ap.pres;
     S.ageP = iAge.value; update();
     if (window.__ga) gtag("event", "age_plus_jeune", { tranche: S.ageP || "vide" });

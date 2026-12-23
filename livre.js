@@ -15,7 +15,7 @@
    <div data-livre-actions="page"></div>    actions seules (boutons et alerte), pour la page /livre/ */
 (function () {
   "use strict";
-  const EBOOK = "";
+  const EBOOK = "https://www.amazon.fr/dp/B0HXGS1F9L";   // en vente depuis le 23/12/2026
   const BROCHE = "";
   const PRIX_EBOOK = "6,99&nbsp;€", PRIX_BROCHE = "14,90&nbsp;€";
   const ETUDE_URL = "https://script.google.com/macros/s/AKfycbyk8TDF1GhBwTm6lantMqRlig0cPWCFl3j2yC4ow_5Qknlxvd0Jmf-F_4dTEJqneFlJ/exec";

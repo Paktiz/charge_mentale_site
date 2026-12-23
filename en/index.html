@@ -111,7 +111,7 @@ try { if (location.hash.length < 2 && (/[?&]app=1/.test(location.search) || matc
         { "@type": "Question", "name": "Are my answers sent anywhere?", "acceptedAnswer": { "@type": "Answer", "text": "An anonymised copy, yes, and you are told before the result. Everything is calculated in your browser, with no sign-up: your answers are encoded in the page address. To show the result, the site keeps an anonymised copy for a study on how domestic work is shared: no names, no address, no email, no IP address. That is the trade-off for a free tool with no sign-up." } },
         { "@type": "Question", "name": "How long does it take, and how many people?", "acceptedAnswer": { "@type": "Answer", "text": "About ten minutes, together. You enter two first names, in no particular order and with no roles, each person's gender, who is filling in, and the number of children. Tasks go from the most frequent to the rarest, with the house, outdoors and vehicles at the end of the list; durations can be fine-tuned afterwards, below the result." } },
         { "@type": "Question", "name": "Is this mental load test reliable?", "acceptedAnswer": { "@type": "Answer", "text": "It is a starting point for a conversation, not a diagnosis or a score. The default times come from the French national time-use survey (INSEE) and can be adjusted task by task; the task list follows the INSEE classification and the Fair Play card game. The method is set out on the Method page (in French)." } },
-        { "@type": "Question", "name": "Can we each answer separately?", "acceptedAnswer": { "@type": "Answer", "text": "Yes. Whoever fills it in first sends a link to the other, who answers without seeing the first answers; the result then shows both views side by side." } },
+        { "@type": "Question", "name": "Can we each answer separately?", "acceptedAnswer": { "@type": "Answer", "text": "Yes. Whoever fills it in first sends a link to the other, who answers without seeing the first answers; the result then shows both views side by side. If you have each already answered on your own phone, open the link to the other person's results: the site offers to bring the two together." } },
         { "@type": "Question", "name": "Can you take stock from ChatGPT or Claude?", "acceptedAnswer": { "@type": "Answer", "text": "Yes. Who thinks of it? also exists as an MCP server, in English and French, which you add as a connector in an assistant (Claude, ChatGPT, VS Code…) with the address https://quiypense-mcp.quiypense-mcp.workers.dev/mcp. The assistant shows the questionnaire in the conversation (or asks the same questions as the site) and gives the same result; first names stay in the conversation and are never passed on. The anonymised copy for the study is announced before the result, as here." } }
       ]
     }
@@ -250,6 +250,17 @@ try { if (location.hash.length < 2 && (/[?&]app=1/.test(location.search) || matc
   .envoi[hidden] { display: none; }
   .cmp { margin: 0 0 2rem; padding: 1.3rem 1.4rem; background: var(--paper); border: 1px solid var(--line); border-radius: 12px; }
   .cmp h3 { font-family: var(--serif); font-weight: 500; font-size: 1.5rem; margin: 0 0 .3rem; }
+  .reunir[hidden] { display: none; }
+  .reunir fieldset { border: 0; padding: 0; margin: 1rem 0; }
+  .reunir input[type=radio] { accent-color: var(--ink); }
+  .reunir legend, .reunir label[for] { display: block; padding: 0; font-weight: 600; margin-bottom: .4rem; }
+  .reunir .choix { display: flex; flex-wrap: wrap; gap: .5rem; }
+  .reunir .choix label { display: inline-flex; align-items: center; gap: .5rem; min-height: 44px; padding: .4rem 1rem; border: 1.5px solid var(--border); border-radius: 999px; cursor: pointer; }
+  .reunir input[type=text] { display: block; width: 100%; font: inherit; font-size: 16px; padding: .6rem .8rem; border: 1.5px solid var(--border); border-radius: var(--r); background: var(--bg); color: var(--ink); margin-bottom: 1rem; }
+  .reunir .actions { display: flex; flex-wrap: wrap; gap: .6rem 1.2rem; align-items: center; }
+  .reunir .actions .discret { font: inherit; font-size: .92rem; min-height: 44px; color: var(--ink); background: none; border: 0; padding: 0; cursor: pointer; text-decoration: underline; text-underline-offset: 3px; }
+  .reunir .erreur { color: var(--alerte); margin: .8rem 0 0; }
+  .reunir .erreur:empty { display: none; }
   .cmp > p { margin: 0 0 1rem; color: var(--muted); }
   .cmp-bloc { margin: 1rem 0; }
   .cmp-bloc h4 { margin: 0 0 .4rem; font-size: .95rem; }
@@ -1491,7 +1502,7 @@ try { if (location.hash.length < 2 && (/[?&]app=1/.test(location.search) || matc
       <details><summary>Are my answers sent anywhere?</summary><p>An anonymised copy, yes, and you are told before the result. Everything is calculated in your browser and there is no sign-up: your answers are encoded in the page address, which is the link you share. To show the result, the site keeps an anonymised copy for a study on how domestic work is shared: no names, no address, no email, no IP address, nothing that could lead back to you. That is the trade-off for a free tool with no sign-up. Fonts are hosted with the site. Audience measurement (Google Analytics) counts visits, only if you accept it in the banner, and never receives your answers.</p></details>
       <details><summary>How long does it take, and how many people?</summary><p>About ten minutes, together. You enter two first names, in no particular order and with no roles, each person's gender, who is filling in, and the number of children. Tasks go from the most frequent to the rarest, with the house, outdoors and vehicles at the end of the list; durations can be fine-tuned afterwards, below the result.</p></details>
       <details><summary>Is this mental load test reliable?</summary><p>It is a starting point for a conversation, not a diagnosis or a score. The default times come from the French national time-use survey (INSEE) and can be adjusted task by task; the task list follows the INSEE classification and the Fair Play card game. The method is set out on the <a href="/methode/" data-lien="faq-methode">Method page (in French)</a>.</p></details>
-      <details><summary>Can we each answer separately?</summary><p>Yes. Whoever fills it in first sends a link to the other, who answers without seeing the first answers; the result then shows both views side by side.</p></details>
+      <details><summary>Can we each answer separately?</summary><p>Yes. Whoever fills it in first sends a link to the other, who answers without seeing the first answers; the result then shows both views side by side. If you have each already answered on your own phone, open the link to the other person's results: the site offers to bring the two together.</p></details>
       <details><summary>Can you take stock from ChatGPT or Claude?</summary><p>Yes. Who thinks of it? also exists as an MCP server, in English and French, which you add as a connector in an assistant (Claude, ChatGPT, VS Code…) with the address <code>https://quiypense-mcp.quiypense-mcp.workers.dev/mcp</code>. The assistant shows the questionnaire in the conversation (or asks the same questions as the site) and gives the same result; first names stay in the conversation and are never passed on. The anonymised copy for the study is announced before the result, as here.</p></details>
     </section>
 
@@ -1538,6 +1549,7 @@ try { if (location.hash.length < 2 && (/[?&]app=1/.test(location.search) || matc
       <div class="res-tete">
       <h2 id="sec-resultat">Your split</h2>
       <div class="vue-recompo" id="vueRecompo" hidden></div>
+      <div class="cmp reunir" id="reunir" role="region" aria-labelledby="reunir-titre" hidden></div>
       <div class="cmp" id="cmp" hidden></div>
       <p class="verdict" id="verdict"></p>
       <div class="parts" id="parts"></div>
@@ -1970,6 +1982,33 @@ document.addEventListener("click", e => {
       effacer() { try { localStorage.removeItem(CLE); } catch (e) {} }
     };
   })();
+  // « Réunir vos deux regards » (23/12/2026) : les deux ont fait le point en même temps, chacun sur son téléphone, sans
+  // invitation. L'appareil garde le résultat né ici (numéro de foyer tiré sur cet appareil), à part du dernier résultat
+  // affiché : quand le lien de l'autre s'ouvre, on propose de réunir les deux au lieu de remplacer le premier.
+  const MIEN = (() => {
+    const CLE = "mon-resultat:" + location.pathname;
+    const lire = () => { try { const v = JSON.parse(localStorage.getItem(CLE) || "null"); return v && v.h && v.foyer ? v : null; } catch (e) { return null; } };
+    const ecrire = v => { try { localStorage.setItem(CLE, JSON.stringify(v)); } catch (e) {} };
+    return {
+      lire,
+      creer() { let q = ""; try { q = sessionStorage.getItem("saisie") || ""; } catch (e) {} ecrire({ foyer: S.foyer, q, h: encode(), t: Date.now() }); },
+      garder() { const v = lire(); if (v && v.foyer === S.foyer && !S.cmp && S.ecran === 3) ecrire(Object.assign(v, { h: encode(), t: Date.now() })); },
+      ailleurs: s => { const v = lire(); return v && s && s.ecran === 3 && s.foyer && s.foyer !== v.foyer && !s.cmp ? v : null; },   // s : un autre résultat que celui né ici
+      effacer() { try { localStorage.removeItem(CLE); } catch (e) {} }
+    };
+  })();
+  const simple = x => String(x || "").trim().toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "");
+  // Chacun s'est sans doute mis en premier : true si l'autre résultat range les deux personnes dans l'ordre inverse,
+  // false si c'est le même ordre, null si ni les prénoms ni les genres ne le disent.
+  function ordreInverse(s, o) {
+    const a = simple(s.nomA), b = simple(s.nomB), c = simple(o.nomA), d = simple(o.nomB);
+    if (a !== b && c !== d) { const droit = (a === c) + (b === d), inv = (a === d) + (b === c); if (droit !== inv) return inv > droit; }
+    const g = s.genreA + s.genreB, h = o.genreA + o.genreB;
+    return /^(fh|hf)$/.test(g) && /^(fh|hf)$/.test(h) ? g !== h : null;
+  }
+  const memeCouple = (s, o) => { const l = [simple(s.nomA), simple(s.nomB)]; return l.includes(simple(o.nomA)) || l.includes(simple(o.nomB)); };
+  // Le résultat gardé ici, si la page affiche celui de l'autre et qu'au moins un prénom est commun (sinon, celui d'amis).
+  function aReunir(s) { const v = MIEN.ailleurs(s), m = v && v.q !== "2" && decoder(v.h); return m && memeCouple(m, s) ? { s: m, q: v.q } : null; }
   (function invitation() {
     const par = new URLSearchParams(location.search).get("comparer");
     if (!/^[ab]$/.test(par || "") || !location.hash || S.cmp) return;
@@ -1984,6 +2023,12 @@ document.addEventListener("click", e => {
         return;
       }
       history.replaceState(null, "", location.pathname + location.search + "#" + src); S = load() || fresh();
+    }
+    // A déjà fait le point de son côté (23/12/2026) : on propose de réunir, sans tout redemander. « &refaire=1 » passe outre.
+    if (!/[?&]refaire=1/.test(location.search) && aReunir(S)) {
+      window.__reunirRefaire = location.pathname + "?comparer=" + par + "&refaire=1#" + src;
+      history.replaceState(null, "", location.pathname + "#" + src);
+      return;
     }
     const rep = ordreLien().map(id => lettre(S.t[id] || {})).join("").replace(/0+$/, "");
     for (const t of catTasks()) Object.assign(S.t[t.id], { fait: null, pense: null, pf: undefined, pp: undefined });
@@ -2032,7 +2077,7 @@ document.addEventListener("click", e => {
   const dernier = (() => {
     const CLE = "resultat:" + location.pathname;
     return {
-      garder() { try { localStorage.setItem(CLE, JSON.stringify({ h: encode(), t: Date.now() })); } catch (e) {} },
+      garder() { MIEN.garder(); if (MIEN.ailleurs(S)) return; try { localStorage.setItem(CLE, JSON.stringify({ h: encode(), t: Date.now() })); } catch (e) {} },   // le résultat d'un autre ne remplace pas le sien (23/12/2026)
       effacer() { try { localStorage.removeItem(CLE); } catch (e) {} }
     };
   })();
@@ -2119,9 +2164,17 @@ document.addEventListener("click", e => {
     const pp = c.pense ? c.pp : c.pf; if (pp !== undefined) { l.pf = pp; l.pp = pp; }
     return s;
   }
-  function load() {
+  function load() { return decoder(location.hash.slice(1)); }
+  // Un lien vient d'ailleurs, et ses prénoms ou tâches ajoutées finissent dans la page : ni balise ni guillemet n'en sort (23/12/2026).
+  function decoder(h) { return sansBalise(decoderBrut(h)); }
+  function sansBalise(x) {
+    if (typeof x === "string") return x.replace(/[<>"`]/g, "");
+    if (x && typeof x === "object") for (const k of Object.keys(x)) x[k] = sansBalise(x[k]);
+    return x;
+  }
+  function decoderBrut(h) {
     try {
-      const h = location.hash.slice(1); if (!h) return null;
+      if (!h) return null;
       if (h.startsWith("9~") || h.startsWith("8~")) return decode2(h, ordreLien());
       if (h.startsWith("7~")) return v7Liste(decode2(h, ORDRE_V7));
       if (h.startsWith("6~")) return decode2(h, ORDRE_V6);
@@ -2210,7 +2263,7 @@ document.addEventListener("click", e => {
   // dans le lien. Il ne dit rien du foyer ; la copie de l'étude l'envoie et la feuille n'en garde que l'empreinte.
   function numeroFoyer() {
     if (S.foyer) return;
-    try { S.foyer = Array.from(crypto.getRandomValues(new Uint8Array(16)), x => x.toString(16).padStart(2, "0")).join(""); } catch (e) {}
+    try { S.foyer = Array.from(crypto.getRandomValues(new Uint8Array(16)), x => x.toString(16).padStart(2, "0")).join(""); if (!S.cmp) MIEN.creer(); } catch (e) {}
   }
   function show(n) {
     S.ecran = n; M.ecran(n);
@@ -2937,21 +2990,25 @@ td.o{text-align:center;font-size:16px}td.o.a{color:#1F6F6B}td.o.b{color:#645195}
   }
   function suiteAction(origine) {
     const e = suiteEtat(), pas = e.pas === 3 && !e.possible ? 4 : e.pas;
+    if (pas === 2 && !e.renvoyer && reunirProposer()) { document.getElementById("reunir").scrollIntoView({ block: "center" }); reunirFaire(); return; }
     pfGa("suite_clic", { origine: origine + "-" + (pas === 2 ? (e.renvoyer ? "renvoyer" : "inviter") : pas === 3 ? "repartir" : "sauvegarder") });
     if (pas === 2 && e.renvoyer) suiteRenvoyer(e, origine); else if (pas === 2) suiteInviter(e, origine); else if (pas === 3) { pfGa("preferences_ouvert"); pfOuvrir(); } else document.getElementById("sauver").click();
   }
   function renderSuite() {
     const box = document.getElementById("suite"); if (!box) return;
     suiteRanger();
-    const e = suiteEtat(), pas = e.pas === 3 && !e.possible ? 4 : e.pas;
+    renderReunir();
+    const e = suiteEtat(), pas = e.pas === 3 && !e.possible ? 4 : e.pas, reunir = pas === 2 && !e.renvoyer && reunirProposer();
     const coche = `<svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="M3 8.5l3.2 3.2L13 5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
     const li = (n, titre, corps) => `<li class="${n < pas ? "fait" : n === pas ? "courant" : "avenir"}"${n === pas ? ' aria-current="step"' : ""}><span class="st-n">${n < pas ? coche : n}</span><div><strong>${titre}</strong>${corps}</div></li>`;
     let html = `<h2 class="sec-titre" id="suite-titre">What next?</h2><ol class="st">` + li(1, "You've taken stock", "");
     const mot = suiteMot; suiteMot = "";
-    html += pas === 2 && e.renvoyer
+    html += reunir
+      ? li(2, "Your two views", `<p>You have each answered separately: bring your two results together to compare them.</p><button class="btn" type="button" data-suite="action">Bring your two views together</button>`)
+      : pas === 2 && e.renvoyer
       ? li(2, "Your two views are together", `<p>${e.autre} hasn't seen them yet: they are only on this device. Send them over, that's where the conversation starts.</p><button class="btn" type="button" data-suite="action">Send our two views to ${e.autre}</button><p class="ok" id="suite-ok" hidden></p><p class="st-alt">${e.autre} is with you? <button type="button" data-suite="ensemble">Go to the next step</button></p>`)
       : pas === 2
-      ? li(2, `${e.autre}'s view`, `<p>Each of us sees first what we do ourselves. ${e.autre} answers on their own, without seeing your answers, and you compare your two views.</p><button class="btn" type="button" data-suite="action">Invite ${e.autre} to answer</button><p class="ok" id="suite-ok" hidden></p><p class="st-alt">${e.autre} is with you? <button type="button" data-suite="ensemble">Go to the next step</button></p><p class="st-oser">Don't dare bring it up with ${e.autre}? <a href="../en-parler/" data-lien="oser-resultat" target="_blank" rel="noopener" hreflang="fr">Our advice (in French)<span class="sr"> (new tab)</span></a></p>`)
+      ? li(2, `${e.autre}'s view`, `<p>Each of us sees first what we do ourselves. ${e.autre} answers on their own, without seeing your answers, and you compare your two views.</p><button class="btn" type="button" data-suite="action">Invite ${e.autre} to answer</button><p class="ok" id="suite-ok" hidden></p><p class="st-alt">${e.autre} is with you? <button type="button" data-suite="ensemble">Go to the next step</button></p><p class="st-alt">${e.autre} has already answered separately? <button type="button" data-suite="reunir">Bring your two results together</button></p><p class="st-oser">Don't dare bring it up with ${e.autre}? <a href="../en-parler/" data-lien="oser-resultat" target="_blank" rel="noopener" hreflang="fr">Our advice (in French)<span class="sr"> (new tab)</span></a></p>`)
       : li(2, S.cmp ? "Your two views are together" : "You answered together", mot ? `<p class="ok">${mot}</p>` : "");
     if (e.possible) html += pas === 3
       ? li(3, "Share things out differently", `<p>Each of you says what weighs on you, without the other seeing. The site suggests a split where nobody picks up what they dislike. Two minutes each.</p><button class="btn" type="button" data-suite="action">Start</button>`)
@@ -2962,6 +3019,7 @@ td.o{text-align:center;font-size:16px}td.o.a{color:#1F6F6B}td.o.b{color:#645195}
     if (!e.possible) box.querySelectorAll(".st > li").forEach((l, i) => { const s = l.querySelector(".st-n"); if (i === 2 && !l.classList.contains("fait")) s.textContent = 3; });
     const barre = document.getElementById("barre-envoyer"), txt = document.querySelector("#barre-partage .texte");
     barre.dataset.mode = "suite";
+    if (reunir) { barre.textContent = "Bring together"; txt.textContent = "You have each answered separately."; return; }
     barre.textContent = pas === 2 ? (e.renvoyer ? `Send to ${e.autre}` : `Invite ${e.autre}`) : pas === 3 ? "Start" : "Save";
     txt.textContent = pas === 2 ? (e.renvoyer ? "Your two views are ready." : `And in ${e.autre}'s view?`) : pas === 3 ? "What if you shared things out differently?" : "Keep these results.";
   }
@@ -2996,6 +3054,7 @@ td.o{text-align:center;font-size:16px}td.o.a{color:#1F6F6B}td.o.b{color:#645195}
       if (b.dataset.suite === "action") suiteAction("carte");
       else if (b.dataset.suite === "agenda") { pfGa("suite_clic", { origine: "carte-agenda" }); agenda(); }
       else if (b.dataset.suite === "ensemble") { pfGa("suite_clic", { origine: "carte-ensemble" }); PF.ensemble = true; renderSuite(); }
+      else if (b.dataset.suite === "reunir") { pfGa("suite_clic", { origine: "carte-reunir" }); reunirColler(suiteEtat().autre); }
       else if (b.dataset.suite === "revoir") { pfGa("suite_clic", { origine: "carte-revoir" }); pfOuvrir(); }
     });
     document.getElementById("barre-envoyer").addEventListener("click", e => { if (e.currentTarget.dataset.mode === "suite") { e.stopImmediatePropagation(); suiteAction("barre"); } }, true);
@@ -3048,6 +3107,7 @@ td.o{text-align:center;font-size:16px}td.o.a{color:#1F6F6B}td.o.b{color:#645195}
     let qui = ""; try { qui = sessionStorage.getItem("saisie") || ""; } catch (e) {}
     if (!S.cmp) {
       box.hidden = true;
+      if (reunirProposer()) { inv.hidden = true; envoiBloc.hidden = true; return; }   // les deux ont répondu : la barre garde « Réunir » (renderSuite)
       if (qui === "2") { inv.hidden = true; actionEnvoi(); return; }   // rempli à deux : rien à comparer
       const moi = qui === "b" ? "b" : "a", autre = moi === "a" ? nomB() : nomA();
       inv.hidden = false;
@@ -3101,6 +3161,84 @@ td.o{text-align:center;font-size:16px}td.o.a{color:#1F6F6B}td.o.b{color:#645195}
       PAP.mode = "un"; PAP.i = 0; save(); show(2);
     });
   }
+
+  /* ---------- réunir deux résultats faits chacun de son côté, sans invitation (23/12/2026) ----------
+     Un lien de résultat porte toutes les réponses : les deux suffisent, rien ne passe par un serveur. Le résultat né sur
+     cet appareil reste la base (foyer, durées) ; les réponses de l'autre viennent en regard, remises dans le même ordre. */
+  let REU = null, reunirVu = false;   // REU : { moi, autre, src, q, colle } en cours ; reunirVu : proposition refusée
+  const sur = x => String(x).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/"/g, "&quot;");
+  function reunirProposer() {
+    if (reunirVu || S.ecran !== 3) return false;
+    const m = aReunir(S); if (!m) return false;
+    if (!REU) { REU = { moi: m.s, autre: S, src: encode(), q: m.q, colle: false }; pfGa("reunir_propose", { origine: window.__reunirRefaire ? "invitation" : "resultat" }); }
+    return true;
+  }
+  // Les questions que les prénoms et les genres ne tranchent pas : qui a répondu ici, et qui est qui dans l'autre résultat.
+  function reunirQuestions() {
+    const { moi, autre, q } = REU, noms = s => [s.nomA.trim() || "Name 1", s.nomB.trim() || "Name 2"], n = noms(moi), o = noms(autre);
+    const radio = (nom, val, lib) => `<label><input type="radio" name="${nom}" value="${val}"> ${sur(lib)}</label>`;
+    return (/^[ab]$/.test(q) ? "" : `<fieldset><legend>Who answered on this device?</legend><div class="choix">${radio("reu-qui", "a", n[0])}${radio("reu-qui", "b", n[1])}</div></fieldset>`)
+      + (ordreInverse(moi, autre) !== null ? "" : `<fieldset><legend>In the other results, who is ${sur(n[0])}?</legend><div class="choix">${radio("reu-ordre", "0", o[0] + (o[0] === o[1] ? " (listed first)" : ""))}${radio("reu-ordre", "1", o[1] + (o[0] === o[1] ? " (listed second)" : ""))}</div></fieldset>`);
+  }
+  function renderReunir() {
+    const box = document.getElementById("reunir");
+    if (!reunirProposer()) { if (!REU) box.hidden = true; return; }
+    if (box.dataset.pret === "auto") return;
+    box.dataset.pret = "auto"; box.hidden = false;
+    const { moi, q } = REU, autre = q === "a" ? moi.nomB : q === "b" ? moi.nomA : "";
+    box.innerHTML = `<h3 id="reunir-titre">You have answered on your side too</h3>
+      <p>${autre ? `These are ${sur(autre)}'s results. Yours are kept on this device.` : "These are not your own results, which are kept on this device."} Bring them together to see your two views side by side.</p>
+      ${reunirQuestions()}<div class="actions"><button class="btn" type="button" data-reunir="go">Bring your two views together</button>
+      ${window.__reunirRefaire ? `<button class="discret" type="button" data-reunir="refaire">Answer again</button>` : `<button class="discret" type="button" data-reunir="non">Just see these results</button>`}</div><p class="erreur" role="alert"></p>`;
+  }
+  // Ouvert à la main depuis « Le regard de l'autre » : on colle le lien (ou tout le message) reçu.
+  function reunirColler(autre) {
+    const box = document.getElementById("reunir"); box.dataset.pret = "colle"; box.hidden = false; REU = null;
+    box.innerHTML = `<h3 id="reunir-titre">Bring your two results together</h3>
+      <p>Ask ${sur(autre)} for the link to their results (“Save” button), then paste it here, or paste the whole message.</p>
+      <label for="reunir-lien">${sur(autre)}'s link</label><input type="text" id="reunir-lien" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="https://quiypense.org/en/#…">
+      <div id="reunir-questions"></div><div class="actions"><button class="btn" type="button" data-reunir="go">Bring your two views together</button><button class="discret" type="button" data-reunir="fermer">Cancel</button></div><p class="erreur" role="alert"></p>`;
+    box.scrollIntoView({ block: "center" }); const c = document.getElementById("reunir-lien"); c.focus();
+    c.addEventListener("input", () => { box.querySelector(".erreur").textContent = ""; document.getElementById("reunir-questions").innerHTML = ""; REU = null; });
+  }
+  function reunirLire(texte) {   // rend un message d'erreur, ou remplit REU
+    const m = /#(\S+)/.exec(texte), src = m && m[1].replace(/%7E/gi, "~"), o = src && decoder(src);
+    if (!o || !Object.values(o.t).some(x => x.fait)) return "This link has no results in it. Copy it from the results page, with the “Save” button.";
+    if (o.cmp) return "This link already brings two views together: just open it.";
+    if (o.foyer && o.foyer === S.foyer) return "This is the link to the results shown here. You need the other person's.";
+    let q = ""; const v = MIEN.lire(); if (v && v.foyer === S.foyer) q = v.q; else { try { q = sessionStorage.getItem("saisie") || ""; } catch (e) {} }
+    REU = { moi: S, autre: o, src, q, colle: true };
+    return "";
+  }
+  function reunirFaire() {
+    const box = document.getElementById("reunir"), err = box.querySelector(".erreur"), coche = n => (box.querySelector(`input[name="${n}"]:checked`) || {}).value;
+    if (box.dataset.pret === "colle" && !REU) {
+      const e = reunirLire(document.getElementById("reunir-lien").value); if (e) { err.textContent = e; return; }
+      const qs = reunirQuestions(); if (qs) { document.getElementById("reunir-questions").innerHTML = qs; box.querySelector("fieldset input").focus(); return; }
+    }
+    const { moi, autre, src, q, colle } = REU, qui = /^[ab]$/.test(q) ? q : coche("reu-qui"), sens = ordreInverse(moi, autre), inv = sens === null ? coche("reu-ordre") : sens ? "1" : "0";
+    if (!qui || inv === undefined) { err.textContent = "One answer is missing just above."; return; }
+    const tourne = k => inv !== "1" ? k : k === "a" ? "b" : k === "b" ? "a" : k;
+    const rep = lettresDe(Object.fromEntries(Object.entries(autre.t).map(([id, st]) => [id, { fait: tourne(st.fait), pense: tourne(st.pense) }])));
+    // Un seul numéro de foyer pour les deux, le même quel que soit le téléphone où l'on réunit.
+    const deux = [moi.foyer, autre.foyer].filter(Boolean).sort(), page = S;
+    S = { ...moi, ecran: 3, foyer: deux[0] || "", cmp: { par: qui === "a" ? "b" : "a", rep, etat: "", repB: "" } };
+    INV.ouvrir(src);   // la suite devient « Envoyer nos deux regards », comme après une invitation
+    const h = encode(); S = page;
+    etude.rattacher(deux);
+    pfGa("reunir_fait", { origine: colle ? "colle" : window.__reunirRefaire ? "invitation" : "resultat" });
+    try { sessionStorage.setItem("saisie", qui); } catch (e) {}
+    garde = true;   // on recharge la page, ce n'est pas une sortie : pas d'avertissement du navigateur
+    history.replaceState(null, "", location.pathname + "#" + h); location.reload();
+  }
+  document.getElementById("reunir").addEventListener("change", e => { const er = e.currentTarget.querySelector(".erreur"); if (er) er.textContent = ""; });
+  document.getElementById("reunir").addEventListener("click", e => {
+    const b = e.target.closest("[data-reunir]"); if (!b) return;
+    const act = b.dataset.reunir, box = document.getElementById("reunir");
+    if (act === "go") reunirFaire();
+    else if (act === "refaire") { garde = true; pfGa("reunir_refuse", { choix: "refaire" }); location.href = window.__reunirRefaire; }
+    else { if (act === "non") { reunirVu = true; pfGa("reunir_refuse", { choix: "voir" }); } REU = null; box.hidden = true; box.dataset.pret = ""; renderSuite(); }
+  });
 
   /* ---------- écran 3 ---------- */
   // Total avec le travail payé (demande du 10/11/2026) : sous le temps à faire, dès le premier affichage, maison par
@@ -3729,7 +3867,7 @@ td.o{text-align:center;font-size:16px}td.o.a{color:#1F6F6B}td.o.b{color:#645195}
   document.getElementById("reset").addEventListener("click", (e) => {
     e.preventDefault();
     if (!confirm("Clear everything and start again?")) return;
-    S = fresh(); iA.value = iB.value = ""; iE.value = "0"; iAn.value = "0"; location.hash = ""; reprise.effacer(); dernier.effacer(); INV.effacer(); show(1);
+    S = fresh(); iA.value = iB.value = ""; iE.value = "0"; iAn.value = "0"; location.hash = ""; reprise.effacer(); dernier.effacer(); MIEN.effacer(); INV.effacer(); show(1);
   });
 
   // Reprise dans l'onglet (27/11/2026) : une page rouverte sur l'étape 2 repart de la première tâche sans réponse, pas de la première.
@@ -4042,6 +4180,12 @@ td.o{text-align:center;font-size:16px}td.o.a{color:#1F6F6B}td.o.b{color:#645195}
     document.getElementById("etude-retour").addEventListener("click", () => fermerModale(m));
     document.addEventListener("keydown", e => { if (e.key === "Escape" && !m.hidden) fermerModale(m); });   // échap : on referme, on reste sur la liste
     return {
+      // Deux résultats réunis (23/12/2026) : l'étude les compte comme un seul foyer. Seuls partent les deux numéros tirés au
+      // hasard ; connaître les deux, c'est avoir les deux liens, donc pas d'anti-robot à repasser.
+      rattacher(deux) {
+        if (!ETUDE_URL || deux.length !== 2 || deux[0] === deux[1]) return;
+        try { fetch(ETUDE_URL, { method: "POST", body: new URLSearchParams({ type: "lien", foyer: deux[0], autre: deux[1] }), keepalive: true, mode: "no-cors", credentials: "omit" }).catch(() => {}); } catch (e) {}
+      },
       maj,   // la réponse à « Comment avez-vous connu ? » part tout de suite, sans attendre que la page se ferme
       dejaPasse: () => passe,   // accepté dans cet onglet, envoi fait ou impossible : on ne redemande pas
       // Version commune (11/11/2026) : un nouveau résultat, donc une nouvelle copie, sous le même numéro de foyer. La copie de

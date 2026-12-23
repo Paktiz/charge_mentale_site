@@ -34,7 +34,11 @@
   ") : qui ===",
   "${qui(PF.place[x.t.id])}",
   "${x(nomB())}, ${jour}",
-  "!!S.cmp || qui ==="
+  "!!S.cmp || qui ===",
+  "reu-qui",
+  "radio(\"reu-qui\",",
+  "cmp: { par: qui ===",
+  ", autre: deux[1] }"
  ],
  "remplacements": [
   [
@@ -1734,16 +1738,16 @@
    "        { \"@type\": \"Question\", \"name\": \"Is this mental load test reliable?\", \"acceptedAnswer\": { \"@type\": \"Answer\", \"text\": \"It is a starting point for a conversation, not a diagnosis or a score. The default times come from the French national time-use survey (INSEE) and can be adjusted task by task; the task list follows the INSEE classification and the Fair Play card game. The method is set out on the Method page (in French).\" } },"
   ],
   [
-   "        { \"@type\": \"Question\", \"name\": \"Peut-on répondre chacun de son côté ?\", \"acceptedAnswer\": { \"@type\": \"Answer\", \"text\": \"Oui. La personne qui remplit en premier envoie un lien à l'autre, qui répond sans voir les premières réponses ; le résultat montre ensuite les deux regards côte à côte.\" } },",
-   "        { \"@type\": \"Question\", \"name\": \"Can we each answer separately?\", \"acceptedAnswer\": { \"@type\": \"Answer\", \"text\": \"Yes. Whoever fills it in first sends a link to the other, who answers without seeing the first answers; the result then shows both views side by side.\" } },"
+   "        { \"@type\": \"Question\", \"name\": \"Peut-on répondre chacun de son côté ?\", \"acceptedAnswer\": { \"@type\": \"Answer\", \"text\": \"Oui. La personne qui remplit en premier envoie un lien à l'autre, qui répond sans voir les premières réponses ; le résultat montre ensuite les deux regards côte à côte. Si vous avez déjà répondu chacun sur votre téléphone, ouvrez le lien du résultat de l'autre : le site vous propose de réunir les deux.\" } },",
+   "        { \"@type\": \"Question\", \"name\": \"Can we each answer separately?\", \"acceptedAnswer\": { \"@type\": \"Answer\", \"text\": \"Yes. Whoever fills it in first sends a link to the other, who answers without seeing the first answers; the result then shows both views side by side. If you have each already answered on your own phone, open the link to the other person's results: the site offers to bring the two together.\" } },"
   ],
   [
    "      <details><summary>Ce test de charge mentale est-il fiable&nbsp;?</summary><p>C'est un point de départ pour en parler, pas un diagnostic ni une note. Les durées par défaut viennent de l'enquête Emploi du temps de l'INSEE et se corrigent tâche par tâche&nbsp;; la liste des tâches suit la nomenclature de l'INSEE et du jeu Fair Play. La méthode est détaillée sur la <a href=\"/methode/\" data-lien=\"faq-methode\">page Méthode</a>.</p></details>",
    "      <details><summary>Is this mental load test reliable?</summary><p>It is a starting point for a conversation, not a diagnosis or a score. The default times come from the French national time-use survey (INSEE) and can be adjusted task by task; the task list follows the INSEE classification and the Fair Play card game. The method is set out on the <a href=\"/methode/\" data-lien=\"faq-methode\">Method page (in French)</a>.</p></details>"
   ],
   [
-   "      <details><summary>Peut-on répondre chacun de son côté&nbsp;?</summary><p>Oui. La personne qui remplit en premier envoie un lien à l'autre, qui répond sans voir les premières réponses&nbsp;; le résultat montre ensuite les deux regards côte à côte.</p></details>",
-   "      <details><summary>Can we each answer separately?</summary><p>Yes. Whoever fills it in first sends a link to the other, who answers without seeing the first answers; the result then shows both views side by side.</p></details>"
+   "      <details><summary>Peut-on répondre chacun de son côté&nbsp;?</summary><p>Oui. La personne qui remplit en premier envoie un lien à l'autre, qui répond sans voir les premières réponses&nbsp;; le résultat montre ensuite les deux regards côte à côte. Si vous avez déjà répondu chacun sur votre téléphone, ouvrez le lien du résultat de l'autre&nbsp;: le site vous propose de réunir les deux.</p></details>",
+   "      <details><summary>Can we each answer separately?</summary><p>Yes. Whoever fills it in first sends a link to the other, who answers without seeing the first answers; the result then shows both views side by side. If you have each already answered on your own phone, open the link to the other person's results: the site offers to bring the two together.</p></details>"
   ],
   [
    "    const AVIS_MANQUE = \"Qu'est-ce qui vous a manqué\\u00a0? \";",
@@ -2218,8 +2222,8 @@
    "li(2, \"Your two views are together\", `<p>${e.autre} hasn't seen them yet: they are only on this device. Send them over, that's where the conversation starts.</p><button class=\"btn\" type=\"button\" data-suite=\"action\">Send our two views to ${e.autre}</button><p class=\"ok\" id=\"suite-ok\" hidden></p><p class=\"st-alt\">${e.autre} is with you? <button type=\"button\" data-suite=\"ensemble\">Go to the next step</button></p>`)"
   ],
   [
-   "li(2, `Le regard de ${e.autre}`, `<p>Chacun voit d'abord ce qu'il fait. ${e.autre} répond de son côté, sans voir vos réponses, et vous comparez vos deux regards.</p><button class=\"btn\" type=\"button\" data-suite=\"action\">Inviter ${e.autre} à répondre</button><p class=\"ok\" id=\"suite-ok\" hidden></p><p class=\"st-alt\">${e.autre} est à côté de vous&nbsp;? <button type=\"button\" data-suite=\"ensemble\">Passez à la suite</button></p><p class=\"st-oser\">Vous n'osez pas en parler à ${e.autre}&nbsp;? <a href=\"en-parler/\" data-lien=\"oser-resultat\" target=\"_blank\" rel=\"noopener\">Nos conseils<span class=\"sr\"> (nouvel onglet)</span></a></p>`)",
-   "li(2, `${e.autre}'s view`, `<p>Each of us sees first what we do ourselves. ${e.autre} answers on their own, without seeing your answers, and you compare your two views.</p><button class=\"btn\" type=\"button\" data-suite=\"action\">Invite ${e.autre} to answer</button><p class=\"ok\" id=\"suite-ok\" hidden></p><p class=\"st-alt\">${e.autre} is with you? <button type=\"button\" data-suite=\"ensemble\">Go to the next step</button></p><p class=\"st-oser\">Don't dare bring it up with ${e.autre}? <a href=\"../en-parler/\" data-lien=\"oser-resultat\" target=\"_blank\" rel=\"noopener\" hreflang=\"fr\">Our advice (in French)<span class=\"sr\"> (new tab)</span></a></p>`)"
+   "li(2, `Le regard de ${e.autre}`, `<p>Chacun voit d'abord ce qu'il fait. ${e.autre} répond de son côté, sans voir vos réponses, et vous comparez vos deux regards.</p><button class=\"btn\" type=\"button\" data-suite=\"action\">Inviter ${e.autre} à répondre</button><p class=\"ok\" id=\"suite-ok\" hidden></p><p class=\"st-alt\">${e.autre} est à côté de vous&nbsp;? <button type=\"button\" data-suite=\"ensemble\">Passez à la suite</button></p><p class=\"st-alt\">${e.autre} a déjà répondu de son côté&nbsp;? <button type=\"button\" data-suite=\"reunir\">Réunissez vos deux résultats</button></p><p class=\"st-oser\">Vous n'osez pas en parler à ${e.autre}&nbsp;? <a href=\"en-parler/\" data-lien=\"oser-resultat\" target=\"_blank\" rel=\"noopener\">Nos conseils<span class=\"sr\"> (nouvel onglet)</span></a></p>`)",
+   "li(2, `${e.autre}'s view`, `<p>Each of us sees first what we do ourselves. ${e.autre} answers on their own, without seeing your answers, and you compare your two views.</p><button class=\"btn\" type=\"button\" data-suite=\"action\">Invite ${e.autre} to answer</button><p class=\"ok\" id=\"suite-ok\" hidden></p><p class=\"st-alt\">${e.autre} is with you? <button type=\"button\" data-suite=\"ensemble\">Go to the next step</button></p><p class=\"st-alt\">${e.autre} has already answered separately? <button type=\"button\" data-suite=\"reunir\">Bring your two results together</button></p><p class=\"st-oser\">Don't dare bring it up with ${e.autre}? <a href=\"../en-parler/\" data-lien=\"oser-resultat\" target=\"_blank\" rel=\"noopener\" hreflang=\"fr\">Our advice (in French)<span class=\"sr\"> (new tab)</span></a></p>`)"
   ],
   [
    ": li(2, S.cmp ? \"Vos deux regards sont réunis\" : \"Vous avez répondu à deux\",",
@@ -2392,6 +2396,86 @@
   [
    "<p class=\"pied-sources\">Le lien de partage contient vos réponses, rien d'autre. Sources : <a href=\"https://www.insee.fr/fr/statistiques/2123967\">INSEE, Emploi du temps 2010</a>, <a href=\"https://www.ined.fr/fr/premiers-resultats-enquete-famemp\">INED, FAMEMP</a>, <a href=\"https://journals.sagepub.com/doi/10.1177/0003122419859007\">Daminger 2019</a>, <a href=\"https://www.fairplaylife.com/the-book\">Fair Play</a>.</p>",
    "<p class=\"pied-sources\">The share link contains your answers, nothing else. Sources: <a href=\"https://www.ons.gov.uk/employmentandlabourmarket/peopleinwork/earningsandworkinghours/articles/womenshouldertheresponsibilityofunpaidwork/2016-11-10\">ONS, unpaid work 2015</a>, <a href=\"https://www.ons.gov.uk/peoplepopulationandcommunity/personalandhouseholdfinances/incomeandwealth/bulletins/timeuseintheuk/march2023\">ONS, Time use in the UK 2023</a>, <a href=\"https://www.insee.fr/fr/statistiques/2123967\">INSEE, time-use survey 2010 (France, default durations)</a>, <a href=\"https://journals.sagepub.com/doi/10.1177/0003122419859007\">Daminger 2019</a>, <a href=\"https://www.fairplaylife.com/the-book\">Fair Play</a>.</p>"
+  ],
+  [
+   "Vous avez aussi répondu de votre côté</h3>",
+   "You have answered on your side too</h3>"
+  ],
+  [
+   "`Voici le résultat de ${sur(autre)}. Le vôtre est gardé sur cet appareil.` : \"Voici un autre résultat que le vôtre, gardé sur cet appareil.\"} Réunissez-les pour voir vos deux regards côte à côte.</p>",
+   "`These are ${sur(autre)}'s results. Yours are kept on this device.` : \"These are not your own results, which are kept on this device.\"} Bring them together to see your two views side by side.</p>"
+  ],
+  [
+   "data-reunir=\"go\">Réunir vos deux regards</button>",
+   "data-reunir=\"go\">Bring your two views together</button>"
+  ],
+  [
+   "data-reunir=\"refaire\">Répondre à nouveau</button>",
+   "data-reunir=\"refaire\">Answer again</button>"
+  ],
+  [
+   "data-reunir=\"non\">Voir seulement ce résultat</button>",
+   "data-reunir=\"non\">Just see these results</button>"
+  ],
+  [
+   "data-reunir=\"fermer\">Annuler</button>",
+   "data-reunir=\"fermer\">Cancel</button>"
+  ],
+  [
+   "<h3 id=\"reunir-titre\">Réunir vos deux résultats</h3>",
+   "<h3 id=\"reunir-titre\">Bring your two results together</h3>"
+  ],
+  [
+   "<p>Demandez à ${sur(autre)} le lien de son résultat (bouton « Sauvegarder »), puis collez-le ici, ou collez tout le message.</p>",
+   "<p>Ask ${sur(autre)} for the link to their results (“Save” button), then paste it here, or paste the whole message.</p>"
+  ],
+  [
+   "<label for=\"reunir-lien\">Le lien de ${sur(autre)}</label>",
+   "<label for=\"reunir-lien\">${sur(autre)}'s link</label>"
+  ],
+  [
+   "placeholder=\"https://quiypense.org/#…\"",
+   "placeholder=\"https://quiypense.org/en/#…\""
+  ],
+  [
+   "<legend>Qui a répondu sur cet appareil ?</legend>",
+   "<legend>Who answered on this device?</legend>"
+  ],
+  [
+   "<legend>Dans l'autre résultat, qui est ${sur(n[0])} ?</legend>",
+   "<legend>In the other results, who is ${sur(n[0])}?</legend>"
+  ],
+  [
+   "\" (en premier)\"",
+   "\" (listed first)\""
+  ],
+  [
+   "\" (en second)\"",
+   "\" (listed second)\""
+  ],
+  [
+   "\"Ce lien ne contient pas de résultat. Copiez-le depuis la page de résultat, avec le bouton « Sauvegarder ».\"",
+   "\"This link has no results in it. Copy it from the results page, with the “Save” button.\""
+  ],
+  [
+   "\"Ce lien réunit déjà deux regards : ouvrez-le directement.\"",
+   "\"This link already brings two views together: just open it.\""
+  ],
+  [
+   "\"C'est le lien du résultat affiché ici. Il faut celui de l'autre.\"",
+   "\"This is the link to the results shown here. You need the other person's.\""
+  ],
+  [
+   "\"Il manque une réponse juste au-dessus.\"",
+   "\"One answer is missing just above.\""
+  ],
+  [
+   "li(2, \"Vos deux regards\", `<p>Vous avez répondu chacun de votre côté : réunissez vos deux résultats pour les comparer.</p><button class=\"btn\" type=\"button\" data-suite=\"action\">Réunir vos deux regards</button>`)",
+   "li(2, \"Your two views\", `<p>You have each answered separately: bring your two results together to compare them.</p><button class=\"btn\" type=\"button\" data-suite=\"action\">Bring your two views together</button>`)"
+  ],
+  [
+   "barre.textContent = \"Réunir\"; txt.textContent = \"Vous avez répondu chacun de votre côté.\";",
+   "barre.textContent = \"Bring together\"; txt.textContent = \"You have each answered separately.\";"
   ]
  ]
 }
